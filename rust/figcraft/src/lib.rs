@@ -178,7 +178,7 @@ fn snapshot(doc: &Document) -> Json {
     for id in order {
         let Some(n) = doc.node(id) else { continue };
         let w = doc.world_transform(id);
-        let (a, b, c, d, e, f) = w.as_coeffs();
+        let [a, b, c, d, e, f] = w.as_coeffs();
         let (fx, fy, fw, fh) = fill_of(n);
         let text = match &n.kind {
             NodeKind::Text(t) => t.characters.clone(),
@@ -345,7 +345,7 @@ pub extern "C" fn fig_add(parent: i64, kind: *const c_char, name: *const c_char,
                 "line" => NodeKind::Line,
                 _ => NodeKind::Rectangle,
             };
-            let nm = if name.is_empty() { "Layer".to_string() } else { name };
+            let nm = if name.is_empty() { "Layer".to_string() } else { name.clone() };
             let id = doc.create(par, k, &nm, x, y, w.max(4.0), h.max(4.0)).map_err(|e| format!("{e:?}"))?;
             let page_fill = match kind.as_str() {
                 "frame" => Some((255, 255, 255, 255, 12.0)),
@@ -411,7 +411,7 @@ pub extern "C" fn fig_set_text(id: i64, text: *const c_char) -> *mut c_char {
             let n = doc.node_mut(nid).ok_or("node not found")?;
             match &mut n.kind {
                 NodeKind::Text(t) => {
-                    t.characters = text;
+                    t.characters = text.clone();
                     Ok(snapshot(doc))
                 }
                 _ => Ok(err("node is not a text node")),
