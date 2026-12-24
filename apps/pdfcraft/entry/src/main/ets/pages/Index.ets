@@ -139,7 +139,7 @@ struct Index {
   @State docBytes: number = 0;
   @State pageCount: number = 0;
   @State pages: PageSummary[] = [];
-  @State outline: OutlineItem[] = [];
+  @State bookmarks: OutlineItem[] = [];
   @State fonts: FontItem[] = [];
   @State reachable: number = 0;
   @State trailerKeys: string = '';
@@ -197,7 +197,7 @@ struct Index {
       this.docBytes = a.bytes;
       this.pageCount = a.page_count;
       this.pages = a.pages;
-      this.outline = a.outline;
+      this.bookmarks = a.outline;
       this.fonts = a.fonts;
       this.reachable = a.objects.reachable;
       this.trailerKeys = a.objects.trailer_keys.join(', ');
@@ -454,8 +454,8 @@ struct Index {
         }
 
         if (this.tab === 'outline') {
-          Text(`Outlines (/Outlines bookmark tree, ${this.outline.length} entries)`).fontSize(12).fontWeight(FontWeight.Medium).width('100%')
-          ForEach(this.outline, (o: OutlineItem, i: number) => {
+          Text(`Outlines (/Outlines bookmark tree, ${this.bookmarks.length} entries)`).fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          ForEach(this.bookmarks, (o: OutlineItem, i: number) => {
             Row({ space: 6 }) {
               Text(o.depth > 0 ? '  ↳ ' + o.title : o.title).fontSize(12).fontColor('#0f172a').layoutWeight(1)
               Text(o.page >= 0 ? `p.${o.page + 1}` : 'no dest').fontSize(10).fontColor('#64748b')
@@ -538,6 +538,6 @@ struct Index {
   }
 
   destOutline(): number {
-    return this.outline.length;
+    return this.bookmarks.length;
   }
 }
