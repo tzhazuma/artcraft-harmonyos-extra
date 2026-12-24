@@ -1453,12 +1453,19 @@ mod tests {
         serde_json::from_str(&s).unwrap()
     }
 
+    static TEST_LOCK: Mutex<()> = Mutex::new(());
+
+    fn lock() -> std::sync::MutexGuard<'static, ()> {
+        TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     fn cs(s: &str) -> CString {
         CString::new(s).unwrap()
     }
 
     #[test]
     fn version_reports_upstream() {
+        let _g = lock();
         let v = call(pdf_version);
         assert_eq!(v["upstream_tag"], "v0.23.2");
         assert_eq!(v["crates"][0], "pdfcraft-cos");
@@ -1466,6 +1473,7 @@ mod tests {
 
     #[test]
     fn demo_document_authors_parses_and_analyzes() {
+        let _g = lock();
         let a = call(|| pdf_demo(0));
         assert_eq!(a["ok"], true, "{a}");
         assert_eq!(a["page_count"], 3);
@@ -1487,6 +1495,7 @@ mod tests {
 
     #[test]
     fn page_preview_has_text_runs_and_shapes() {
+        let _g = lock();
         call(|| pdf_demo(1));
         let p = call(|| pdf_page(1));
         assert_eq!(p["ok"], true, "{p}");
@@ -1506,6 +1515,7 @@ mod tests {
 
     #[test]
     fn search_reports_pages_and_lines() {
+        let _g = lock();
         call(|| pdf_demo(0));
         let s = call(|| pdf_search(cs("OpenHarmony").as_ptr()));
         assert_eq!(s["ok"], true);
@@ -1518,6 +1528,7 @@ mod tests {
 
     #[test]
     fn create_add_page_save_load_roundtrip() {
+        let _g = lock();
         let a = call(|| pdf_create(cs("Workbench Note").as_ptr(), cs("Azuma").as_ptr(), cs("First paragraph of the note.\n\nSecond paragraph with details about OpenHarmony.").as_ptr()));
         assert_eq!(a["ok"], true, "{a}");
         assert!(a["page_count"].as_i64().unwrap() >= 1);

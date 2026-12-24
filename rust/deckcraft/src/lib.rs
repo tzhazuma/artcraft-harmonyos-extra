@@ -690,12 +690,19 @@ mod tests {
         serde_json::from_str(&s).unwrap()
     }
 
+    static TEST_LOCK: Mutex<()> = Mutex::new(());
+
+    fn lock() -> std::sync::MutexGuard<'static, ()> {
+        TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     fn cs(s: &str) -> CString {
         CString::new(s).unwrap()
     }
 
     #[test]
     fn version_reports_upstream() {
+        let _g = lock();
         let v = call(dkc_version);
         assert_eq!(v["upstream_tag"], "v0.20.0");
         assert_eq!(v["crates"][0], "deckcraft-model");
@@ -703,6 +710,7 @@ mod tests {
 
     #[test]
     fn demo_deck_has_slides_shapes_and_resolved_text() {
+        let _g = lock();
         let s = call(dkc_reset);
         assert_eq!(s["ok"], true, "{s}");
         assert_eq!(s["slide_count"], 3);
@@ -716,12 +724,16 @@ mod tests {
         assert!(w > 100.0, "placeholder xfrm resolved from layout, got {w}");
         let s1 = &slides[1];
         let bar = s1["shapes"].as_array().unwrap().iter().find(|x| x["name"] == "Accent bar").unwrap();
-        assert_eq!(bar["fill"][0], 68);
+        // the accent bar uses SchemeSlot::Accent1, resolved through Master.theme.colors[4]
+        let accent = s["theme"]["colors"][4].as_str().unwrap().to_string();
+        let a = u8::from_str_radix(&accent[0..2], 16).unwrap() as i64;
+        assert_eq!(bar["fill"][0].as_i64().unwrap(), a, "accent1 {} vs bar fill {}", accent, bar["fill"]);
         assert!(bar["w"].as_f64().unwrap() == 360.0);
     }
 
     #[test]
     fn add_duplicate_reorder_delete_slides() {
+        let _g = lock();
         call(dkc_reset);
         let s = call(|| dkc_add_slide(cs("content").as_ptr()));
         assert_eq!(s["slide_count"], 4);
@@ -738,6 +750,7 @@ mod tests {
 
     #[test]
     fn shape_text_and_style_edits_use_upstream_model() {
+        let _g = lock();
         call(dkc_reset);
         let s = call(|| dkc_add_shape(2, cs("roundrect").as_ptr(), 100.0, 120.0, 300.0, 120.0, 200, 30, 60, cs("Hello slide").as_ptr()));
         let sid = s["shape_id"].as_i64().unwrap() as i32;
@@ -761,6 +774,7 @@ mod tests {
 
     #[test]
     fn theme_change_updates_scheme_and_json_roundtrip() {
+        let _g = lock();
         call(dkc_reset);
         let s = call(|| dkc_set_theme(cs("Aurora").as_ptr()));
         assert_eq!(s["theme"]["name"], "Aurora");

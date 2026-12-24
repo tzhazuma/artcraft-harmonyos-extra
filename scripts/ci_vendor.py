@@ -54,6 +54,20 @@ def git_checkout(url: str, rev: str, dest: Path):
     return dest
 
 
+def fix_extra_manifests(root: Path):
+    """vendor_crates.py resolves non-workspace path deps relative to the workspace root; rewrite
+    crate-relative `../../vendor/<crate>` paths in an extra workspace checkout to `vendor/<crate>`."""
+    n = 0
+    for manifest in root.glob("crates/**/Cargo.toml"):
+        text = manifest.read_text()
+        new = text.replace('"../../vendor/', '"vendor/').replace('"../vendor/', '"vendor/')
+        if new != text:
+            manifest.write_text(new)
+            n += 1
+    if n:
+        print(f"rewrote {n} manifest(s) in {root} to workspace-root vendor paths")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True)
@@ -84,6 +98,7 @@ def main():
         dest = work / f"extra-{i}"
         print(f"checkout extra workspace {ex['url']} @ {ex['rev']}")
         git_checkout(ex["url"], ex["rev"], dest)
+        fix_extra_manifests(dest)
         cmd += ["--extra-workspace", f"{ex['url']}@{ex['rev']}={dest}"]
     print("running:", " ".join(cmd))
     subprocess.run(cmd, check=True)

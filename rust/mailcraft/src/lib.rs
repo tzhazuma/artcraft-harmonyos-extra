@@ -454,12 +454,19 @@ mod tests {
         serde_json::from_str(&s).unwrap()
     }
 
+    static TEST_LOCK: Mutex<()> = Mutex::new(());
+
+    fn lock() -> std::sync::MutexGuard<'static, ()> {
+        TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     fn cs(s: &str) -> CString {
         CString::new(s).unwrap()
     }
 
     #[test]
     fn version_reports_upstream() {
+        let _g = lock();
         let v = call(mc_version);
         assert_eq!(v["ok"], true);
         assert_eq!(v["upstream_tag"], "v0.19.0");
@@ -468,6 +475,7 @@ mod tests {
 
     #[test]
     fn samples_roundtrip_through_upstream_parse() {
+        let _g = lock();
         let s = call(mc_samples);
         assert_eq!(s["ok"], true);
         let msgs = s["messages"].as_array().unwrap();
@@ -483,6 +491,7 @@ mod tests {
 
     #[test]
     fn compose_builds_real_mime_with_attachment() {
+        let _g = lock();
         let r = call(|| {
             mc_compose(
                 cs("bob@example.org, carol <carol@example.org>").as_ptr(),
@@ -506,12 +515,14 @@ mod tests {
 
     #[test]
     fn compose_rejects_missing_address() {
+        let _g = lock();
         let r = call(|| mc_compose(cs("nobody").as_ptr(), cs("").as_ptr(), cs("s").as_ptr(), cs("b").as_ptr(), cs("").as_ptr(), cs("").as_ptr()));
         assert_eq!(r["ok"], false);
     }
 
     #[test]
     fn search_matches_from_subject_body_and_unread() {
+        let _g = lock();
         let s = call(mc_samples);
         let raw = s["messages"][0]["raw"].as_str().unwrap().to_string();
         assert_eq!(call(|| mc_match(cs(&raw).as_ptr(), cs("mira").as_ptr(), cs("from").as_ptr()))["hit"], true);
@@ -523,6 +534,7 @@ mod tests {
 
     #[test]
     fn attachment_written_to_disk() {
+        let _g = lock();
         let s = call(mc_samples);
         let raw = s["messages"][1]["raw"].as_str().unwrap().to_string();
         let p = std::env::temp_dir().join("ac3b-mc-att-test.txt");

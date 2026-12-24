@@ -565,12 +565,19 @@ mod tests {
         serde_json::from_str(&s).unwrap()
     }
 
+    static TEST_LOCK: Mutex<()> = Mutex::new(());
+
+    fn lock() -> std::sync::MutexGuard<'static, ()> {
+        TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     fn cs(s: &str) -> CString {
         CString::new(s).unwrap()
     }
 
     #[test]
     fn demo_scene_has_nodes_and_layout_positions() {
+        let _g = lock();
         let s = call(fig_reset);
         assert_eq!(s["ok"], true);
         let nodes = s["nodes"].as_array().unwrap();
@@ -585,6 +592,7 @@ mod tests {
 
     #[test]
     fn version_reports_upstream() {
+        let _g = lock();
         let v = call(fig_version);
         assert_eq!(v["upstream_tag"], "v0.21.0");
         assert_eq!(v["crates"][0], "figcraft-doc");
@@ -592,6 +600,7 @@ mod tests {
 
     #[test]
     fn add_style_layout_delete_and_export() {
+        let _g = lock();
         call(fig_reset);
         let s = call(|| fig_add(-1, cs("rect").as_ptr(), cs("My rect").as_ptr(), 100.0, 500.0, 180.0, 90.0));
         let id = s["created"].as_i64().unwrap();
@@ -616,6 +625,7 @@ mod tests {
 
     #[test]
     fn auto_layout_toggle_reflows_children() {
+        let _g = lock();
         call(fig_reset);
         let s = call(fig_scene);
         let card = s["nodes"].as_array().unwrap().iter().find(|n| n["name"].as_str().unwrap().starts_with("Toolbar")).unwrap().clone();
@@ -634,6 +644,7 @@ mod tests {
 
     #[test]
     fn text_node_edit_persists() {
+        let _g = lock();
         call(fig_reset);
         let s = call(fig_scene);
         let t = s["nodes"].as_array().unwrap().iter().find(|n| n["name"] == "Title").unwrap().clone();
