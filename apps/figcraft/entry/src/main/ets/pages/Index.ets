@@ -183,7 +183,7 @@ struct Index {
   }
 
   resetDemo(): void {
-    const raw = fig.reset();
+    const raw: string = fig.reset();
     this.applyScene(raw);
     this.status = 'Demo scene built with figcraft-doc and reflowed by figcraft-layout::layout_page';
   }
@@ -194,7 +194,7 @@ struct Index {
       parent = this.selectedId;
     }
     const name = this.addKind === 'text' ? this.newText : this.newText;
-    const raw = fig.add(parent, this.addKind, name, Number.parseFloat(this.newX), Number.parseFloat(this.newY), Number.parseFloat(this.newW), Number.parseFloat(this.newH));
+    const raw: string = fig.add(parent, this.addKind, name, Number.parseFloat(this.newX), Number.parseFloat(this.newY), Number.parseFloat(this.newW), Number.parseFloat(this.newH));
     this.applyScene(raw);
     this.status = `Added ${this.addKind} node ${this.selName} (document::create)` + (parent >= 0 ? ' inside the selected frame' : ' on the page');
   }
@@ -203,7 +203,7 @@ struct Index {
     if (this.selectedId < 0) {
       return;
     }
-    let raw = fig.setGeom(this.selectedId, this.selX, this.selY, this.selW, this.selH);
+    let raw: string = fig.setGeom(this.selectedId, this.selX, this.selY, this.selW, this.selH);
     raw = fig.setStyle(this.selectedId, this.selOpacity, this.selCorner, this.selRed, this.selGreen, this.selBlue);
     this.applyScene(raw);
     this.status = `Updated geometry/style of ${this.selName} and re-ran layout_page`;
@@ -218,7 +218,7 @@ struct Index {
       this.status = `Removed auto layout from ${this.selName}`;
       return;
     }
-    const raw = fig.setLayout(this.selectedId, 1, this.selLayoutMode, this.selGap, this.selPad);
+    const raw: string = fig.setLayout(this.selectedId, 1, this.selLayoutMode, this.selGap, this.selPad);
     this.applyScene(raw);
     this.status = `Auto layout (${this.selLayoutMode}, gap ${this.selGap}, padding ${this.selPad}) applied to ${this.selName} via figcraft-layout::layout_page`;
   }
@@ -227,7 +227,7 @@ struct Index {
     if (this.selectedId < 0) {
       return;
     }
-    const raw = fig.setSizing(this.selectedId, this.selSizingH, this.selSizingV);
+    const raw: string = fig.setSizing(this.selectedId, this.selSizingH, this.selSizingV);
     this.applyScene(raw);
     this.status = `Child sizing of ${this.selName}: ${this.selSizingH}/${this.selSizingV} (reflowed)`;
   }
@@ -237,7 +237,7 @@ struct Index {
       this.status = 'Select a text node to edit its characters';
       return;
     }
-    const raw = fig.setText(this.selectedId, this.selText);
+    const raw: string = fig.setText(this.selectedId, this.selText);
     this.applyScene(raw);
     this.status = `Text node ${this.selName} updated`;
   }
