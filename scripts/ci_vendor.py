@@ -68,6 +68,79 @@ def fix_extra_manifests(root: Path):
         print(f"rewrote {n} manifest(s) in {root} to workspace-root vendor paths")
 
 
+def normalize_subtable_manifests(root: Path):
+    """crates.io-normalized manifests (e.g. vendored hayro-* crates) spell dependencies as
+    [dependencies.foo] sub-tables; vendor_crates.py's line rewriter only handles inline entries.
+    Fold sub-tables into inline entries under their parent [dependencies] section and drop
+    dev-dependency / lints tables."""
+    import re
+    changed = 0
+    for manifest in list(root.glob("vendor/**/Cargo.toml")) + list(root.glob("crates/**/Cargo.toml")):
+        text = manifest.read_text()
+        if not re.search(r"^\[(dependencies|build-dependencies|dev-dependencies|lints)[.\]]", text, re.M):
+            continue
+        lines = text.splitlines()
+        out = []
+        pending = {}  # parent section -> list of inline entries
+        skip = False
+        current_sub = None
+        sub_kv = []
+        section_re = re.compile(r"^\[([^\]]+)\]\s*(#.*)?$")
+
+        def flush_sub():
+            nonlocal current_sub, sub_kv
+            if current_sub is not None:
+                name, parent = current_sub
+                if parent is not None and sub_kv:
+                    entry = f"{name} = {{ " + ", ".join(sub_kv) + " }"
+                    pending.setdefault(parent, []).append(entry)
+                current_sub = None
+                sub_kv = []
+
+        for line in lines:
+            m = section_re.match(line)
+            if m:
+                flush_sub()
+                sec = m.group(1).strip()
+                if re.match(r"^(target\..+\.)?(dev-dependencies|lints)(\.|$)", sec) or sec.startswith("lints."):
+                    skip = True
+                    continue
+                if sec.startswith("dev-dependencies.") or sec.startswith("lints.") or ".dev-dependencies." in sec or ".lints." in sec:
+                    skip = True
+                    continue
+                dm = re.match(r"^(target\..+\.)?(dependencies|build-dependencies)\.([A-Za-z0-9_-]+)$", sec)
+                if dm:
+                    parent = (dm.group(1) or "") + dm.group(2)
+                    current_sub = (dm.group(3), parent)
+                    skip = True
+                    continue
+                skip = False
+                out.append(line)
+                if sec in pending:
+                    out.extend(pending.pop(sec))
+                continue
+            if skip:
+                if current_sub is not None and line.strip() and not line.strip().startswith("#"):
+                    sub_kv.append(line.strip())
+                continue
+            out.append(line)
+        flush_sub()
+        for sec, entries in pending.items():
+            out.append("")
+            out.append(f"[{sec}]")
+            out.extend(entries)
+        new = chr(10).join(out) + chr(10)
+        try:
+            import tomllib
+            tomllib.loads(new)
+        except Exception as e:  # noqa: BLE001
+            raise SystemExit(f"normalize_subtable_manifests produced invalid TOML for {manifest}: {e}")
+        manifest.write_text(new)
+        changed += 1
+    if changed:
+        print(f"normalized dependency sub-tables in {changed} manifest(s) under {root}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True)
@@ -86,6 +159,7 @@ def main():
     print(f"downloaded {tar.stat().st_size} bytes")
     src = extract_tar(tar, work / "src")
     print(f"upstream source: {src}")
+    normalize_subtable_manifests(src)
 
     cmd = [
         sys.executable,
@@ -99,6 +173,7 @@ def main():
         print(f"checkout extra workspace {ex['url']} @ {ex['rev']}")
         git_checkout(ex["url"], ex["rev"], dest)
         fix_extra_manifests(dest)
+        normalize_subtable_manifests(dest)
         cmd += ["--extra-workspace", f"{ex['url']}@{ex['rev']}={dest}"]
     print("running:", " ".join(cmd))
     subprocess.run(cmd, check=True)
