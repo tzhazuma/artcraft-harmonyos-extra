@@ -1,0 +1,4 @@
+ninja: Entering directory `/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a'
+[1/2] Building CXX object CMakeFiles/wordcraft.dir/napi_init.cpp.o
+clang++: warning: argument unused during compilation: '--gcc-toolchain=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/llvm' [-Wunused-command-line-argument]
+[2/2] Linking CXX shared library /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libwordcraft.so

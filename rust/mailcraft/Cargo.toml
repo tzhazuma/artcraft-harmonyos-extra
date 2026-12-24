@@ -1,0 +1,17 @@
+[package]
+name = "mailcraft-ohos-bridge"
+version = "0.19.0"
+edition = "2021"
+publish = false
+description = "C ABI bridge exposing the upstream MailCraft RFC 5322 / MIME crate to the OpenHarmony NAPI shell"
+
+[lib]
+name = "mailcraft_ohos_bridge"
+crate-type = ["staticlib", "rlib"]
+
+[workspace]
+
+[dependencies]
+mailcraft-mime = { path = "vendor/mime" }
+mailcraft-time = { path = "vendor/time" }
+serde_json = "1"

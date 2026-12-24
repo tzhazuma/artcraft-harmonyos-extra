@@ -1,0 +1,1 @@
+/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp/CMakeLists.txt

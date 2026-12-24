@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a",
+  "command": "/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/llvm/bin/clang++ --target=aarch64-linux-ohos --gcc-toolchain=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/llvm --sysroot=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/sysroot -Dwordcraft_EXPORTS -I/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp -I/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security   -D__MUSL__ -O0 -g -fno-limit-debug-info  -fPIC -o CMakeFiles/wordcraft.dir/napi_init.cpp.o -c /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp/napi_init.cpp",
+  "file": "/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp/napi_init.cpp",
+  "output": "CMakeFiles/wordcraft.dir/napi_init.cpp.o"
+}
+]

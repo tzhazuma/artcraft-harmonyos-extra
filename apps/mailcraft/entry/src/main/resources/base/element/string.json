@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "WordCraft document model core module" },
+    { "name": "EntryAbility_desc", "value": "WordCraft document outline and formatting workbench" },
+    { "name": "EntryAbility_label", "value": "WordCraft Core" }
+  ]
+}

@@ -1,0 +1,1 @@
+/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a

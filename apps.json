@@ -1,0 +1,70 @@
+{
+  "pdfcraft": {
+    "owner": "storytold",
+    "repo": "pdfcraft",
+    "tag": "v0.23.2",
+    "commit": "1955e5635f37405e001a086eb00f06762d3296a7",
+    "version": "0.23.2",
+    "vcode": 2302,
+    "bundle": "org.tzhazuma.artcraft.extra.pdfcraft",
+    "title": "PDFCraft Core 0.23.2",
+    "app_label": "PDFCraft Core",
+    "crates": "cos,model",
+    "extra": [
+      {"url": "https://github.com/storytold/craft-libs", "rev": "9888a585552d872ec94734daf064f96a0a25c41e"}
+    ],
+    "sym_prefix": "pdf_",
+    "crate_list": "pdfcraft-cos, pdfcraft-model, craft-pdf (craft-libs@9888a585)",
+    "icon_color": "#D64545"
+  },
+  "figcraft": {
+    "owner": "storytold",
+    "repo": "figcraft",
+    "tag": "v0.21.0",
+    "commit": "8484515ecdaaeb1da86e4a452cad52b4d9bd5857",
+    "version": "0.21.0",
+    "vcode": 2100,
+    "bundle": "org.tzhazuma.artcraft.extra.figcraft",
+    "title": "FigCraft Core 0.21.0",
+    "app_label": "FigCraft Core",
+    "crates": "doc,layout,geom,color",
+    "extra": [],
+    "sym_prefix": "fig_",
+    "crate_list": "figcraft-doc, figcraft-layout, figcraft-geom, figcraft-color",
+    "icon_color": "#7B61FF"
+  },
+  "deckcraft": {
+    "owner": "storytold",
+    "repo": "deckcraft",
+    "tag": "v0.20.0",
+    "commit": "99f845c691382f9d6e38d224cd19b617ac49096d",
+    "version": "0.20.0",
+    "vcode": 2000,
+    "bundle": "org.tzhazuma.artcraft.extra.deckcraft",
+    "title": "DeckCraft Core 0.20.0",
+    "app_label": "DeckCraft Core",
+    "crates": "model,geom,color",
+    "extra": [
+      {"url": "https://github.com/storytold/craft-libs", "rev": "8fa4db64a9bb943520259ea95331a303ba788f21"}
+    ],
+    "sym_prefix": "dkc_",
+    "crate_list": "deckcraft-model, deckcraft-geom, deckcraft-color, craft-drawingml, craft-xml (craft-libs@8fa4db64)",
+    "icon_color": "#F2994A"
+  },
+  "mailcraft": {
+    "owner": "UCSLabs",
+    "repo": "mailcraft",
+    "tag": "v0.19.0",
+    "commit": "04be4d35179ec6f015729dfd952b5d5ad43f08c3",
+    "version": "0.19.0",
+    "vcode": 1900,
+    "bundle": "org.tzhazuma.artcraft.extra.mailcraft",
+    "title": "MailCraft Core 0.19.0",
+    "app_label": "MailCraft Core",
+    "crates": "mime",
+    "extra": [],
+    "sym_prefix": "mc_",
+    "crate_list": "mailcraft-mime (with mailcraft-time, mailcraft-ber, mailcraft-html, mailcraft-charset, mailcraft-tnef)",
+    "icon_color": "#2D9CDB"
+  }
+}

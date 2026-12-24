@@ -1,0 +1,3 @@
+# ninja log v6
+0	602	1798090112757234731	CMakeFiles/wordcraft.dir/napi_init.cpp.o	e9e7adf9c381940c
+602	803	1798090113364029881	/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libwordcraft.so	ec6f339878b396c1

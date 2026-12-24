@@ -1,0 +1,6 @@
+rust/*/vendor/
+rust/*/target/
+rust/*/Cargo.lock
+dist/
+.ohos-toolchain/
+__pycache__/

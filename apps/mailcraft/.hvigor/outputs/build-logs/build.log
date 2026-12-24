@@ -1,0 +1,1300 @@
+[2026-12-24T13:28:11.283] [DEBUG] debug-file - env: nodejsVersion=v24.19.0
+[2026-12-24T13:28:11.658] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' }
+}
+[2026-12-24T13:28:11.665] [DEBUG] debug-file - hvigorfile, resolving /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigorfile.ts
+[2026-12-24T13:28:12.930] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: appTasks], plugins: [] } }
+[2026-12-24T13:28:13.068] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2026-12-24T13:28:13.066] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2026-12-24T13:28:13.077] [DEBUG] debug-file - Start recording SDK configuration permission data.
+[2026-12-24T13:28:13.101] [DEBUG] debug-file - Project task initialization takes 8 ms 
+[2026-12-24T13:28:13.105] [DEBUG] debug-file - hvigorfile, resolving /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/hvigorfile.ts
+[2026-12-24T13:28:13.118] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-12-24T13:28:13.121] [DEBUG] debug-file - Module entry task initialization takes 2 ms 
+[2026-12-24T13:28:13.124] [DEBUG] debug-file - project has submodules:entry
+[2026-12-24T13:28:13.133] [DEBUG] debug-file - Configuration task cost before running: 1 s 483 ms 
+[2026-12-24T13:28:13.135] [DEBUG] debug-file - Executing task :entry:clean
+[2026-12-24T13:28:13.136] [DEBUG] debug-file - entry : clean cost memory 0.2362823486328125
+[2026-12-24T13:28:13.139] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2026-12-24T13:28:13.140] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2026-12-24T13:28:13.147] [DEBUG] debug-file - Executing task :entry:default@PreBuild
+[2026-12-24T13:28:13.251] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.251] [DEBUG] debug-file - Executing task :entry:default@GenerateMetadata
+[2026-12-24T13:28:13.255] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:11.289] [DEBUG] debug-file - env: hvigor-config.json5 content = { modelVersion: '5.0.0', dependencies: {} }
+[2026-12-24T13:28:11.659] [DEBUG] debug-file - Since current hvigor version 5.16.2 differs from last hvigor version 
+      undefined, delete file-cache.json and task-cache.json.
+[2026-12-24T13:28:12.931] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: appTasks]
+[2026-12-24T13:28:13.070] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2026-12-24T13:28:13.066] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2026-12-24T13:28:13.091] [DEBUG] debug-file - Sdk init in 22 ms 
+[2026-12-24T13:28:13.101] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2026-12-24T13:28:13.111] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: hapTasks], plugins: [] } }
+[2026-12-24T13:28:13.118] [DEBUG] debug-file - Target 'default' config: {}
+[2026-12-24T13:28:13.122] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2026-12-24T13:28:13.125] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2026-12-24T13:28:13.135] [DEBUG] debug-file - clean: Worker pool is inactive.
+[2026-12-24T13:28:13.136] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 486 ms 
+[2026-12-24T13:28:13.139] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxPoolNum: undefined,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2026-12-24T13:28:13.141] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2026-12-24T13:28:13.150] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.251] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.252] [DEBUG] debug-file - Task 'entry:default@GenerateMetadata' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:13.255] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:11.291] [DEBUG] debug-file - env: daemon=false
+[2026-12-24T13:28:11.659] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2026-12-24T13:28:13.066] [DEBUG] debug-file - Product 'default' build option: {}
+[2026-12-24T13:28:13.101] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigorfile.ts
+[2026-12-24T13:28:13.111] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: hapTasks]
+[2026-12-24T13:28:13.118] [DEBUG] debug-file - Module 'entry' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "externalNativeOptions": {
+    "path": "./src/main/cpp/CMakeLists.txt",
+    "arguments": "",
+    "cppFlags": ""
+  }
+}
+[2026-12-24T13:28:13.122] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/hvigorfile.ts
+[2026-12-24T13:28:13.126] [DEBUG] debug-file - load to the disk finished
+[2026-12-24T13:28:13.137] [INFO] debug-file - Finished :entry:clean... after 2 ms 
+[2026-12-24T13:28:13.144] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.150] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.253] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.256] [DEBUG] debug-file - Executing task :entry:default@ConfigureCmake
+[2026-12-24T13:28:11.291] [DEBUG] debug-file - no-daemon, use the parent process.execArgv --max-old-space-size=8192,--expose-gc
+[2026-12-24T13:28:13.066] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2026-12-24T13:28:13.101] [DEBUG] debug-file - hvigorfile, resolve finished /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigorfile.ts
+[2026-12-24T13:28:13.118] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-12-24T13:28:13.122] [DEBUG] debug-file - hvigorfile, resolve finished /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/hvigorfile.ts
+[2026-12-24T13:28:13.127] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-12-24T13:28:13.144] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.253] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.247] [DEBUG] debug-file - current product is not Atomic service.
+[2026-12-24T13:28:13.256] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.118] [DEBUG] debug-file - Module 'entry' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "externalNativeOptions": {
+    "path": "./src/main/cpp/CMakeLists.txt",
+    "arguments": "",
+    "cppFlags": ""
+  }
+} in this build.
+[2026-12-24T13:28:13.128] [DEBUG] debug-file - Module wordcraft Collected Dependency: 
+[2026-12-24T13:28:13.254] [DEBUG] debug-file - entry : default@GenerateMetadata cost memory 0.1075897216796875
+[2026-12-24T13:28:13.247] [DEBUG] debug-file - Use tool [linux: JAVA_HOME, CLASSPATH]
+ [ { JAVA_HOME: undefined }, { CLASSPATH: undefined } ]
+[2026-12-24T13:28:13.256] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.128] [DEBUG] debug-file - Module wordcraft's total dependency: 0
+[2026-12-24T13:28:13.254] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 604 ms 
+[2026-12-24T13:28:13.247] [DEBUG] debug-file - Use tool [linux: NODE_HOME]
+ [ { NODE_HOME: '/usr' } ]
+[2026-12-24T13:28:13.129] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-12-24T13:28:13.254] [INFO] debug-file - Finished :entry:default@GenerateMetadata... after 3 ms 
+[2026-12-24T13:28:13.247] [DEBUG] debug-file - entry : default@PreBuild cost memory -15.345909118652344
+[2026-12-24T13:28:13.129] [DEBUG] debug-file - Module entry Collected Dependency: 
+[2026-12-24T13:28:13.248] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 598 ms 
+[2026-12-24T13:28:13.129] [DEBUG] debug-file - Module entry's total dependency: 0
+[2026-12-24T13:28:13.248] [INFO] debug-file - Finished :entry:default@PreBuild... after 101 ms 
+[2026-12-24T13:28:13.131] [DEBUG] debug-file - Configuration phase cost:1 s 471 ms 
+[2026-12-24T13:28:13.317] [DEBUG] debug-file - entry : default@ConfigureCmake cost memory 2.3701705932617188
+[2026-12-24T13:28:13.317] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 667 ms 
+[2026-12-24T13:28:13.319] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.323] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.324] [DEBUG] debug-file - Executing task :entry:default@CreateBuildProfile
+[2026-12-24T13:28:13.326] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.326] [DEBUG] debug-file - Executing task :entry:default@PreCheckSyscap
+[2026-12-24T13:28:13.328] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.332] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgContextInfo
+[2026-12-24T13:28:13.334] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.335] [DEBUG] debug-file - Executing task :entry:default@ProcessIntegratedHsp
+[2026-12-24T13:28:13.337] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.337] [DEBUG] debug-file - Executing task :entry:default@BuildNativeWithCmake
+[2026-12-24T13:28:13.341] [DEBUG] debug-file - Use tool [Cmake]
+ [
+  '/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build-tools/cmake/bin/cmake',
+  '-H/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp',
+  '-B/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a',
+  '-DOHOS_ARCH=arm64-v8a',
+  '-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a',
+  '-DCMAKE_BUILD_TYPE=Debug',
+  '-DOHOS_SDK_NATIVE=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native',
+  '-DCMAKE_SYSTEM_NAME=OHOS',
+  '-DCMAKE_OHOS_ARCH_ABI=arm64-v8a',
+  '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+  '-DCMAKE_TOOLCHAIN_FILE=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build/cmake/ohos.toolchain.cmake',
+  '-GNinja',
+  '-DCMAKE_MAKE_PROGRAM=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build-tools/cmake/bin/ninja',
+  '-DCMAKE_FIND_ROOT_PATH=/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/hvigor/arm64-v8a',
+  '-DPACKAGE_FIND_FILE=/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/hvigor/arm64-v8a/summary.cmake',
+  '--no-warn-unused-cli'
+]
+[2026-12-24T13:28:13.317] [INFO] debug-file - Finished :entry:default@ConfigureCmake... after 61 ms 
+[2026-12-24T13:28:13.319] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.323] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.324] [DEBUG] debug-file - Task 'entry:default@CreateBuildProfile' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:13.326] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.326] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.328] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.333] [DEBUG] debug-file - Task 'entry:default@GeneratePkgContextInfo' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:13.334] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.335] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.337] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.337] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.319] [DEBUG] debug-file - Executing task :entry:default@MergeProfile
+[2026-12-24T13:28:13.324] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.326] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.333] [DEBUG] debug-file - entry : default@GeneratePkgContextInfo cost memory 0.0306854248046875
+[2026-12-24T13:28:13.335] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.337] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.320] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.324] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.327] [DEBUG] debug-file - entry : default@PreCheckSyscap cost memory 0.0307464599609375
+[2026-12-24T13:28:13.333] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 683 ms 
+[2026-12-24T13:28:13.335] [DEBUG] debug-file - entry : default@ProcessIntegratedHsp cost memory 0.33756256103515625
+[2026-12-24T13:28:13.320] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.325] [DEBUG] debug-file - entry : default@CreateBuildProfile cost memory 0.09088897705078125
+[2026-12-24T13:28:13.327] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 677 ms 
+[2026-12-24T13:28:13.333] [INFO] debug-file - Finished :entry:default@GeneratePkgContextInfo... after 1 ms 
+[2026-12-24T13:28:13.335] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 685 ms 
+[2026-12-24T13:28:13.320] [DEBUG] debug-file - Change app api release type with 'Release'
+[2026-12-24T13:28:13.343] [DEBUG] debug-file - Clean CMakeCache.txt due to outdated CMake configuration.
+[2026-12-24T13:28:13.325] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 675 ms 
+[2026-12-24T13:28:13.327] [INFO] debug-file - Finished :entry:default@PreCheckSyscap... after 1 ms 
+[2026-12-24T13:28:13.336] [INFO] debug-file - Finished :entry:default@ProcessIntegratedHsp... after 1 ms 
+[2026-12-24T13:28:13.320] [DEBUG] debug-file - Change app compile API version with '5.0.0.71'
+[2026-12-24T13:28:13.344] [DEBUG] debug-file - - no fingerprint file, will remove stale cache CMakeCache.txt
+[2026-12-24T13:28:13.325] [INFO] debug-file - Finished :entry:default@CreateBuildProfile... after 2 ms 
+[2026-12-24T13:28:13.320] [DEBUG] debug-file - Change app target API version with '12'
+[2026-12-24T13:28:13.346] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is pushed to ready queue.
+[2026-12-24T13:28:13.348] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.349] [DEBUG] debug-file - Executing task :entry:default@MakePackInfo
+[2026-12-24T13:28:13.352] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.353] [DEBUG] debug-file - Executing task :entry:default@SyscapTransform
+[2026-12-24T13:28:13.363] [DEBUG] debug-file - default@SyscapTransform work[1] is submitted.
+[2026-12-24T13:28:13.363] [DEBUG] debug-file - default@SyscapTransform work[1] is pushed to ready queue.
+[2026-12-24T13:28:13.365] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.421] [DEBUG] debug-file - 12.0.2.0
+[2026-12-24T13:28:13.425] [DEBUG] debug-file - Executing task :entry:default@ProcessRouterMap
+[2026-12-24T13:28:13.424] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.428] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.433] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.435] [DEBUG] debug-file - Executing task :entry:default@GenerateLoaderJson
+[2026-12-24T13:28:13.441] [DEBUG] debug-file - entry : default@GenerateLoaderJson cost memory 0.7216415405273438
+[2026-12-24T13:28:13.442] [INFO] debug-file - Finished :entry:default@GenerateLoaderJson... after 7 ms 
+[2026-12-24T13:28:13.444] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.449] [DEBUG] debug-file - Use tool [/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/toolchains/restool]
+ [
+  '/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/toolchains/restool',
+  '-l',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resConfig.json'
+]
+[2026-12-24T13:28:13.445] [DEBUG] debug-file - Executing task :entry:default@CompileResource
+[2026-12-24T13:28:13.345] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is submitted.
+[2026-12-24T13:28:13.320] [DEBUG] debug-file - Change app minimum API version with '12'
+[2026-12-24T13:28:13.346] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.348] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.349] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.352] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.353] [DEBUG] debug-file - File: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/syscap.json' from 'sysCapJsonPath' is not exists, just ignore.
+[2026-12-24T13:28:13.363] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.365] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.423] [DEBUG] debug-file - entry : default@ProcessProfile cost memory 0.34093475341796875
+[2026-12-24T13:28:13.426] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.425] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.428] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.433] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.441] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 791 ms 
+[2026-12-24T13:28:13.451] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 426188800,
+  heapTotal: 250519552,
+  heapUsed: 162930080,
+  external: 5013460,
+  arrayBuffers: 211482
+} os memoryUsage :6.483295440673828
+[2026-12-24T13:28:13.444] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.321] [DEBUG] debug-file - Use cli appEnvironment
+[2026-12-24T13:28:13.346] [DEBUG] debug-file - Create  resident worker with id: 14.
+[2026-12-24T13:28:13.349] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.354] [DEBUG] debug-file - Task 'entry:default@SyscapTransform' cost while wrapping incremental declarations: 2 ms 
+[2026-12-24T13:28:13.363] [DEBUG] debug-file - A work dispatched to worker[14] failed because of worker busy.
+[2026-12-24T13:28:13.365] [DEBUG] debug-file - Executing task :entry:default@ProcessProfile
+[2026-12-24T13:28:13.423] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 773 ms 
+[2026-12-24T13:28:13.426] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.428] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@ProcessResource
+[2026-12-24T13:28:13.444] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@CompileResource
+[2026-12-24T13:28:13.322] [DEBUG] debug-file - entry : default@MergeProfile cost memory 0.156036376953125
+[2026-12-24T13:28:13.347] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] has been dispatched to worker[14].
+[2026-12-24T13:28:13.350] [DEBUG] debug-file - Module Pack Info:  {
+  summary: {
+    app: { bundleName: 'o***t', bundleType: 'app', version: [Object] },
+    modules: [ [Object] ]
+  },
+  packages: [
+    {
+      deviceType: [Array],
+      moduleType: 'entry',
+      deliveryWithInstall: true,
+      name: 'entry-default'
+    }
+  ]
+}
+[2026-12-24T13:28:13.354] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.363] [DEBUG] debug-file - Create  resident worker with id: 13.
+[2026-12-24T13:28:13.366] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.423] [INFO] debug-file - Finished :entry:default@ProcessProfile... after 58 ms 
+[2026-12-24T13:28:13.427] [DEBUG] debug-file - entry : default@ProcessRouterMap cost memory 0.0884552001953125
+[2026-12-24T13:28:13.430] [DEBUG] debug-file - Executing task :entry:default@ProcessResource
+[2026-12-24T13:28:13.322] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 672 ms 
+[2026-12-24T13:28:13.347] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is dispatched.
+[2026-12-24T13:28:13.351] [DEBUG] debug-file - entry : default@MakePackInfo cost memory 0.14434051513671875
+[2026-12-24T13:28:13.354] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.364] [DEBUG] debug-file - default@SyscapTransform work[1] has been dispatched to worker[13].
+[2026-12-24T13:28:13.366] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.427] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 777 ms 
+[2026-12-24T13:28:13.431] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.322] [INFO] debug-file - Finished :entry:default@MergeProfile... after 3 ms 
+[2026-12-24T13:28:13.347] [DEBUG] debug-file - entry : default@BuildNativeWithCmake cost memory 0.8945083618164062
+[2026-12-24T13:28:13.351] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 701 ms 
+[2026-12-24T13:28:13.364] [DEBUG] debug-file - default@SyscapTransform work[1] is dispatched.
+[2026-12-24T13:28:13.368] [DEBUG] debug-file - [
+  '/usr/bin/node',
+  '/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/ets/build-tools/ets-loader/bin/ark/ts2abc.js',
+  '--target-api-version',
+  '12',
+  '--target-api-sub-version',
+  'beta1'
+]
+[2026-12-24T13:28:13.427] [INFO] debug-file - Finished :entry:default@ProcessRouterMap... after 2 ms 
+[2026-12-24T13:28:13.431] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.351] [INFO] debug-file - Finished :entry:default@MakePackInfo... after 3 ms 
+[2026-12-24T13:28:13.364] [DEBUG] debug-file - entry : default@SyscapTransform cost memory 1.3279953002929688
+[2026-12-24T13:28:13.431] [DEBUG] debug-file - entry : default@ProcessResource cost memory 0.131256103515625
+[2026-12-24T13:28:13.432] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 782 ms 
+[2026-12-24T13:28:13.432] [INFO] debug-file - Finished :entry:default@ProcessResource... after 3 ms 
+[2026-12-24T13:28:13.483] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2026-12-24T13:28:13.485] [DEBUG] debug-file - entry : default@CompileResource cost memory 0.9778060913085938
+[2026-12-24T13:28:13.485] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 835 ms 
+[2026-12-24T13:28:13.499] [DEBUG] debug-file - build config:
+[2026-12-24T13:28:13.488] [DEBUG] debug-file - Executing task :entry:default@CompileArkTS
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - default@CompileArkTS work[2] is pushed to ready queue.
+[2026-12-24T13:28:13.487] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - default@CompileArkTS work[3] is pushed to ready queue.
+[2026-12-24T13:28:13.504] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:13.505] [DEBUG] debug-file - Executing task :entry:default@BuildJS
+[2026-12-24T13:28:13.508] [DEBUG] debug-file - entry : default@BuildJS cost memory 0.34195709228515625
+[2026-12-24T13:28:13.486] [INFO] debug-file - Finished :entry:default@CompileResource... after 41 ms 
+[2026-12-24T13:28:13.499] [DEBUG] debug-file - {
+  moduleType: 'entry',
+  perf: 0,
+  targetName: '.default',
+  packageManagerType: 'ohpm',
+  localPropertiesPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/local.properties',
+  isPreview: false,
+  isOhosTest: false,
+  isLocalTest: false,
+  buildMode: 'Debug',
+  watchMode: 'false',
+  aceProfilePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/base/profile',
+  etsLoaderPath: '/home/azuma/harmonyos/toolchain-ci/unpacked/ets/ets/build-tools/ets-loader',
+  modulePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+  testFrameworkPar: {
+    testMode: undefined,
+    coveragePathFilter: undefined,
+    coverageMode: undefined
+  },
+  needCoverageInsert: false,
+  debugLine: false,
+  projectTopDir: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft',
+  compileSdkVersion: 12,
+  compatibleSdkVersion: 12,
+  compatibleSdkVersionStage: 'beta1',
+  bundleName: 'o***t',
+  etsLoaderVersion: '5.0.0.71',
+  etsLoaderReleaseType: 'Release',
+  aotCompileMode: 'type',
+  apPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/modules.ap',
+  entryModuleName: 'entry',
+  entryModuleVersion: '1.0.0',
+  entryPackageName: 'entry',
+  allModuleNameHash: '64f7a1b2f3d2c4e465b4b11a9ae64417',
+  externalApiPaths: [],
+  compilerTypes: undefined,
+  isCrossplatform: false,
+  hvigorPluginFile: undefined,
+  compilePluginPath: undefined,
+  buildGeneratedProfilePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/profile/default',
+  bundleType: 'app',
+  arkTSVersion: undefined,
+  apiVersion: 12,
+  needCompleteSourcesMap: false,
+  isFaMode: false,
+  strictMode: undefined,
+  buildDir: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build',
+  deviceTypes: [ 'default', 'tablet' ],
+  useNormalizedOHMUrl: false,
+  pkgContextInfo: undefined,
+  ohPackagePathMap: {},
+  dependencyAliasMap: {},
+  permission: { requestPermissions: undefined, definePermissions: undefined },
+  integratedHsp: false,
+  projectArkOption: undefined,
+  sourceMapDir: undefined,
+  branchElimination: false,
+  transformLib: undefined,
+  caseSensitiveCheck: false,
+  tsImportSendable: false,
+  resolveConflictMode: true,
+  depName2RootPath: {},
+  depName2DepInfo: {},
+  rootPathSet: [ '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft' ],
+  useNativeResolver: true,
+  shouldEmitJs: true,
+  autoLazyImport: undefined,
+  allowEmptyBundleName: false,
+  singleFileEmit: false,
+  aceModuleJsonPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ark_module.json',
+  appResource: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ResourceTable.txt',
+  rawFileResource: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/rawfile',
+  resourceTableHash: '9fbbd64066e8132a2ac111c8fb504325',
+  runtimeOS: 'OpenHarmony',
+  sdkInfo: 'true:12:5.0.0.71:Release',
+  aceModuleRoot: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets',
+  compileMode: 'esmodule',
+  aceSuperVisualPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/supervisual',
+  aceBuildJson: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default/loader.json',
+  cachePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/cache/default/default@CompileArkTS/esmodule/debug',
+  aceModuleBuild: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets',
+  supportChunks: true,
+  declaredFilesPath: undefined,
+  pkgNameToPkgBriefInfo: {
+    entry: {
+      pkgRoot: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+      originalSourceRoots: undefined,
+      sourceRoots: [Array],
+      pkgName: 'entry'
+    }
+  },
+  projectModel: {
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main': {
+      moduleName: 'entry',
+      modulePkgPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+      belongProjectPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft'
+    },
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry': {
+      moduleName: 'entry',
+      modulePkgPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+      belongProjectPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft'
+    },
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft': {
+      moduleName: 'wordcraft',
+      modulePkgPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft',
+      belongProjectPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft'
+    }
+  },
+  pkgJsonFileHash: '1293d965f2b08aff79085c7fc7cdf4f5',
+  allModulePaths: [
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry'
+  ],
+  routerMap: {},
+  obfuscationOptions: undefined,
+  compileBlockPkg: [],
+  mockParams: {
+    decorator: '@MockSetup',
+    packageName: '@ohos/hamock',
+    etsSourceRootPath: 'src/main/ets',
+    mockConfigPath: undefined,
+    mockConfigKey2ModuleInfo: {}
+  },
+  copyCodeResourceEnable: true,
+  copyCodeResourceExcludes: [],
+  otherPaths: {
+    'entry/*': [ '../*', '../../../build/default/generated/profile/default/*' ]
+  },
+  collectImportersConfig: undefined
+}
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.487] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.504] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:13.509] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 859 ms 
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - default@CompileArkTS work[2] is submitted.
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[14] failed because of worker busy.
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - A work dispatched to worker[14] failed because of worker busy.
+[2026-12-24T13:28:13.509] [INFO] debug-file - Finished :entry:default@BuildJS... after 4 ms 
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[13] failed because of worker busy.
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - A work dispatched to worker[13] failed because of worker busy.
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[12] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - Create  resident worker with id: 12.
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[11] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - default@CompileArkTS work[3] has been dispatched to worker[12].
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[10] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - default@CompileArkTS work[3] is dispatched.
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[9] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.503] [DEBUG] debug-file - entry : default@CompileArkTS cost memory 1.4357147216796875
+[2026-12-24T13:28:13.501] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - A work dispatched to worker[7] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - A work dispatched to worker[6] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - A work dispatched to worker[5] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - Create  resident worker with id: 4.
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - default@CompileArkTS work[2] has been dispatched to worker[4].
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - default@CompileArkTS work[2] is dispatched.
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - CopyResources startTime: 134024326933407
+[2026-12-24T13:28:13.502] [DEBUG] debug-file - default@CompileArkTS work[3] is submitted.
+[2026-12-24T13:28:13.740] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 721186816,
+  heapTotal: 75100160,
+  heapUsed: 50750080,
+  external: 3960296,
+  arrayBuffers: 80123
+} os memoryUsage :6.734001159667969
+[2026-12-24T13:28:13.758] [DEBUG] debug-file - worker[13] has one work done.
+[2026-12-24T13:28:13.759] [DEBUG] debug-file - default@SyscapTransform work[1] done.
+[2026-12-24T13:28:13.759] [DEBUG] debug-file - A work dispatched to worker[13] failed because unable to get work from ready queue.
+[2026-12-24T13:28:13.759] [INFO] debug-file - Finished :entry:default@SyscapTransform... after 31 ms 
+[2026-12-24T13:28:13.892] [DEBUG] debug-file - worker[12] has one work done.
+[2026-12-24T13:28:13.893] [DEBUG] debug-file - CopyResources is end, endTime: 134024717324189
+[2026-12-24T13:28:13.893] [DEBUG] debug-file - default@CompileArkTS work[3] done.
+[2026-12-24T13:28:13.893] [DEBUG] debug-file - A work dispatched to worker[12] failed because unable to get work from ready queue.
+[2026-12-24T13:28:14.117] [DEBUG] debug-file - Not searching for unused variables given on the command line.
+-- The C compiler identification is Clang 15.0.4
+
+[2026-12-24T13:28:15.847] [DEBUG] debug-file - -- The CXX compiler identification is Clang 15.0.4
+
+[2026-12-24T13:28:17.424] [DEBUG] debug-file - worker[4] has one work error.
+[2026-12-24T13:28:17.425] [DEBUG] debug-file - Ark compile task finished.finished time is 134028249037373
+[2026-12-24T13:28:17.425] [DEBUG] debug-file - default@CompileArkTS work[2] failed.
+[2026-12-24T13:28:17.452] [DEBUG] debug-file - Update task entry:default@CompileArkTS output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets cache.
+[2026-12-24T13:28:17.453] [DEBUG] debug-file - Update task entry:default@BuildJS output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/js cache.
+[2026-12-24T13:28:17.432] [WARN] debug-file - BUILD FAILED in 5 s 782 ms 
+[2026-12-24T13:28:17.426] [ERROR] debug-file - Failed :entry:default@CompileArkTS... 
+[2026-12-24T13:28:17.452] [DEBUG] debug-file - Incremental task entry:default@CompileArkTS post-execution cost:3 ms .
+[2026-12-24T13:28:17.453] [DEBUG] debug-file - Incremental task entry:default@BuildJS post-execution cost:2 ms .
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/AppScope/app.json5 cache by regenerate.
+[2026-12-24T13:28:17.426] [DEBUG] debug-file - hvigor build process will be closed with an error.
+[2026-12-24T13:28:17.452] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Current worker pool is stopped or closed.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/module.json5 cache by regenerate.
+[2026-12-24T13:28:17.428] [DEBUG] debug-file - ERROR: stacktrace = Error: ArkTS Compiler Error
+[33m1 WARN: [33mArkTS:WARN File: /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets/pages/Index.ets:1:16
+ Currently module for 'libwordcraft.so' is not verified. If you're importing napi, its verification will be enabled in later SDK version. Please make sure the corresponding .d.ts file is provided and the napis are correctly declared.
+[39m
+[31m1 ERROR: [31mArkTS:ERROR File: /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets/pages/Index.ets:424:44
+ Property 'decoration' does not exist on type 'ButtonAttribute'.
+
+[39m
+[31mCOMPILE RESULT:FAIL {ERROR:2 WARN:1}[39m
+    at runArkPack (/home/azuma/harmonyos/toolchain-ci/command-line-tools/hvigor/hvigor-ohos-plugin/node_modules/@ohos/hvigor-arkts-compose/dist/src/arkts-pack.js:1:5434)
+[2026-12-24T13:28:17.452] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Clear worker 0.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:17.428] [ERROR] debug-file - Error: ArkTS Compiler Error
+[33m1 WARN: [33mArkTS:WARN File: /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets/pages/Index.ets:1:16
+ Currently module for 'libwordcraft.so' is not verified. If you're importing napi, its verification will be enabled in later SDK version. Please make sure the corresponding .d.ts file is provided and the napis are correctly declared.
+[39m
+[31m1 ERROR: [31mArkTS:ERROR File: /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets/pages/Index.ets:424:44
+ Property 'decoration' does not exist on type 'ButtonAttribute'.
+
+[39m
+[31mCOMPILE RESULT:FAIL {ERROR:2 WARN:1}[39m
+    at runArkPack (/home/azuma/harmonyos/toolchain-ci/command-line-tools/hvigor/hvigor-ohos-plugin/node_modules/@ohos/hvigor-arkts-compose/dist/src/arkts-pack.js:1:5434)
+[2026-12-24T13:28:17.452] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ark_module.json cache by regenerate.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Worker 0 has been cleared.
+[2026-12-24T13:28:17.453] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/base/profile cache by regenerate.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/resources/base/profile/main_pages.json cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Current idle worker size: 4.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigor/hvigor-config.json5 cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Current busy worker size: 1.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/oh-package.json5 cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Clear worker 1.
+[2026-12-24T13:28:17.433] [DEBUG] debug-file - Update task entry:default@PreBuild input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/oh-package.json5 cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Worker 1 has been cleared.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Incremental task entry:default@PreBuild post-execution cost:2 ms .
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Current idle worker size: 3.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@GenerateMetadata input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/module.json5 cache by regenerate.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Current busy worker size: 1.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@GenerateMetadata output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/hap_metadata/default/output_metadata.json cache.
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Clear worker 13.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Incremental task entry:default@GenerateMetadata post-execution cost:1 ms .
+[2026-12-24T13:28:17.463] [DEBUG] debug-file - Worker 13 has been cleared.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/AppScope/app.json5 cache by regenerate.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Current idle worker size: 2.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Current busy worker size: 1.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@MergeProfile input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/module.json5 cache by regenerate.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Clear worker 12.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@MergeProfile output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/merge_profile/default/module.json cache.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Worker 12 has been cleared.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Incremental task entry:default@MergeProfile post-execution cost:1 ms .
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Current idle worker size: 1.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@CreateBuildProfile input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/AppScope/app.json5 cache by regenerate.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Current busy worker size: 1.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@CreateBuildProfile input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Clear worker 4.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@CreateBuildProfile output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/profile/default/BuildProfile.ets cache.
+[2026-12-24T13:28:17.464] [DEBUG] debug-file - Worker 4 has been cleared.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Incremental task entry:default@CreateBuildProfile post-execution cost:1 ms .
+[2026-12-24T13:28:17.465] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-12-24T13:28:17.434] [DEBUG] debug-file - Update task entry:default@GeneratePkgContextInfo output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache.
+[2026-12-24T13:28:17.465] [DEBUG] debug-file - Current busy worker size: 1.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgContextInfo post-execution cost:1 ms .
+[2026-12-24T13:28:17.465] [DEBUG] debug-file - Clear worker 14.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Update task entry:default@ProcessIntegratedHsp output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build/cache/default/integrated_hsp/integratedHspCache.json cache.
+[2026-12-24T13:28:17.465] [DEBUG] debug-file - Worker 14 has been cleared.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Incremental task entry:default@ProcessIntegratedHsp post-execution cost:1 ms .
+[2026-12-24T13:28:17.465] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Update task entry:default@MakePackInfo input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/AppScope/app.json5 cache by regenerate.
+[2026-12-24T13:28:17.465] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Update task entry:default@MakePackInfo input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/module.json5 cache by regenerate.
+[2026-12-24T13:28:17.466] [DEBUG] debug-file - hvigor build process will be closed.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Update task entry:default@MakePackInfo input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:17.473] [DEBUG] debug-file - worker[0] exits with exit code 1.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Update task entry:default@MakePackInfo output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/pack.info cache.
+[2026-12-24T13:28:17.474] [DEBUG] debug-file - worker[1] exits with exit code 1.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Incremental task entry:default@MakePackInfo post-execution cost:1 ms .
+[2026-12-24T13:28:17.474] [DEBUG] debug-file - worker[12] exits with exit code 1.
+[2026-12-24T13:28:17.435] [DEBUG] debug-file - Update task entry:default@SyscapTransform input file:/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/toolchains/syscap_tool cache by regenerate.
+[2026-12-24T13:28:17.474] [DEBUG] debug-file - worker[13] exits with exit code 1.
+[2026-12-24T13:28:17.436] [DEBUG] debug-file - Update task entry:default@SyscapTransform input file:/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/ets/api/device-define cache by regenerate.
+[2026-12-24T13:28:17.474] [DEBUG] debug-file - worker[14] exits with exit code 1.
+[2026-12-24T13:28:17.443] [DEBUG] debug-file - Update task entry:default@SyscapTransform output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/syscap/default/rpcid.sc cache.
+[2026-12-24T13:28:17.475] [DEBUG] debug-file - Current worker pool is terminated.
+[2026-12-24T13:28:17.444] [DEBUG] debug-file - Incremental task entry:default@SyscapTransform post-execution cost:9 ms .
+[2026-12-24T13:28:17.477] [DEBUG] debug-file - worker[4] exits with exit code 1.
+[2026-12-24T13:28:17.444] [DEBUG] debug-file - Update task entry:default@ProcessProfile input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/merge_profile/default/module.json cache by regenerate.
+[2026-12-24T13:28:17.444] [DEBUG] debug-file - Update task entry:default@ProcessProfile output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/process_profile/default/module.json cache.
+[2026-12-24T13:28:17.444] [DEBUG] debug-file - Incremental task entry:default@ProcessProfile post-execution cost:1 ms .
+[2026-12-24T13:28:17.444] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/oh-package.json5 cache by regenerate.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/oh-package.json5 cache by regenerate.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/module.json5 cache by regenerate.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/router_map/default/temp-router-map.json cache.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Update task entry:default@ProcessRouterMap output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/router_map/default/loader-router-map.json cache.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Incremental task entry:default@ProcessRouterMap post-execution cost:1 ms .
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Update task entry:default@ProcessResource output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resConfig.json cache.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Update task entry:default@ProcessResource output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/opt-compression.json cache.
+[2026-12-24T13:28:17.445] [DEBUG] debug-file - Incremental task entry:default@ProcessResource post-execution cost:1 ms .
+[2026-12-24T13:28:17.446] [DEBUG] debug-file - Update task entry:default@GenerateLoaderJson input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/router_map/default/temp-router-map.json cache by regenerate.
+[2026-12-24T13:28:17.446] [DEBUG] debug-file - Update task entry:default@GenerateLoaderJson output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default/loader.json cache.
+[2026-12-24T13:28:17.446] [DEBUG] debug-file - Incremental task entry:default@GenerateLoaderJson post-execution cost:1 ms .
+[2026-12-24T13:28:17.446] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/resources cache by regenerate.
+[2026-12-24T13:28:17.447] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/AppScope/resources cache by regenerate.
+[2026-12-24T13:28:17.447] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/process_profile/default/module.json cache by regenerate.
+[2026-12-24T13:28:17.447] [DEBUG] debug-file - Update task entry:default@CompileResource input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resConfig.json cache by regenerate.
+[2026-12-24T13:28:17.447] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default cache.
+[2026-12-24T13:28:17.449] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/r/default/ResourceTable.h cache.
+[2026-12-24T13:28:17.449] [DEBUG] debug-file - Update task entry:default@CompileResource output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/r/default cache.
+[2026-12-24T13:28:17.449] [DEBUG] debug-file - Incremental task entry:default@CompileResource post-execution cost:3 ms .
+[2026-12-24T13:28:17.450] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default cache by regenerate.
+[2026-12-24T13:28:17.450] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2026-12-24T13:28:17.450] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ark_module.json cache by regenerate.
+[2026-12-24T13:28:17.450] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/base/profile cache by regenerate.
+[2026-12-24T13:28:17.450] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets cache by regenerate.
+[2026-12-24T13:28:17.451] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/profile/default/BuildProfile.ets cache by regenerate.
+[2026-12-24T13:28:25.992] [DEBUG] debug-file - env: nodejsVersion=v24.19.0
+[2026-12-24T13:28:26.244] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' }
+}
+[2026-12-24T13:28:26.260] [DEBUG] debug-file - hvigorfile, resolving /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigorfile.ts
+[2026-12-24T13:28:27.000] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: appTasks], plugins: [] } }
+[2026-12-24T13:28:27.160] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2026-12-24T13:28:27.163] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2026-12-24T13:28:27.170] [DEBUG] debug-file - Start recording SDK configuration permission data.
+[2026-12-24T13:28:27.197] [DEBUG] debug-file - Project task initialization takes 14 ms 
+[2026-12-24T13:28:27.200] [DEBUG] debug-file - hvigorfile, resolving /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/hvigorfile.ts
+[2026-12-24T13:28:27.211] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=entry, buildMode=debug
+[2026-12-24T13:28:27.218] [DEBUG] debug-file - Module entry task initialization takes 5 ms 
+[2026-12-24T13:28:27.220] [DEBUG] debug-file - project has submodules:entry
+[2026-12-24T13:28:27.230] [DEBUG] debug-file - Configuration task cost before running: 995 ms 
+[2026-12-24T13:28:27.232] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2026-12-24T13:28:27.243] [DEBUG] debug-file - Executing task :entry:default@PreBuild
+[2026-12-24T13:28:27.234] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2026-12-24T13:28:27.255] [DEBUG] debug-file - Executing task :entry:default@GenerateMetadata
+[2026-12-24T13:28:27.260] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.254] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:25.993] [DEBUG] debug-file - env: hvigor-config.json5 content = { modelVersion: '5.0.0', dependencies: {} }
+[2026-12-24T13:28:26.247] [DEBUG] debug-file - Cache service initialization finished in 3 ms 
+[2026-12-24T13:28:27.001] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: appTasks]
+[2026-12-24T13:28:27.161] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2026-12-24T13:28:27.164] [DEBUG] debug-file - No signingConfig found, initRemoteHspCache failed.
+[2026-12-24T13:28:27.182] [DEBUG] debug-file - Sdk init in 18 ms 
+[2026-12-24T13:28:27.197] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2026-12-24T13:28:27.204] [DEBUG] debug-file - hvigorfile, require result:  { default: { system: [Function: hapTasks], plugins: [] } }
+[2026-12-24T13:28:27.211] [DEBUG] debug-file - Target 'default' config: {}
+[2026-12-24T13:28:27.219] [DEBUG] debug-file - hvigorfile, binding custom plugins []
+[2026-12-24T13:28:27.221] [DEBUG] debug-file - start to load updatedOhPackageInfo to the disk
+[2026-12-24T13:28:27.232] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxPoolNum: undefined,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2026-12-24T13:28:27.250] [DEBUG] debug-file - Incremental task entry:default@PreBuild pre-execution cost: 5 ms .
+[2026-12-24T13:28:27.237] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2026-12-24T13:28:27.256] [DEBUG] debug-file - Task 'entry:default@GenerateMetadata' cost while wrapping incremental declarations: 2 ms 
+[2026-12-24T13:28:27.260] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.254] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:25.995] [DEBUG] debug-file - env: daemon=false
+[2026-12-24T13:28:27.161] [DEBUG] debug-file - Product 'default' build option: {}
+[2026-12-24T13:28:27.197] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigorfile.ts
+[2026-12-24T13:28:27.204] [DEBUG] debug-file - hvigorfile, binding system plugins [Function: hapTasks]
+[2026-12-24T13:28:27.212] [DEBUG] debug-file - Module 'entry' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "externalNativeOptions": {
+    "path": "./src/main/cpp/CMakeLists.txt",
+    "arguments": "",
+    "cppFlags": ""
+  }
+}
+[2026-12-24T13:28:27.219] [DEBUG] debug-file - hvigorfile, no custom plugins were found in /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/hvigorfile.ts
+[2026-12-24T13:28:27.223] [DEBUG] debug-file - load to the disk finished
+[2026-12-24T13:28:27.250] [DEBUG] debug-file - entry : default@PreBuild cost memory 0.312286376953125
+[2026-12-24T13:28:27.239] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.258] [DEBUG] debug-file - Incremental task entry:default@GenerateMetadata pre-execution cost: 2 ms .
+[2026-12-24T13:28:27.260] [DEBUG] debug-file - Executing task :entry:default@ConfigureCmake
+[2026-12-24T13:28:25.995] [DEBUG] debug-file - no-daemon, use the parent process.execArgv --max-old-space-size=8192,--expose-gc
+[2026-12-24T13:28:27.161] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2026-12-24T13:28:27.197] [DEBUG] debug-file - hvigorfile, resolve finished /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/hvigorfile.ts
+[2026-12-24T13:28:27.212] [DEBUG] debug-file - End initialize module-target build option map, moduleName=entry
+[2026-12-24T13:28:27.219] [DEBUG] debug-file - hvigorfile, resolve finished /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/hvigorfile.ts
+[2026-12-24T13:28:27.224] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-12-24T13:28:27.252] [INFO] debug-file - UP-TO-DATE :entry:default@PreBuild...  
+[2026-12-24T13:28:27.239] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.258] [DEBUG] debug-file - entry : default@GenerateMetadata cost memory 0.1347198486328125
+[2026-12-24T13:28:27.260] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.366] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.370] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.370] [DEBUG] debug-file - Executing task :entry:default@PreCheckSyscap
+[2026-12-24T13:28:27.372] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.381] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgContextInfo
+[2026-12-24T13:28:27.383] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.384] [DEBUG] debug-file - Executing task :entry:default@ProcessIntegratedHsp
+[2026-12-24T13:28:27.385] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.386] [DEBUG] debug-file - Executing task :entry:default@BuildNativeWithCmake
+[2026-12-24T13:28:27.388] [DEBUG] debug-file - Use tool [Cmake]
+ [
+  '/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build-tools/cmake/bin/cmake',
+  '-H/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/cpp',
+  '-B/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a',
+  '-DOHOS_ARCH=arm64-v8a',
+  '-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a',
+  '-DCMAKE_BUILD_TYPE=Debug',
+  '-DOHOS_SDK_NATIVE=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native',
+  '-DCMAKE_SYSTEM_NAME=OHOS',
+  '-DCMAKE_OHOS_ARCH_ABI=arm64-v8a',
+  '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
+  '-DCMAKE_TOOLCHAIN_FILE=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build/cmake/ohos.toolchain.cmake',
+  '-GNinja',
+  '-DCMAKE_MAKE_PROGRAM=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build-tools/cmake/bin/ninja',
+  '-DCMAKE_FIND_ROOT_PATH=/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/hvigor/arm64-v8a',
+  '-DPACKAGE_FIND_FILE=/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/hvigor/arm64-v8a/summary.cmake',
+  '--no-warn-unused-cli'
+]
+[2026-12-24T13:28:27.368] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.369] [DEBUG] debug-file - Executing task :entry:default@CreateBuildProfile
+[2026-12-24T13:28:27.212] [DEBUG] debug-file - Module 'entry' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default",
+  "externalNativeOptions": {
+    "path": "./src/main/cpp/CMakeLists.txt",
+    "arguments": "",
+    "cppFlags": ""
+  }
+} in this build.
+[2026-12-24T13:28:27.225] [DEBUG] debug-file - Module wordcraft Collected Dependency: 
+[2026-12-24T13:28:27.258] [INFO] debug-file - UP-TO-DATE :entry:default@GenerateMetadata...  
+[2026-12-24T13:28:27.260] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.366] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.370] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.370] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.372] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.381] [DEBUG] debug-file - Task 'entry:default@GeneratePkgContextInfo' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:27.383] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.384] [DEBUG] debug-file - entry:default@ProcessIntegratedHsp is not up-to-date, since the output file '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build/cache/default/integrated_hsp/integratedHspCache.json' does not exist.
+[2026-12-24T13:28:27.386] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.386] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.368] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.369] [DEBUG] debug-file - Task 'entry:default@CreateBuildProfile' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:27.225] [DEBUG] debug-file - Module wordcraft's total dependency: 0
+[2026-12-24T13:28:27.364] [DEBUG] debug-file - entry : default@ConfigureCmake cost memory -45.50909423828125
+[2026-12-24T13:28:27.366] [DEBUG] debug-file - Executing task :entry:default@MergeProfile
+[2026-12-24T13:28:27.370] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.381] [DEBUG] debug-file - entry : default@GeneratePkgContextInfo cost memory 0.0313873291015625
+[2026-12-24T13:28:27.384] [DEBUG] debug-file - Incremental task entry:default@ProcessIntegratedHsp pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.386] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.369] [DEBUG] debug-file - Incremental task entry:default@CreateBuildProfile pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.225] [DEBUG] debug-file - Start to initialize dependency information.
+[2026-12-24T13:28:27.364] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 129 ms 
+[2026-12-24T13:28:27.367] [DEBUG] debug-file - Incremental task entry:default@MergeProfile pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.371] [DEBUG] debug-file - entry : default@PreCheckSyscap cost memory 0.03110504150390625
+[2026-12-24T13:28:27.382] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 146 ms 
+[2026-12-24T13:28:27.384] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.369] [DEBUG] debug-file - entry : default@CreateBuildProfile cost memory 0.0909423828125
+[2026-12-24T13:28:27.226] [DEBUG] debug-file - Module entry Collected Dependency: 
+[2026-12-24T13:28:27.365] [INFO] debug-file - Finished :entry:default@ConfigureCmake... after 105 ms 
+[2026-12-24T13:28:27.394] [DEBUG] debug-file - Clean CMakeCache.txt due to outdated CMake configuration.
+[2026-12-24T13:28:27.367] [DEBUG] debug-file - entry : default@MergeProfile cost memory 0.10849761962890625
+[2026-12-24T13:28:27.371] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 135 ms 
+[2026-12-24T13:28:27.382] [INFO] debug-file - Finished :entry:default@GeneratePkgContextInfo... after 1 ms 
+[2026-12-24T13:28:27.384] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.369] [INFO] debug-file - UP-TO-DATE :entry:default@CreateBuildProfile...  
+[2026-12-24T13:28:27.226] [DEBUG] debug-file - Module entry's total dependency: 0
+[2026-12-24T13:28:27.396] [DEBUG] debug-file - - no fingerprint file, will remove stale cache CMakeCache.txt
+[2026-12-24T13:28:27.367] [INFO] debug-file - UP-TO-DATE :entry:default@MergeProfile...  
+[2026-12-24T13:28:27.371] [INFO] debug-file - Finished :entry:default@PreCheckSyscap... after 1 ms 
+[2026-12-24T13:28:27.384] [DEBUG] debug-file - entry : default@ProcessIntegratedHsp cost memory 0.07695770263671875
+[2026-12-24T13:28:27.228] [DEBUG] debug-file - Configuration phase cost:975 ms 
+[2026-12-24T13:28:27.398] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is pushed to ready queue.
+[2026-12-24T13:28:27.401] [DEBUG] debug-file - Executing task :entry:default@MakePackInfo
+[2026-12-24T13:28:27.401] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.404] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.404] [DEBUG] debug-file - Executing task :entry:default@SyscapTransform
+[2026-12-24T13:28:27.413] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.416] [DEBUG] debug-file - Executing task :entry:default@ProcessRouterMap
+[2026-12-24T13:28:27.416] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.419] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.423] [DEBUG] debug-file - Executing task :entry:default@GenerateLoaderJson
+[2026-12-24T13:28:27.422] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.427] [DEBUG] debug-file - Incremental task entry:default@GenerateLoaderJson pre-execution cost: 3 ms .
+[2026-12-24T13:28:27.429] [INFO] debug-file - UP-TO-DATE :entry:default@GenerateLoaderJson...  
+[2026-12-24T13:28:27.431] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.432] [DEBUG] debug-file - Executing task :entry:default@CompileResource
+[2026-12-24T13:28:27.436] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.437] [DEBUG] debug-file - Executing task :entry:default@CompileArkTS
+[2026-12-24T13:28:27.443] [DEBUG] debug-file - build config:
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - default@CompileArkTS work[1] is pushed to ready queue.
+[2026-12-24T13:28:27.449] [DEBUG] debug-file - default@CompileArkTS work[2] is pushed to ready queue.
+[2026-12-24T13:28:27.452] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:27.453] [DEBUG] debug-file - Executing task :entry:default@BuildJS
+[2026-12-24T13:28:27.455] [DEBUG] debug-file - entry : default@BuildJS cost memory 0.6041183471679688
+[2026-12-24T13:28:27.397] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is submitted.
+[2026-12-24T13:28:27.385] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 149 ms 
+[2026-12-24T13:28:27.398] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.403] [DEBUG] debug-file - Incremental task entry:default@MakePackInfo pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.401] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.404] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.404] [DEBUG] debug-file - File: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/syscap.json' from 'sysCapJsonPath' is not exists, just ignore.
+[2026-12-24T13:28:27.413] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.418] [DEBUG] debug-file - Incremental task entry:default@ProcessRouterMap pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.416] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.419] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.422] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.428] [DEBUG] debug-file - entry : default@GenerateLoaderJson cost memory 0.5713348388671875
+[2026-12-24T13:28:27.431] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.434] [DEBUG] debug-file - Incremental task entry:default@CompileResource pre-execution cost: 2 ms .
+[2026-12-24T13:28:27.436] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.445] [DEBUG] debug-file - {
+  moduleType: 'entry',
+  perf: 0,
+  targetName: '.default',
+  packageManagerType: 'ohpm',
+  localPropertiesPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/local.properties',
+  isPreview: false,
+  isOhosTest: false,
+  isLocalTest: false,
+  buildMode: 'Debug',
+  watchMode: 'false',
+  aceProfilePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/base/profile',
+  etsLoaderPath: '/home/azuma/harmonyos/toolchain-ci/unpacked/ets/ets/build-tools/ets-loader',
+  modulePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+  testFrameworkPar: {
+    testMode: undefined,
+    coveragePathFilter: undefined,
+    coverageMode: undefined
+  },
+  needCoverageInsert: false,
+  debugLine: false,
+  projectTopDir: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft',
+  compileSdkVersion: 12,
+  compatibleSdkVersion: 12,
+  compatibleSdkVersionStage: 'beta1',
+  bundleName: 'o***t',
+  etsLoaderVersion: '5.0.0.71',
+  etsLoaderReleaseType: 'Release',
+  aotCompileMode: 'type',
+  apPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/modules.ap',
+  entryModuleName: 'entry',
+  entryModuleVersion: '1.0.0',
+  entryPackageName: 'entry',
+  allModuleNameHash: '64f7a1b2f3d2c4e465b4b11a9ae64417',
+  externalApiPaths: [],
+  compilerTypes: undefined,
+  isCrossplatform: false,
+  hvigorPluginFile: undefined,
+  compilePluginPath: undefined,
+  buildGeneratedProfilePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/profile/default',
+  bundleType: 'app',
+  arkTSVersion: undefined,
+  apiVersion: 12,
+  needCompleteSourcesMap: false,
+  isFaMode: false,
+  strictMode: undefined,
+  buildDir: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build',
+  deviceTypes: [ 'default', 'tablet' ],
+  useNormalizedOHMUrl: false,
+  pkgContextInfo: undefined,
+  ohPackagePathMap: {},
+  dependencyAliasMap: {},
+  permission: { requestPermissions: undefined, definePermissions: undefined },
+  integratedHsp: false,
+  projectArkOption: undefined,
+  sourceMapDir: undefined,
+  branchElimination: false,
+  transformLib: undefined,
+  caseSensitiveCheck: false,
+  tsImportSendable: false,
+  resolveConflictMode: true,
+  depName2RootPath: {},
+  depName2DepInfo: {},
+  rootPathSet: [ '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft' ],
+  useNativeResolver: true,
+  shouldEmitJs: true,
+  autoLazyImport: undefined,
+  allowEmptyBundleName: false,
+  singleFileEmit: false,
+  aceModuleJsonPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ark_module.json',
+  appResource: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ResourceTable.txt',
+  rawFileResource: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/rawfile',
+  resourceTableHash: '9fbbd64066e8132a2ac111c8fb504325',
+  runtimeOS: 'OpenHarmony',
+  sdkInfo: 'true:12:5.0.0.71:Release',
+  aceModuleRoot: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets',
+  compileMode: 'esmodule',
+  aceSuperVisualPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/supervisual',
+  aceBuildJson: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default/loader.json',
+  cachePath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/cache/default/default@CompileArkTS/esmodule/debug',
+  aceModuleBuild: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets',
+  supportChunks: true,
+  declaredFilesPath: undefined,
+  pkgNameToPkgBriefInfo: {
+    entry: {
+      pkgRoot: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+      originalSourceRoots: undefined,
+      sourceRoots: [Array],
+      pkgName: 'entry'
+    }
+  },
+  projectModel: {
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main': {
+      moduleName: 'entry',
+      modulePkgPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+      belongProjectPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft'
+    },
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry': {
+      moduleName: 'entry',
+      modulePkgPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry',
+      belongProjectPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft'
+    },
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft': {
+      moduleName: 'wordcraft',
+      modulePkgPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft',
+      belongProjectPath: '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft'
+    }
+  },
+  pkgJsonFileHash: '1293d965f2b08aff79085c7fc7cdf4f5',
+  allModulePaths: [
+    '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry'
+  ],
+  routerMap: {},
+  obfuscationOptions: undefined,
+  compileBlockPkg: [],
+  mockParams: {
+    decorator: '@MockSetup',
+    packageName: '@ohos/hamock',
+    etsSourceRootPath: 'src/main/ets',
+    mockConfigPath: undefined,
+    mockConfigKey2ModuleInfo: {}
+  },
+  copyCodeResourceEnable: true,
+  copyCodeResourceExcludes: [],
+  otherPaths: {
+    'entry/*': [ '../*', '../../../build/default/generated/profile/default/*' ]
+  },
+  collectImportersConfig: undefined
+}
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.449] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.452] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:27.455] [DEBUG] debug-file - runTaskFromQueue task cost before running: 1 s 219 ms 
+[2026-12-24T13:28:27.385] [INFO] debug-file - Finished :entry:default@ProcessIntegratedHsp... after 1 ms 
+[2026-12-24T13:28:27.398] [DEBUG] debug-file - Create  resident worker with id: 14.
+[2026-12-24T13:28:27.403] [DEBUG] debug-file - entry : default@MakePackInfo cost memory 0.1278839111328125
+[2026-12-24T13:28:27.405] [DEBUG] debug-file - Task 'entry:default@SyscapTransform' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:27.414] [DEBUG] debug-file - Executing task :entry:default@ProcessProfile
+[2026-12-24T13:28:27.418] [DEBUG] debug-file - entry : default@ProcessRouterMap cost memory 0.12131500244140625
+[2026-12-24T13:28:27.420] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@ProcessResource
+[2026-12-24T13:28:27.431] [DEBUG] debug-file - restool module names: entry; moduleName=entry, taskName=default@CompileResource
+[2026-12-24T13:28:27.435] [DEBUG] debug-file - entry : default@CompileResource cost memory -0.01856231689453125
+[2026-12-24T13:28:27.446] [DEBUG] debug-file - default@CompileArkTS work[1] is submitted.
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[14] failed because of worker busy.
+[2026-12-24T13:28:27.449] [DEBUG] debug-file - A work dispatched to worker[14] failed because of worker busy.
+[2026-12-24T13:28:27.455] [INFO] debug-file - Finished :entry:default@BuildJS... after 2 ms 
+[2026-12-24T13:28:27.399] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] has been dispatched to worker[14].
+[2026-12-24T13:28:27.403] [INFO] debug-file - UP-TO-DATE :entry:default@MakePackInfo...  
+[2026-12-24T13:28:27.411] [DEBUG] debug-file - Incremental task entry:default@SyscapTransform pre-execution cost: 7 ms .
+[2026-12-24T13:28:27.415] [DEBUG] debug-file - Incremental task entry:default@ProcessProfile pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.420] [DEBUG] debug-file - Executing task :entry:default@ProcessResource
+[2026-12-24T13:28:27.418] [INFO] debug-file - UP-TO-DATE :entry:default@ProcessRouterMap...  
+[2026-12-24T13:28:27.435] [INFO] debug-file - UP-TO-DATE :entry:default@CompileResource...  
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[13] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.449] [DEBUG] debug-file - Create  resident worker with id: 13.
+[2026-12-24T13:28:27.400] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] is dispatched.
+[2026-12-24T13:28:27.411] [DEBUG] debug-file - entry : default@SyscapTransform cost memory 0.10059356689453125
+[2026-12-24T13:28:27.415] [DEBUG] debug-file - entry : default@ProcessProfile cost memory 0.12633514404296875
+[2026-12-24T13:28:27.421] [DEBUG] debug-file - Incremental task entry:default@ProcessResource pre-execution cost: 1 ms .
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[12] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.450] [DEBUG] debug-file - default@CompileArkTS work[2] has been dispatched to worker[13].
+[2026-12-24T13:28:27.400] [DEBUG] debug-file - entry : default@BuildNativeWithCmake cost memory 1.1061859130859375
+[2026-12-24T13:28:27.412] [INFO] debug-file - UP-TO-DATE :entry:default@SyscapTransform...  
+[2026-12-24T13:28:27.415] [INFO] debug-file - UP-TO-DATE :entry:default@ProcessProfile...  
+[2026-12-24T13:28:27.421] [DEBUG] debug-file - entry : default@ProcessResource cost memory 0.1281585693359375
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[11] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.450] [DEBUG] debug-file - default@CompileArkTS work[2] is dispatched.
+[2026-12-24T13:28:27.421] [INFO] debug-file - UP-TO-DATE :entry:default@ProcessResource...  
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[10] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.450] [DEBUG] debug-file - entry : default@CompileArkTS cost memory 1.4447021484375
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[9] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[8] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.447] [DEBUG] debug-file - A work dispatched to worker[7] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - A work dispatched to worker[6] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - A work dispatched to worker[5] failed because unable to get work from ready queue.
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - Create  resident worker with id: 4.
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - default@CompileArkTS work[1] has been dispatched to worker[4].
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - default@CompileArkTS work[1] is dispatched.
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - CopyResources startTime: 134038273227044
+[2026-12-24T13:28:27.448] [DEBUG] debug-file - default@CompileArkTS work[2] is submitted.
+[2026-12-24T13:28:27.850] [DEBUG] debug-file - worker[13] has one work done.
+[2026-12-24T13:28:27.851] [DEBUG] debug-file - CopyResources is end, endTime: 134038675333282
+[2026-12-24T13:28:27.851] [DEBUG] debug-file - default@CompileArkTS work[2] done.
+[2026-12-24T13:28:27.851] [DEBUG] debug-file - A work dispatched to worker[13] failed because unable to get work from ready queue.
+[2026-12-24T13:28:28.128] [DEBUG] debug-file - Not searching for unused variables given on the command line.
+-- The C compiler identification is Clang 15.0.4
+
+[2026-12-24T13:28:30.360] [DEBUG] debug-file - -- The CXX compiler identification is Clang 15.0.4
+
+[2026-12-24T13:28:31.722] [INFO] debug-file - [33mWARN: [33mArkTS:WARN File: /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets/pages/Index.ets:1:16
+ Currently module for 'libwordcraft.so' is not verified. If you're importing napi, its verification will be enabled in later SDK version. Please make sure the corresponding .d.ts file is provided and the napis are correctly declared.
+[39m
+
+[2026-12-24T13:28:31.724] [DEBUG] debug-file - worker[4] has one work done.
+[2026-12-24T13:28:31.729] [DEBUG] debug-file - default@CompileArkTS work[1] done.
+[2026-12-24T13:28:31.731] [INFO] debug-file - Finished :entry:default@CompileArkTS... after 3 s 370 ms 
+[2026-12-24T13:28:31.730] [DEBUG] debug-file - A work dispatched to worker[4] failed because unable to get work from ready queue.
+[2026-12-24T13:28:31.733] [DEBUG] debug-file - worker[4] encounters error: ENOENT: no such file or directory, scandir '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/cache/default/default@CompileArkTS/esmodule/debug/compiler.cache/modules'.
+[2026-12-24T13:28:31.739] [DEBUG] debug-file - worker[4] exits with exit code 1.
+[2026-12-24T13:28:31.740] [DEBUG] debug-file - A work dispatched to worker[4] failed because unable to get work from ready queue.
+[2026-12-24T13:28:32.241] [DEBUG] debug-file - -- Detecting C compiler ABI info
+
+[2026-12-24T13:28:32.447] [DEBUG] debug-file - -- Detecting C compiler ABI info - done
+
+[2026-12-24T13:28:32.451] [DEBUG] debug-file - -- Check for working C compiler: /home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/llvm/bin/clang - skipped
+
+[2026-12-24T13:28:32.452] [DEBUG] debug-file - -- Detecting C compile features
+
+[2026-12-24T13:28:32.453] [DEBUG] debug-file - -- Detecting C compile features - done
+
+[2026-12-24T13:28:32.522] [DEBUG] debug-file - -- Detecting CXX compiler ABI info
+
+[2026-12-24T13:28:32.718] [DEBUG] debug-file - -- Detecting CXX compiler ABI info - done
+
+[2026-12-24T13:28:32.722] [DEBUG] debug-file - -- Check for working CXX compiler: /home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/llvm/bin/clang++ - skipped
+
+[2026-12-24T13:28:32.723] [DEBUG] debug-file - -- Detecting CXX compile features
+-- Detecting CXX compile features - done
+
+[2026-12-24T13:28:32.723] [DEBUG] debug-file - -- Configuring done (4.7s)
+
+[2026-12-24T13:28:32.725] [DEBUG] debug-file - -- Generating done (0.0s)
+
+[2026-12-24T13:28:32.730] [DEBUG] debug-file - -- Build files have been written to: /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a
+
+[2026-12-24T13:28:32.734] [DEBUG] debug-file - worker[14] has one work done.
+[2026-12-24T13:28:32.748] [DEBUG] debug-file - default@BuildNativeWithCmake work[0] done.
+[2026-12-24T13:28:32.748] [DEBUG] debug-file - A work dispatched to worker[14] failed because unable to get work from ready queue.
+[2026-12-24T13:28:32.750] [DEBUG] debug-file - Executing task :entry:default@BuildNativeWithNinja
+[2026-12-24T13:28:32.749] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:32.750] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:32.748] [INFO] debug-file - Finished :entry:default@BuildNativeWithCmake... after 4 s 776 ms 
+[2026-12-24T13:28:32.749] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:32.751] [DEBUG] debug-file - Use tool [Ninja]
+ [
+  '/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/build-tools/cmake/bin/ninja',
+  '-C',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a'
+]
+[2026-12-24T13:28:32.752] [DEBUG] debug-file - default@BuildNativeWithNinja work[3] is submitted.
+[2026-12-24T13:28:32.752] [DEBUG] debug-file - default@BuildNativeWithNinja work[3] is pushed to ready queue.
+[2026-12-24T13:28:32.759] [DEBUG] debug-file - Copy STL libc++_shared.so to /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a due to OHOS_STL is 'c++_shared'
+[2026-12-24T13:28:32.750] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:32.752] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:32.752] [DEBUG] debug-file - default@BuildNativeWithNinja work[3] has been dispatched to worker[14].
+[2026-12-24T13:28:32.752] [DEBUG] debug-file - default@BuildNativeWithNinja work[3] is dispatched.
+[2026-12-24T13:28:32.765] [DEBUG] debug-file - ninja: Entering directory `/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/.cxx/default/default/debug/arm64-v8a'
+
+[2026-12-24T13:28:32.768] [DEBUG] debug-file - entry : default@BuildNativeWithNinja cost memory 1.5036239624023438
+[2026-12-24T13:28:33.364] [DEBUG] debug-file - [1/2] Building CXX object CMakeFiles/wordcraft.dir/napi_init.cpp.o
+clang++: warning: argument unused during compilation: '--gcc-toolchain=/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/native/llvm' [-Wunused-command-line-argument]
+
+[2026-12-24T13:28:33.566] [DEBUG] debug-file - [2/2] Linking CXX shared library /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libwordcraft.so
+
+[2026-12-24T13:28:33.566] [DEBUG] debug-file - worker[14] has one work done.
+[2026-12-24T13:28:33.571] [DEBUG] debug-file - default@BuildNativeWithNinja work[3] done.
+[2026-12-24T13:28:33.572] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:33.572] [DEBUG] debug-file - Executing task :entry:default@ProcessLibs
+[2026-12-24T13:28:33.571] [DEBUG] debug-file - A work dispatched to worker[14] failed because unable to get work from ready queue.
+[2026-12-24T13:28:33.572] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:33.575] [DEBUG] debug-file - Check content hash for /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libwordcraft.so
+[2026-12-24T13:28:33.571] [INFO] debug-file - Finished :entry:default@BuildNativeWithNinja... after 817 ms 
+[2026-12-24T13:28:33.647] [DEBUG] debug-file - Check content hash for /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libc++_shared.so
+[2026-12-24T13:28:33.653] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:33.653] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:33.656] [DEBUG] debug-file - default@ProcessLibs work[4] is pushed to ready queue.
+[2026-12-24T13:28:33.655] [DEBUG] debug-file - default@ProcessLibs work[4] is submitted.
+[2026-12-24T13:28:33.656] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:33.656] [DEBUG] debug-file - default@ProcessLibs work[4] has been dispatched to worker[14].
+[2026-12-24T13:28:33.656] [DEBUG] debug-file - default@ProcessLibs work[4] is dispatched.
+[2026-12-24T13:28:33.656] [DEBUG] debug-file - entry : default@ProcessLibs cost memory 1.335296630859375
+[2026-12-24T13:28:33.660] [DEBUG] debug-file - Link /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libwordcraft.so to /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/libs/default/arm64-v8a/libwordcraft.so successfully.
+[2026-12-24T13:28:33.661] [DEBUG] debug-file - Link /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libc++_shared.so to /home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/libs/default/arm64-v8a/libc++_shared.so successfully.
+[2026-12-24T13:28:33.661] [DEBUG] debug-file - worker[14] has one work done.
+[2026-12-24T13:28:33.662] [DEBUG] debug-file - default@ProcessLibs work[4] done.
+[2026-12-24T13:28:33.664] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:33.665] [DEBUG] debug-file - Executing task :entry:default@DoNativeStrip
+[2026-12-24T13:28:33.666] [DEBUG] debug-file - default@DoNativeStrip work[5] is pushed to ready queue.
+[2026-12-24T13:28:33.662] [DEBUG] debug-file - A work dispatched to worker[14] failed because unable to get work from ready queue.
+[2026-12-24T13:28:33.664] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:33.665] [DEBUG] debug-file - Task 'entry:default@DoNativeStrip' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:33.667] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:33.663] [INFO] debug-file - Finished :entry:default@ProcessLibs... after 87 ms 
+[2026-12-24T13:28:33.666] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:33.667] [DEBUG] debug-file - default@DoNativeStrip work[5] has been dispatched to worker[14].
+[2026-12-24T13:28:33.666] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:33.667] [DEBUG] debug-file - default@DoNativeStrip work[5] is dispatched.
+[2026-12-24T13:28:33.666] [DEBUG] debug-file - default@DoNativeStrip work[5] is submitted.
+[2026-12-24T13:28:33.667] [DEBUG] debug-file - entry : default@DoNativeStrip cost memory 0.19109344482421875
+[2026-12-24T13:28:33.678] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 972001280,
+  heapTotal: 87158784,
+  heapUsed: 51357072,
+  external: 6315314,
+  arrayBuffers: 91567
+} os memoryUsage :7.080829620361328
+[2026-12-24T13:28:33.691] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 972132352,
+  heapTotal: 87158784,
+  heapUsed: 51562688,
+  external: 6315354,
+  arrayBuffers: 91567
+} os memoryUsage :7.076808929443359
+[2026-12-24T13:28:33.709] [DEBUG] debug-file - worker[14] has one work done.
+[2026-12-24T13:28:33.710] [DEBUG] debug-file - default@DoNativeStrip work[5] done.
+[2026-12-24T13:28:33.712] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:33.713] [DEBUG] debug-file - Executing task :entry:default@CacheNativeLibs
+[2026-12-24T13:28:33.715] [DEBUG] debug-file - default@CacheNativeLibs work[6] is pushed to ready queue.
+[2026-12-24T13:28:33.710] [DEBUG] debug-file - A work dispatched to worker[14] failed because unable to get work from ready queue.
+[2026-12-24T13:28:33.712] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:33.714] [DEBUG] debug-file - Task 'entry:default@CacheNativeLibs' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:33.715] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:33.710] [INFO] debug-file - Finished :entry:default@DoNativeStrip... after 42 ms 
+[2026-12-24T13:28:33.714] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:33.715] [DEBUG] debug-file - default@CacheNativeLibs work[6] has been dispatched to worker[14].
+[2026-12-24T13:28:33.714] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:33.716] [DEBUG] debug-file - default@CacheNativeLibs work[6] is dispatched.
+[2026-12-24T13:28:33.714] [DEBUG] debug-file - default@CacheNativeLibs work[6] is submitted.
+[2026-12-24T13:28:33.716] [DEBUG] debug-file - entry : default@CacheNativeLibs cost memory 0.17473602294921875
+[2026-12-24T13:28:34.072] [DEBUG] debug-file - worker[14] has one work done.
+[2026-12-24T13:28:34.072] [DEBUG] debug-file - default@CacheNativeLibs work[6] done.
+[2026-12-24T13:28:34.074] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.078] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.079] [DEBUG] debug-file - Executing task :entry:default@PackageHap
+[2026-12-24T13:28:34.081] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.083] [DEBUG] debug-file - Use tool [/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/toolchains/lib/app_packing_tool.jar]
+ [
+  'java',
+  '-Dfile.encoding=utf-8',
+  '-jar',
+  '/home/azuma/harmonyos/toolchain-ci/ohos-sdk/12/toolchains/lib/app_packing_tool.jar',
+  '--mode',
+  'hap',
+  '--force',
+  'true',
+  '--lib-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/stripped_native_libs/default',
+  '--json-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/package/default/module.json',
+  '--resources-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources',
+  '--index-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources.index',
+  '--pack-info-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/pack.info',
+  '--out-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/entry-default-unsigned.hap',
+  '--rpcid-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/syscap/default/rpcid.sc',
+  '--ets-path',
+  '/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets'
+]
+[2026-12-24T13:28:34.084] [DEBUG] debug-file - default@PackageHap work[7] is submitted.
+[2026-12-24T13:28:34.085] [DEBUG] debug-file - default@PackageHap work[7] is pushed to ready queue.
+[2026-12-24T13:28:34.072] [DEBUG] debug-file - A work dispatched to worker[14] failed because unable to get work from ready queue.
+[2026-12-24T13:28:34.074] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.078] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.081] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.085] [DEBUG] debug-file - A work dispatched to worker[15] failed because unable to get work from ready queue.
+[2026-12-24T13:28:34.073] [INFO] debug-file - Finished :entry:default@CacheNativeLibs... after 6 ms 
+[2026-12-24T13:28:34.075] [DEBUG] debug-file - Executing task :entry:default@GeneratePkgModuleJson
+[2026-12-24T13:28:34.085] [DEBUG] debug-file - default@PackageHap work[7] has been dispatched to worker[14].
+[2026-12-24T13:28:34.075] [DEBUG] debug-file - Task 'entry:default@GeneratePkgModuleJson' cost while wrapping incremental declarations: 1 ms 
+[2026-12-24T13:28:34.085] [DEBUG] debug-file - default@PackageHap work[7] is dispatched.
+[2026-12-24T13:28:34.075] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.087] [DEBUG] debug-file - entry : default@PackageHap cost memory 0.8690338134765625
+[2026-12-24T13:28:34.075] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.076] [DEBUG] debug-file - entry : default@GeneratePkgModuleJson cost memory 0.053314208984375
+[2026-12-24T13:28:34.076] [DEBUG] debug-file - runTaskFromQueue task cost before running: 7 s 841 ms 
+[2026-12-24T13:28:34.076] [INFO] debug-file - Finished :entry:default@GeneratePkgModuleJson... after 2 ms 
+[2026-12-24T13:28:34.090] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 1011978240,
+  heapTotal: 163082240,
+  heapUsed: 92511080,
+  external: 6306566,
+  arrayBuffers: 82333
+} os memoryUsage :7.117549896240234
+[2026-12-24T13:28:34.369] [DEBUG] debug-file - worker[14] has one work done.
+[2026-12-24T13:28:34.369] [DEBUG] debug-file - default@PackageHap work[7] done.
+[2026-12-24T13:28:34.373] [DEBUG] debug-file - Executing task :entry:default@SignHap
+[2026-12-24T13:28:34.376] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.377] [DEBUG] debug-file - Executing task :entry:default@CollectDebugSymbol
+[2026-12-24T13:28:34.372] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.379] [DEBUG] debug-file - Executing task :entry:assembleHap
+[2026-12-24T13:28:34.388] [DEBUG] debug-file - Update task entry:default@BuildJS output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/js cache.
+[2026-12-24T13:28:34.381] [DEBUG] debug-file - BUILD SUCCESSFUL in 8 s 146 ms 
+[2026-12-24T13:28:34.386] [DEBUG] debug-file - Update task entry:default@CompileArkTS output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets cache.
+[2026-12-24T13:28:34.370] [DEBUG] debug-file - A work dispatched to worker[14] failed because unable to get work from ready queue.
+[2026-12-24T13:28:34.374] [WARN] debug-file - No signingConfig found for product default
+[2026-12-24T13:28:34.376] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.377] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.372] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.379] [DEBUG] debug-file - entry : assembleHap cost memory 0.0106964111328125
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@PreBuild is up-to-date.
+[2026-12-24T13:28:34.388] [DEBUG] debug-file - Incremental task entry:default@BuildJS post-execution cost:3 ms .
+[2026-12-24T13:28:34.386] [DEBUG] debug-file - Incremental task entry:default@CompileArkTS post-execution cost:3 ms .
+[2026-12-24T13:28:34.370] [INFO] debug-file - Finished :entry:default@PackageHap... after 289 ms 
+[2026-12-24T13:28:34.374] [DEBUG] debug-file - jsonObjWithoutParam {} at undefined
+[2026-12-24T13:28:34.377] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.379] [DEBUG] debug-file - runTaskFromQueue task cost before running: 8 s 143 ms 
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@GenerateMetadata is up-to-date.
+[2026-12-24T13:28:34.388] [DEBUG] debug-file - Update task entry:default@ProcessLibs input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:34.386] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default cache by regenerate.
+[2026-12-24T13:28:34.374] [DEBUG] debug-file - jsonObjWithoutParam {"name":"entry","version":"1.0.0","description":"entry module","main":"","author":"tzhazuma","license":"Apache-2.0","dependencies":{}} at undefined
+[2026-12-24T13:28:34.377] [DEBUG] debug-file - entry : default@CollectDebugSymbol cost memory 0.160858154296875
+[2026-12-24T13:28:34.379] [INFO] debug-file - Finished :entry:assembleHap... after 1 ms 
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@MergeProfile is up-to-date.
+[2026-12-24T13:28:34.388] [DEBUG] debug-file - Update task entry:default@ProcessLibs input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build-profile.json5 cache by regenerate.
+[2026-12-24T13:28:34.386] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2026-12-24T13:28:34.375] [DEBUG] debug-file - entry : default@SignHap cost memory 0.064605712890625
+[2026-12-24T13:28:34.378] [DEBUG] debug-file - runTaskFromQueue task cost before running: 8 s 142 ms 
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@CreateBuildProfile is up-to-date.
+[2026-12-24T13:28:34.388] [DEBUG] debug-file - Update task entry:default@ProcessLibs output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/libs/default cache.
+[2026-12-24T13:28:34.386] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ark_module.json cache by regenerate.
+[2026-12-24T13:28:34.375] [DEBUG] debug-file - runTaskFromQueue task cost before running: 8 s 139 ms 
+[2026-12-24T13:28:34.378] [INFO] debug-file - Finished :entry:default@CollectDebugSymbol... after 1 ms 
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - Update task entry:default@GeneratePkgContextInfo output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default/pkgContextInfo.json cache.
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Incremental task entry:default@ProcessLibs post-execution cost:1 ms .
+[2026-12-24T13:28:34.387] [DEBUG] debug-file - Update task entry:default@BuildJS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/base/profile cache by regenerate.
+[2026-12-24T13:28:34.375] [INFO] debug-file - Finished :entry:default@SignHap... after 2 ms 
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgContextInfo post-execution cost:1 ms .
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Update task entry:default@DoNativeStrip input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/libs/default cache by regenerate.
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - Update task entry:default@ProcessIntegratedHsp output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/build/cache/default/integrated_hsp/integratedHspCache.json cache.
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Update task entry:default@DoNativeStrip output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/stripped_native_libs/default cache.
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - Incremental task entry:default@ProcessIntegratedHsp post-execution cost:1 ms .
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@MakePackInfo is up-to-date.
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Incremental task entry:default@DoNativeStrip post-execution cost:1 ms .
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@SyscapTransform is up-to-date.
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/stripped_native_libs/default cache by regenerate.
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@ProcessProfile is up-to-date.
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/libs/default cache by regenerate.
+[2026-12-24T13:28:34.383] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@ProcessRouterMap is up-to-date.
+[2026-12-24T13:28:34.389] [DEBUG] debug-file - Update task entry:default@CacheNativeLibs output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/patch/default/base_native_libs.json cache.
+[2026-12-24T13:28:34.384] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@ProcessResource is up-to-date.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Incremental task entry:default@CacheNativeLibs post-execution cost:1 ms .
+[2026-12-24T13:28:34.384] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@GenerateLoaderJson is up-to-date.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Update task entry:default@GeneratePkgModuleJson input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/module.json cache by regenerate.
+[2026-12-24T13:28:34.384] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task entry:default@CompileResource is up-to-date.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Update task entry:default@GeneratePkgModuleJson output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/package/default/module.json cache.
+[2026-12-24T13:28:34.384] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader/default cache by regenerate.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Incremental task entry:default@GeneratePkgModuleJson post-execution cost:1 ms .
+[2026-12-24T13:28:34.385] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ResourceTable.txt cache by regenerate.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/stripped_native_libs/default cache by regenerate.
+[2026-12-24T13:28:34.385] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/ark_module.json cache by regenerate.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/module.json cache by regenerate.
+[2026-12-24T13:28:34.385] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources/base/profile cache by regenerate.
+[2026-12-24T13:28:34.390] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources cache by regenerate.
+[2026-12-24T13:28:34.385] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/src/main/ets cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/res/default/resources.index cache by regenerate.
+[2026-12-24T13:28:34.385] [DEBUG] debug-file - Update task entry:default@CompileArkTS input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/profile/default/BuildProfile.ets cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/pack.info cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/syscap/default/rpcid.sc cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets/sourceMaps.map cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/generated/profile/default/BuildProfile.ets cache by regenerate.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/entry-default-unsigned.hap cache.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/source_map/default/sourceMaps.map cache.
+[2026-12-24T13:28:34.391] [DEBUG] debug-file - Update task entry:default@PackageHap output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/mapping/sourceMaps.map cache.
+[2026-12-24T13:28:34.392] [DEBUG] debug-file - Incremental task entry:default@PackageHap post-execution cost:2 ms .
+[2026-12-24T13:28:34.392] [DEBUG] debug-file - Update task entry:default@SignHap input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/entry-default-unsigned.hap cache by regenerate.
+[2026-12-24T13:28:34.392] [DEBUG] debug-file - Update task entry:default@SignHap output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/entry-default-signed.hap cache.
+[2026-12-24T13:28:34.392] [DEBUG] debug-file - Incremental task entry:default@SignHap post-execution cost:1 ms .
+[2026-12-24T13:28:34.392] [DEBUG] debug-file - Update task entry:default@CollectDebugSymbol input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/loader_out/default/ets/sourceMaps.map cache by regenerate.
+[2026-12-24T13:28:34.393] [DEBUG] debug-file - Update task entry:default@CollectDebugSymbol input file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/intermediates/libs/default cache by regenerate.
+[2026-12-24T13:28:34.393] [DEBUG] debug-file - Update task entry:default@CollectDebugSymbol output file:/home/azuma/harmonyos/work/artcraft-harmonyos-b2/apps/wordcraft/entry/build/default/outputs/default/symbol cache.
+[2026-12-24T13:28:34.393] [DEBUG] debug-file - Incremental task entry:default@CollectDebugSymbol post-execution cost:1 ms .
+[2026-12-24T13:28:34.399] [DEBUG] debug-file - Current worker pool is stopped or closed.
+[2026-12-24T13:28:34.399] [DEBUG] debug-file - Clear worker 0.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Worker 0 has been cleared.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current idle worker size: 3.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Clear worker 1.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Worker 1 has been cleared.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current idle worker size: 2.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Clear worker 13.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Worker 13 has been cleared.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current idle worker size: 1.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Clear worker 14.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Worker 14 has been cleared.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current idle worker size: 0.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - Current busy worker size: 0.
+[2026-12-24T13:28:34.400] [DEBUG] debug-file - hvigor build process will be closed.
+[2026-12-24T13:28:34.403] [DEBUG] debug-file - worker[0] exits with exit code 1.
+[2026-12-24T13:28:34.403] [DEBUG] debug-file - worker[1] exits with exit code 1.
+[2026-12-24T13:28:34.404] [DEBUG] debug-file - Current worker pool is terminated.
+[2026-12-24T13:28:34.406] [DEBUG] debug-file - worker[14] exits with exit code 1.
+[2026-12-24T13:28:34.407] [DEBUG] debug-file - worker[13] exits with exit code 1.
