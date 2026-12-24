@@ -1,4 +1,4 @@
-import wc from 'libwordcraft.so';
+import fig from 'libfigcraft.so';
 import common from '@ohos.app.ability.common';
 
 interface VersionInfo {
@@ -10,61 +10,56 @@ interface VersionInfo {
   crates: string[];
 }
 
-interface GalleryStyle {
-  id: string;
+interface PageInfo {
+  id: number;
   name: string;
+  width: number;
+  height: number;
 }
 
-interface BlockView {
-  index: number;
+interface LayoutInfo {
+  mode: string;
+  gap: number;
+  padding: number[];
+}
+
+interface SceneNode {
+  id: number;
+  name: string;
   kind: string;
-  style: string;
-  style_name: string;
-  align: string;
+  parent: number | null;
+  children: number[];
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rot: number;
+  opacity: number;
+  visible: boolean;
+  fill: number[];
+  corner: number;
   text: string;
-  words: number;
-  chars: number;
-  runs: number;
-  bold: number;
-  italic: number;
-  underline: number;
-  heading: boolean;
-  level: number;
-  row_count?: number;
-  cols?: number;
+  is_frame: boolean;
+  is_text: boolean;
+  layout: LayoutInfo | null;
+  sizing: string[];
 }
 
-interface Outline {
-  blocks: BlockView[];
-  block_count: number;
-  paragraph_count: number;
-  word_count: number;
-  chars: number;
-  chars_no_spaces: number;
-  gallery: GalleryStyle[];
-}
-
-interface DocResponse {
+interface SceneResponse {
   ok: boolean;
   error?: string;
-  doc?: string;
-  outline?: Outline;
+  page: PageInfo;
+  nodes: SceneNode[];
+  node_count: number;
+  created?: number;
 }
 
-interface SearchMatch {
-  block: number;
-  start: number;
-  end: number;
-  text: string;
-  word_index: number;
-}
-
-interface SearchResponse {
+interface JsonResponse {
   ok: boolean;
   error?: string;
-  query: string;
-  count: number;
-  matches: SearchMatch[];
+  json?: string;
+  bytes?: number;
+  nodes?: number;
 }
 
 interface SaveResponse {
@@ -72,32 +67,48 @@ interface SaveResponse {
   error?: string;
   path?: string;
   bytes?: number;
-  words?: number;
+  nodes?: number;
 }
 
 @Entry
 @Component
 struct Index {
   @State versionLine: string = '';
-  @State docJson: string = '';
-  @State blocks: BlockView[] = [];
-  @State gallery: GalleryStyle[] = [];
-  @State selected: number = 0;
-  @State rev: number = 0;
   @State status: string = '';
-  @State totalWords: number = 0;
-  @State totalChars: number = 0;
-  @State totalCharsNoSpaces: number = 0;
-  @State paragraphCount: number = 0;
-  @State blockCount: number = 0;
-
-  @State insertKind: string = 'para';
-  @State insertText: string = '';
-  @State searchQuery: string = '';
-  @State matches: SearchMatch[] = [];
+  @State nodes: SceneNode[] = [];
+  @State pageW: number = 800;
+  @State pageH: number = 640;
+  @State nodeCount: number = 0;
+  @State selectedId: number = -1;
+  @State selName: string = '';
+  @State selKind: string = '';
+  @State selX: number = 0;
+  @State selY: number = 0;
+  @State selW: number = 0;
+  @State selH: number = 0;
+  @State selOpacity: number = 1;
+  @State selCorner: number = 0;
+  @State selRed: number = 0;
+  @State selGreen: number = 0;
+  @State selBlue: number = 0;
+  @State selText: string = '';
+  @State selLayoutMode: string = 'none';
+  @State selGap: number = 10;
+  @State selPad: number = 10;
+  @State selSizingH: string = 'fixed';
+  @State selSizingV: string = 'fixed';
+  @State newX: string = '120';
+  @State newY: string = '120';
+  @State newW: string = '180';
+  @State newH: string = '100';
+  @State newText: string = 'New layer';
+  @State addKind: string = 'rect';
+  @State exportPreview: string = '';
 
   private filesDir: string = '';
-  private docFile: string = 'wordcraft-document.json';
+  private canvasReady: boolean = false;
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
 
   aboutToAppear(): void {
     try {
@@ -107,432 +118,494 @@ struct Index {
       this.filesDir = '';
     }
     try {
-      const v = JSON.parse(wc.version()) as VersionInfo;
+      const v = JSON.parse(fig.version()) as VersionInfo;
       this.versionLine = `${v.bridge} ${v.version} · upstream ${v.upstream_tag} (${v.crates.join(', ')})`;
     } catch (e) {
       this.versionLine = 'version query failed';
     }
-    this.newDoc();
+    this.resetDemo();
   }
 
-  applyResponse(raw: string): void {
-    const r = JSON.parse(raw) as DocResponse;
-    if (!r.ok) {
-      this.status = 'error: ' + (r.error !== undefined ? r.error : '?');
-      return;
-    }
-    if (r.doc !== undefined) {
-      this.docJson = r.doc;
-    }
-    const o = r.outline;
-    if (o !== undefined) {
-      this.blocks = o.blocks;
-      this.gallery = o.gallery;
-      this.totalWords = o.word_count;
-      this.totalChars = o.chars;
-      this.totalCharsNoSpaces = o.chars_no_spaces;
-      this.paragraphCount = o.paragraph_count;
-      this.blockCount = o.block_count;
-      if (this.selected >= this.blocks.length) {
-        this.selected = Math.max(0, this.blocks.length - 1);
-      }
-      this.rev = this.rev + 1;
-    }
-  }
-
-  newDoc(): void {
+  applyScene(raw: string): void {
     try {
-      this.selected = 0;
-      this.matches = [];
-      this.searchQuery = '';
-      this.status = 'new sample document from the Rust core';
-      this.applyResponse(wc.newDoc());
-    } catch (e) {
-      this.status = 'NAPI newDoc failed';
-    }
-  }
-
-  currentBlock(): BlockView | undefined {
-    if (this.selected >= 0 && this.selected < this.blocks.length) {
-      return this.blocks[this.selected];
-    }
-    return undefined;
-  }
-
-  setStyle(styleId: string): void {
-    try {
-      this.status = `set style ${styleId} on block ${this.selected}`;
-      this.applyResponse(wc.setStyle(this.docJson, this.selected, styleId));
-    } catch (e) {
-      this.status = 'NAPI setStyle failed';
-    }
-  }
-
-  toggleFormat(bold: number, italic: number, underline: number): void {
-    try {
-      this.applyResponse(wc.format(this.docJson, this.selected, bold, italic, underline));
-    } catch (e) {
-      this.status = 'NAPI format failed';
-    }
-  }
-
-  setAlign(align: string): void {
-    try {
-      this.applyResponse(wc.align(this.docJson, this.selected, align));
-    } catch (e) {
-      this.status = 'NAPI align failed';
-    }
-  }
-
-  insertBlock(): void {
-    try {
-      let text = this.insertText;
-      if (text.length === 0) {
-        if (this.insertKind === 'table') {
-          text = 'Feature|Upstream API;Outline|Document::para_paths;Search|Paragraph::plain_text';
-        } else {
-          text = 'New paragraph from the ArkUI editor';
-        }
-      }
-      const at = Math.min(this.blocks.length, this.selected + 1);
-      const r = JSON.parse(wc.insert(this.docJson, at, this.insertKind, text)) as DocResponse;
-      this.applyResponse(JSON.stringify(r));
-      if (r.ok) {
-        this.selected = at;
-        this.insertText = '';
-        this.status = `inserted ${this.insertKind} at block ${at}`;
-      }
-    } catch (e) {
-      this.status = 'NAPI insert failed';
-    }
-  }
-
-  deleteBlock(index: number): void {
-    try {
-      const r = JSON.parse(wc.deleteBlock(this.docJson, index)) as DocResponse;
-      this.applyResponse(JSON.stringify(r));
-      if (r.ok) {
-        this.status = `removed block ${index}`;
-      }
-    } catch (e) {
-      this.status = 'NAPI delete failed';
-    }
-  }
-
-  refreshOutline(): void {
-    try {
-      this.applyResponse(wc.outline(this.docJson));
-    } catch (e) {
-      this.status = 'NAPI outline failed';
-    }
-  }
-
-  runSearch(): void {
-    try {
-      const r = JSON.parse(wc.search(this.docJson, this.searchQuery)) as SearchResponse;
+      const r = JSON.parse(raw) as SceneResponse;
       if (!r.ok) {
-        this.status = 'search error: ' + (r.error !== undefined ? r.error : '?');
+        this.status = 'error: ' + (r.error !== undefined ? r.error : '?');
         return;
       }
-      this.matches = r.matches;
-      this.status = `${r.count} match(es) for "${r.query}"`;
-      this.rev = this.rev + 1;
+      this.pageW = r.page.width > 0 ? r.page.width : 800;
+      this.pageH = r.page.height > 0 ? r.page.height : 640;
+      this.nodes = r.nodes;
+      this.nodeCount = r.node_count;
+      if (r.created !== undefined) {
+        this.selectedId = r.created;
+      }
+      this.refreshSelected();
+      this.draw();
     } catch (e) {
-      this.status = 'NAPI search failed';
+      this.status = 'scene parse failed';
     }
   }
 
-  clearSearch(): void {
-    this.searchQuery = '';
-    this.matches = [];
-    this.status = 'search cleared';
-    this.rev = this.rev + 1;
-  }
-
-  matchCountFor(index: number): number {
-    let n = 0;
-    for (let i = 0; i < this.matches.length; i++) {
-      if (this.matches[i].block === index) {
-        n = n + 1;
+  refreshSelected(): void {
+    let found: SceneNode | null = null;
+    for (let i = 0; i < this.nodes.length; i++) {
+      if (this.nodes[i].id === this.selectedId) {
+        found = this.nodes[i];
+        break;
       }
     }
-    return n;
-  }
-
-  previewText(item: BlockView): string {
-    if (item.kind === 'table') {
-      return `[Table ${item.row_count ?? 0}×${item.cols ?? 0}] ${item.text}`;
+    if (found === null) {
+      this.selName = '';
+      this.selKind = '';
+      this.selText = '';
+      this.selLayoutMode = 'none';
+      return;
     }
-    return item.text.length > 0 ? item.text : '(empty paragraph)';
+    const n = found;
+    this.selName = n.name;
+    this.selKind = n.kind;
+    this.selX = Math.round(n.x);
+    this.selY = Math.round(n.y);
+    this.selW = Math.round(n.w);
+    this.selH = Math.round(n.h);
+    this.selOpacity = Math.round(n.opacity * 100) / 100;
+    this.selCorner = n.corner < 0 ? 0 : Math.round(n.corner);
+    this.selRed = n.fill.length > 0 ? n.fill[0] : 0;
+    this.selGreen = n.fill.length > 0 ? n.fill[1] : 0;
+    this.selBlue = n.fill.length > 0 ? n.fill[2] : 0;
+    this.selText = n.text;
+    this.selLayoutMode = n.layout !== null ? n.layout.mode : 'none';
+    this.selGap = n.layout !== null ? Math.round(n.layout.gap) : 10;
+    this.selPad = n.layout !== null ? Math.round(n.layout.padding[0]) : 10;
+    this.selSizingH = n.sizing.length > 0 ? n.sizing[0] : 'fixed';
+    this.selSizingV = n.sizing.length > 1 ? n.sizing[1] : 'fixed';
   }
 
-  snippet(m: SearchMatch): string {
-    const b = this.blockText(m.block);
-    const from = Math.max(0, m.start - 18);
-    const to = Math.min(b.length, m.end + 18);
-    const head = from > 0 ? '…' : '';
-    const tail = to < b.length ? '…' : '';
-    return head + b.substring(from, to) + tail;
+  resetDemo(): void {
+    const raw = fig.reset();
+    this.applyScene(raw);
+    this.status = 'Demo scene built with figcraft-doc and reflowed by figcraft-layout::layout_page';
   }
 
-  blockText(index: number): string {
-    if (index >= 0 && index < this.blocks.length) {
-      return this.blocks[index].text;
+  addNode(): void {
+    let parent: number = -1;
+    if (this.selectedId >= 0 && this.selKind === 'frame') {
+      parent = this.selectedId;
     }
-    return '';
+    const name = this.addKind === 'text' ? this.newText : this.newText;
+    const raw = fig.add(parent, this.addKind, name, Number.parseFloat(this.newX), Number.parseFloat(this.newY), Number.parseFloat(this.newW), Number.parseFloat(this.newH));
+    this.applyScene(raw);
+    this.status = `Added ${this.addKind} node ${this.selName} (document::create)` + (parent >= 0 ? ' inside the selected frame' : ' on the page');
   }
+
+  applyGeomAndStyle(): void {
+    if (this.selectedId < 0) {
+      return;
+    }
+    let raw = fig.setGeom(this.selectedId, this.selX, this.selY, this.selW, this.selH);
+    raw = fig.setStyle(this.selectedId, this.selOpacity, this.selCorner, this.selRed, this.selGreen, this.selBlue);
+    this.applyScene(raw);
+    this.status = `Updated geometry/style of ${this.selName} and re-ran layout_page`;
+  }
+
+  applyLayout(): void {
+    if (this.selectedId < 0) {
+      return;
+    }
+    if (this.selLayoutMode === 'none') {
+      this.applyScene(fig.setLayout(this.selectedId, 0, 'h', this.selGap, this.selPad));
+      this.status = `Removed auto layout from ${this.selName}`;
+      return;
+    }
+    const raw = fig.setLayout(this.selectedId, 1, this.selLayoutMode, this.selGap, this.selPad);
+    this.applyScene(raw);
+    this.status = `Auto layout (${this.selLayoutMode}, gap ${this.selGap}, padding ${this.selPad}) applied to ${this.selName} via figcraft-layout::layout_page`;
+  }
+
+  applySizing(): void {
+    if (this.selectedId < 0) {
+      return;
+    }
+    const raw = fig.setSizing(this.selectedId, this.selSizingH, this.selSizingV);
+    this.applyScene(raw);
+    this.status = `Child sizing of ${this.selName}: ${this.selSizingH}/${this.selSizingV} (reflowed)`;
+  }
+
+  applyText(): void {
+    if (this.selectedId < 0 || this.selKind !== 'text') {
+      this.status = 'Select a text node to edit its characters';
+      return;
+    }
+    const raw = fig.setText(this.selectedId, this.selText);
+    this.applyScene(raw);
+    this.status = `Text node ${this.selName} updated`;
+  }
+
+  deleteSelected(): void {
+    if (this.selectedId < 0) {
+      return;
+    }
+    const nm = this.selName;
+    this.selectedId = -1;
+    this.applyScene(fig.deleteNode(this.selIdCache));
+    this.status = `Removed ${nm}`;
+  }
+
+  private selIdCache: number = -1;
 
   saveDoc(): void {
     if (this.filesDir.length === 0) {
       this.status = 'filesDir unavailable; cannot save';
       return;
     }
-    try {
-      const path = this.filesDir + '/' + this.docFile;
-      const r = JSON.parse(wc.save(this.docJson, path)) as SaveResponse;
-      if (r.ok) {
-        this.status = `saved ${r.bytes ?? 0} bytes to ${path}`;
-      } else {
-        this.status = 'save error: ' + (r.error !== undefined ? r.error : '?');
-      }
-    } catch (e) {
-      this.status = 'NAPI save failed';
+    const path = this.filesDir + '/figcraft-scene.json';
+    const sr = JSON.parse(fig.save(path)) as SaveResponse;
+    if (!sr.ok) {
+      this.status = 'save error: ' + (sr.error !== undefined ? sr.error : '?');
+      return;
     }
+    this.status = `Saved ${sr.nodes} nodes (${sr.bytes} bytes JSON) to ${sr.path}`;
   }
 
   loadDoc(): void {
-    if (this.filesDir.length === 0) {
-      this.status = 'filesDir unavailable; cannot load';
+    const path = this.filesDir + '/figcraft-scene.json';
+    this.applyScene(fig.load(path));
+    this.status = `Loaded document from ${path}`;
+  }
+
+  exportDoc(): void {
+    const r = JSON.parse(fig.exportJson()) as JsonResponse;
+    if (!r.ok) {
+      this.status = 'export error: ' + (r.error !== undefined ? r.error : '?');
+      return;
+    }
+    const json = r.json !== undefined ? r.json : '';
+    this.exportPreview = json.length > 900 ? json.substring(0, 900) + '\n…' : json;
+    this.status = `JSON export: ${r.bytes} bytes, ${r.nodes} nodes (Document is Serialize via serde)`;
+  }
+
+  hex2(v: number): string {
+    const s = Math.round(v).toString(16);
+    return s.length < 2 ? '0' + s : s;
+  }
+
+  rgbCss(c: number[]): string {
+    if (c.length < 4) {
+      return '#94a3b8';
+    }
+    return '#' + this.hex2(c[0]) + this.hex2(c[1]) + this.hex2(c[2]);
+  }
+
+  draw(): void {
+    if (!this.canvasReady) {
       return;
     }
     try {
-      const path = this.filesDir + '/' + this.docFile;
-      const r = JSON.parse(wc.load(path)) as DocResponse;
-      if (r.ok) {
-        this.applyResponse(JSON.stringify(r));
-        this.matches = [];
-        this.selected = 0;
-        this.status = `loaded document from ${path}`;
-      } else {
-        this.status = 'load error: ' + (r.error !== undefined ? r.error : '?');
+      const c = this.ctx;
+      const cw = c.width;
+      const ch = c.height;
+      c.clearRect(0, 0, cw, ch);
+      c.fillStyle = '#e2e8f0';
+      c.fillRect(0, 0, cw, ch);
+      const sx = cw / this.pageW;
+      const sy = ch / this.pageH;
+      const s = sx < sy ? sx : sy;
+      const ox = (cw - this.pageW * s) / 2;
+      const oy = (ch - this.pageH * s) / 2;
+      // page
+      c.fillStyle = '#f8fafc';
+      c.fillRect(ox, oy, this.pageW * s, this.pageH * s);
+      for (let i = 0; i < this.nodes.length; i++) {
+        const n = this.nodes[i];
+        if (!n.visible) {
+          continue;
+        }
+        const x = ox + n.x * s;
+        const y = oy + n.y * s;
+        const w = n.w * s;
+        const h = n.h * s;
+        const alpha = Math.max(0, Math.min(1, n.opacity));
+        c.globalAlpha = alpha;
+        if (n.kind === 'text') {
+          const css = this.rgbCss(n.fill);
+          c.fillStyle = css;
+          c.font = `${Math.max(9, Math.round(n.h * s * 0.62))}px sans-serif`;
+          let label = n.text;
+          if (label.length > 34) {
+            label = label.substring(0, 34) + '…';
+          }
+          c.fillText(label, x, y + h * 0.72);
+        } else if (n.kind === 'ellipse') {
+          c.fillStyle = this.rgbCss(n.fill);
+          c.beginPath();
+          c.save();
+          c.translate(x + w / 2, y + h / 2);
+          c.scale(1, h > 0 ? h / w : 1);
+          c.arc(0, 0, w / 2, 0, Math.PI * 2);
+          c.restore();
+          c.fill();
+        } else if (n.kind === 'frame' || n.kind === 'group' || n.kind === 'component') {
+          c.fillStyle = this.rgbCss(n.fill);
+          c.fillRect(x, y, w, h);
+          c.strokeStyle = '#94a3b8';
+          c.lineWidth = 1;
+          c.strokeRect(x, y, w, h);
+        } else if (n.kind === 'line') {
+          c.strokeStyle = this.rgbCss(n.fill);
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(x, y);
+          c.lineTo(x + w, y + h);
+          c.stroke();
+        } else {
+          c.fillStyle = this.rgbCss(n.fill);
+          c.fillRect(x, y, w, h);
+        }
+        if (n.id === this.selectedId) {
+          c.globalAlpha = 1;
+          c.strokeStyle = '#2563eb';
+          c.lineWidth = 2;
+          c.strokeRect(x - 1, y - 1, w + 2, h + 2);
+        }
       }
+      c.globalAlpha = 1;
     } catch (e) {
-      this.status = 'NAPI load failed';
+      // canvas not ready
     }
   }
 
-  isBoldOn(): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.bold === 1;
-  }
-
-  isItalicOn(): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.italic === 1;
-  }
-
-  isUnderlineOn(): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.underline === 1;
-  }
-
-  isAlignOn(a: string): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.align === a;
-  }
-
-  isStyleOn(id: string): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.style === id;
-  }
-
-  blockBorderColor(item: BlockView): string {
-    if (item.index === this.selected) {
-      return '#2563eb';
+  hitAt(px: number, py: number): void {
+    if (!this.canvasReady) {
+      return;
     }
-    if (this.matchCountFor(item.index) > 0) {
-      return '#f59e0b';
+    const c = this.ctx;
+    const cw = c.width;
+    const ch = c.height;
+    const sx = cw / this.pageW;
+    const sy = ch / this.pageH;
+    const s = sx < sy ? sx : sy;
+    const ox = (cw - this.pageW * s) / 2;
+    const oy = (ch - this.pageH * s) / 2;
+    const gx = (px - ox) / s;
+    const gy = (py - oy) / s;
+    let hit = -1;
+    for (let i = this.nodes.length - 1; i >= 0; i--) {
+      const n = this.nodes[i];
+      if (!n.visible) {
+        continue;
+      }
+      if (gx >= n.x && gx <= n.x + n.w && gy >= n.y && gy <= n.y + n.h) {
+        hit = n.id;
+        break;
+      }
     }
-    return '#e5e7eb';
+    if (hit >= 0) {
+      this.selectedId = hit;
+      this.refreshSelected();
+      this.draw();
+      this.status = `Selected ${this.selName} (${this.selKind}) at ${Math.round(gx)},${Math.round(gy)}`;
+    }
   }
 
-  blockBgColor(item: BlockView): string {
-    if (item.index === this.selected) {
-      return '#eff6ff';
-    }
-    if (this.matchCountFor(item.index) > 0) {
-      return '#fffbeb';
-    }
-    return '#ffffff';
+  modeBtn(mode: string): string {
+    return this.selLayoutMode === mode ? '#2563eb' : '#9ca3af';
+  }
+
+  sizeBtn(mode: string, which: string): string {
+    const cur = which === 'h' ? this.selSizingH : this.selSizingV;
+    return cur === mode ? '#2563eb' : '#9ca3af';
   }
 
   build() {
     Scroll() {
       Column({ space: 8 }) {
-        Text('WordCraft Core')
+        Text('FigCraft Core')
           .fontSize(26)
           .fontWeight(FontWeight.Bold)
           .width('100%')
         Text(this.versionLine)
-          .fontSize(11)
+          .fontSize(10)
           .fontColor('#555555')
           .width('100%')
-
-        // document statistics from Document::word_count / count_chars
-        Flex({ wrap: FlexWrap.Wrap }) {
-          Text(`${this.totalWords} words`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.totalChars} chars`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.totalCharsNoSpaces} no-space`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.paragraphCount} paragraphs`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.blockCount} blocks`).fontSize(12).fontColor('#0f172a')
-        }.width('100%')
-
-        Row({ space: 8 }) {
-          Button('New doc').fontSize(13).onClick(() => { this.newDoc(); })
-          Button('Refresh').fontSize(13).backgroundColor('#6b7280').onClick(() => { this.refreshOutline(); })
-          Button('Save').fontSize(13).backgroundColor('#059669').onClick(() => { this.saveDoc(); })
-          Button('Load').fontSize(13).backgroundColor('#059669').onClick(() => { this.loadDoc(); })
-        }.width('100%')
-
-        Text(`Selected block: #${this.selected}`)
-          .fontSize(13)
-          .fontWeight(FontWeight.Medium)
+        Text(this.status)
+          .fontSize(11)
+          .fontColor('#0f766e')
+          .width('100%')
+        Text(`Document: ${this.nodeCount} nodes · page ${this.pageW}×${this.pageH}`)
+          .fontSize(11)
+          .fontColor('#334155')
           .width('100%')
 
-        // paragraph styles from the document's style sheet (StyleSheet::get validation in Rust)
-        Text('Paragraph style (Document::format_paragraphs / style id)').fontSize(12).fontColor('#374151').width('100%')
-        Flex({ wrap: FlexWrap.Wrap }) {
-          ForEach(this.gallery, (g: GalleryStyle) => {
-            Button(g.name)
-              .fontSize(12)
-              .height(30)
-              .margin({ right: 6, bottom: 4 })
-              .backgroundColor(this.isStyleOn(g.id) ? '#2563eb' : '#9ca3af')
-              .onClick(() => { this.setStyle(g.id); })
-          }, (g: GalleryStyle) => g.id)
-        }.width('100%')
+        Canvas(this.ctx)
+          .width(340)
+          .height(272)
+          .backgroundColor('#e2e8f0')
+          .borderRadius(6)
+          .onReady(() => {
+            this.canvasReady = true;
+            this.draw();
+          })
+          .onTouch((event: TouchEvent) => {
+            if (event.type === TouchType.Down && event.touches.length > 0) {
+              this.hitAt(event.touches[0].x, event.touches[0].y);
+            }
+          })
 
-        // character formatting via Document::format_range
-        Text('Character formatting (Document::format_range on the selected paragraph)').fontSize(12).fontColor('#374151').width('100%')
         Row({ space: 8 }) {
-          Button('Bold').fontSize(13).fontWeight(FontWeight.Bold)
-            .backgroundColor(this.isBoldOn() ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.toggleFormat(this.isBoldOn() ? 0 : 1, -1, -1); })
-          Button('Italic').fontSize(13).fontStyle(FontStyle.Italic)
-            .backgroundColor(this.isItalicOn() ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.toggleFormat(-1, this.isItalicOn() ? 0 : 1, -1); })
-          Button('Underline').fontSize(13)
-            .backgroundColor(this.isUnderlineOn() ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.toggleFormat(-1, -1, this.isUnderlineOn() ? 0 : 1); })
+          Button('Reset demo').fontSize(12).height(30).backgroundColor('#6b7280').onClick(() => { this.resetDemo(); })
+          Button('Save').fontSize(12).height(30).backgroundColor('#059669').onClick(() => { this.saveDoc(); })
+          Button('Load').fontSize(12).height(30).backgroundColor('#059669').onClick(() => { this.loadDoc(); })
+          Button('Export JSON').fontSize(12).height(30).backgroundColor('#7c3aed').onClick(() => { this.exportDoc(); })
         }.width('100%')
 
-        Row({ space: 6 }) {
-          Button('Left').fontSize(12).height(28).backgroundColor(this.isAlignOn('left') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('left'); })
-          Button('Center').fontSize(12).height(28).backgroundColor(this.isAlignOn('center') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('center'); })
-          Button('Right').fontSize(12).height(28).backgroundColor(this.isAlignOn('right') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('right'); })
-          Button('Justify').fontSize(12).height(28).backgroundColor(this.isAlignOn('justify') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('justify'); })
-        }.width('100%')
-
-        // insert blocks through Document::insert_block
-        Text('Insert block after selection (Document::insert_block)').fontSize(12).fontColor('#374151').width('100%')
-        Row({ space: 6 }) {
-          Button('Para').fontSize(12).height(28).backgroundColor(this.insertKind === 'para' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'para'; })
-          Button('H1').fontSize(12).height(28).backgroundColor(this.insertKind === 'heading1' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'heading1'; })
-          Button('H2').fontSize(12).height(28).backgroundColor(this.insertKind === 'heading2' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'heading2'; })
-          Button('Quote').fontSize(12).height(28).backgroundColor(this.insertKind === 'quote' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'quote'; })
-          Button('Table').fontSize(12).height(28).backgroundColor(this.insertKind === 'table' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'table'; })
-        }.width('100%')
-        Row({ space: 8 }) {
-          TextInput({ text: this.insertText, placeholder: 'text (table: a|b;c|d)' })
-            .fontSize(13)
-            .layoutWeight(1)
-            .onChange((v: string) => { this.insertText = v; })
-          Button('Insert').fontSize(13).onClick(() => { this.insertBlock(); })
-        }.width('100%')
-
-        // search in document (wc_search -> Paragraph::plain_text byte offsets)
-        Row({ space: 8 }) {
-          TextInput({ text: this.searchQuery, placeholder: 'search in document' })
-            .fontSize(13)
-            .layoutWeight(1)
-            .onChange((v: string) => { this.searchQuery = v; })
-          Button('Search').fontSize(13).backgroundColor('#d97706').onClick(() => { this.runSearch(); })
-          Button('Clear').fontSize(13).backgroundColor('#9ca3af').onClick(() => { this.clearSearch(); })
-        }.width('100%')
-
-        if (this.matches.length > 0) {
-          Column({ space: 4 }) {
-            ForEach(this.matches, (m: SearchMatch, i: number) => {
-              Text(`¶${m.block} @${m.start}-${m.end} “${m.text}”  ${this.snippet(m)}`)
-                .fontSize(12)
-                .fontColor('#92400e')
-                .width('100%')
-                .onClick(() => { this.selected = m.block; this.rev = this.rev + 1; })
-            }, (m: SearchMatch, i: number) => `${this.rev}-m-${i}`)
-          }.width('100%').padding(8).backgroundColor('#fef3c7').borderRadius(8)
+        if (this.exportPreview.length > 0) {
+          Text(this.exportPreview).fontSize(9).fontFamily('monospace').fontColor('#111827').width('100%').padding(6)
+            .backgroundColor('#f1f5f9').borderRadius(6)
         }
 
-        Text(this.status).fontSize(12).fontColor('#1d4ed8').width('100%')
-
-        // outline list (one card per Document body block)
-        Column({ space: 6 }) {
-          ForEach(this.blocks, (item: BlockView, idx: number) => {
-            Row({ space: 8 }) {
-              Column({ space: 2 }) {
-                Row({ space: 6 }) {
-                  Text(`#${item.index}`).fontSize(11).fontColor('#6b7280')
-                  Text(item.style_name).fontSize(11).fontColor('#7c3aed')
-                  if (item.kind === 'table') {
-                    Text('TABLE').fontSize(10).fontColor('#ffffff').backgroundColor('#0f766e').padding({ left: 4, right: 4 })
-                  }
-                  if (item.heading) {
-                    Text(`H${item.level}`).fontSize(10).fontColor('#ffffff').backgroundColor('#1d4ed8').padding({ left: 4, right: 4 })
-                  }
-                  Text(`${item.words}w/${item.chars}c`).fontSize(11).fontColor('#6b7280')
-                  if (this.matchCountFor(item.index) > 0) {
-                    Text(`${this.matchCountFor(item.index)} match`).fontSize(10).fontColor('#ffffff').backgroundColor('#d97706').padding({ left: 4, right: 4 })
-                  }
-                }
-                Text(this.previewText(item))
-                  .fontSize(item.heading ? 16 : 13)
-                  .fontWeight(item.bold === 1 ? FontWeight.Bold : (item.heading ? FontWeight.Medium : FontWeight.Normal))
-                  .fontStyle(item.italic === 1 ? FontStyle.Italic : FontStyle.Normal)
-                  .decoration({ type: item.underline === 1 ? TextDecorationType.Underline : TextDecorationType.None })
-                  .textAlign(item.align === 'center' ? TextAlign.Center : (item.align === 'right' ? TextAlign.End : TextAlign.Start))
-                  .width('100%')
-                  .maxLines(4)
-              }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-              Button('Del').fontSize(11).height(26).backgroundColor('#dc2626')
-                .onClick(() => { this.deleteBlock(item.index); })
+        // layer list from real Document nodes (tree pre-order)
+        Text(`Layers (${this.nodes.length})`).fontSize(13).fontWeight(FontWeight.Medium).width('100%')
+        ForEach(this.nodes, (n: SceneNode) => {
+          Row({ space: 6 }) {
+            Text(n.kind).fontSize(10).fontColor('#ffffff').backgroundColor('#64748b').padding({ left: 4, right: 4 }).borderRadius(3)
+            Text(n.name).fontSize(12).fontColor('#0f172a').layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+            Text(`${Math.round(n.x)},${Math.round(n.y)} ${Math.round(n.w)}×${Math.round(n.h)}`).fontSize(10).fontColor('#64748b')
+            if (n.layout !== null) {
+              Text(n.layout!.mode).fontSize(10).fontColor('#7c3aed')
             }
-            .width('100%')
-            .padding(8)
-            .borderRadius(8)
-            .border({ width: item.index === this.selected ? 2 : 1, color: this.blockBorderColor(item) })
-            .backgroundColor(this.blockBgColor(item))
-            .onClick(() => { this.selected = item.index; this.rev = this.rev + 1; })
-          }, (item: BlockView, idx: number) => `${this.rev}-${idx}`)
+          }
+          .width('100%')
+          .padding(6)
+          .borderRadius(6)
+          .backgroundColor(this.selectedId === n.id ? '#dbeafe' : '#ffffff')
+          .border({ width: 1, color: this.selectedId === n.id ? '#3b82f6' : '#e2e8f0' })
+          .onClick(() => {
+            this.selectedId = n.id;
+            this.refreshSelected();
+            this.draw();
+          })
+        }, (n: SceneNode) => `${n.id}-${n.name}`)
+
+        // selected node properties
+        if (this.selectedId >= 0) {
+          Text(`Selected: ${this.selName} (${this.selKind})`).fontSize(13).fontWeight(FontWeight.Medium).width('100%')
+          Row({ space: 4 }) {
+            Text('x').fontSize(11).width(16)
+            TextInput({ text: `${this.selX}`, placeholder: 'x' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selX = Number.parseFloat(v); })
+            Text('y').fontSize(11).width(16)
+            TextInput({ text: `${this.selY}`, placeholder: 'y' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selY = Number.parseFloat(v); })
+          }.width('100%')
+          Row({ space: 4 }) {
+            Text('w').fontSize(11).width(16)
+            TextInput({ text: `${this.selW}`, placeholder: 'w' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selW = Number.parseFloat(v); })
+            Text('h').fontSize(11).width(16)
+            TextInput({ text: `${this.selH}`, placeholder: 'h' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selH = Number.parseFloat(v); })
+          }.width('100%')
+          Row({ space: 6 }) {
+            Text(`opacity ${this.selOpacity}`).fontSize(11).width(90)
+            Slider({ value: this.selOpacity * 100, min: 0, max: 100, step: 5 }).layoutWeight(1)
+              .onChange((v: number) => { this.selOpacity = v / 100; })
+          }.width('100%')
+          Row({ space: 6 }) {
+            Text(`corner ${this.selCorner}`).fontSize(11).width(90)
+            Slider({ value: this.selCorner, min: 0, max: 80, step: 2 }).layoutWeight(1)
+              .onChange((v: number) => { this.selCorner = v; })
+          }.width('100%')
+          Row({ space: 4 }) {
+            Text('R').fontSize(11).width(14)
+            TextInput({ text: `${this.selRed}`, placeholder: 'r' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selRed = Number.parseInt(v); })
+            Text('G').fontSize(11).width(14)
+            TextInput({ text: `${this.selGreen}`, placeholder: 'g' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selGreen = Number.parseInt(v); })
+            Text('B').fontSize(11).width(14)
+            TextInput({ text: `${this.selBlue}`, placeholder: 'b' }).fontSize(12).layoutWeight(1).type(InputType.Number)
+              .onChange((v: string) => { this.selBlue = Number.parseInt(v); })
+          }.width('100%')
+          Row({ space: 8 }) {
+            Button('Apply geometry + style').fontSize(12).height(30).onClick(() => { this.applyGeomAndStyle(); })
+            Button('Delete').fontSize(12).height(30).backgroundColor('#dc2626').onClick(() => { this.selIdCache = this.selectedId; this.deleteSelected(); })
+          }.width('100%')
+
+          if (this.selKind === 'text') {
+            Row({ space: 6 }) {
+              TextInput({ text: this.selText, placeholder: 'text characters' }).fontSize(12).layoutWeight(1)
+                .onChange((v: string) => { this.selText = v; })
+              Button('Set text').fontSize(12).height(30).onClick(() => { this.applyText(); })
+            }.width('100%')
+          }
+
+          // auto layout (Figma-style) through figcraft-layout
+          Text('Auto layout (Node.layout + figcraft-layout::layout_page)').fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          Row({ space: 6 }) {
+            Button('None').fontSize(11).height(28).backgroundColor(this.modeBtn('none')).onClick(() => { this.selLayoutMode = 'none'; })
+            Button('Horizontal').fontSize(11).height(28).backgroundColor(this.modeBtn('h')).onClick(() => { this.selLayoutMode = 'h'; })
+            Button('Vertical').fontSize(11).height(28).backgroundColor(this.modeBtn('v')).onClick(() => { this.selLayoutMode = 'v'; })
+            Button('Grid').fontSize(11).height(28).backgroundColor(this.modeBtn('grid')).onClick(() => { this.selLayoutMode = 'grid'; })
+          }.width('100%')
+          Row({ space: 6 }) {
+            Text(`gap ${this.selGap}`).fontSize(11).width(80)
+            Slider({ value: this.selGap, min: 0, max: 60, step: 2 }).layoutWeight(1)
+              .onChange((v: number) => { this.selGap = v; })
+          }.width('100%')
+          Row({ space: 6 }) {
+            Text(`padding ${this.selPad}`).fontSize(11).width(80)
+            Slider({ value: this.selPad, min: 0, max: 40, step: 2 }).layoutWeight(1)
+              .onChange((v: number) => { this.selPad = v; })
+          }.width('100%')
+          Row({ space: 8 }) {
+            Button('Apply layout').fontSize(12).height(30).backgroundColor('#7c3aed').onClick(() => { this.applyLayout(); })
+            Button('Reflow all').fontSize(12).height(30).backgroundColor('#6b7280').onClick(() => { this.applyScene(fig.layout()); this.status = 'Relayout via layout_page'; })
+          }.width('100%')
+
+          // child sizing (Fill/Hug/Fixed) for auto layout children
+          Text('Child sizing (ChildLayout: Fixed / Hug / Fill)').fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          Row({ space: 6 }) {
+            Button('H:Fixed').fontSize(11).height(26).backgroundColor(this.sizeBtn('fixed', 'h')).onClick(() => { this.selSizingH = 'fixed'; })
+            Button('H:Hug').fontSize(11).height(26).backgroundColor(this.sizeBtn('hug', 'h')).onClick(() => { this.selSizingH = 'hug'; })
+            Button('H:Fill').fontSize(11).height(26).backgroundColor(this.sizeBtn('fill', 'h')).onClick(() => { this.selSizingH = 'fill'; })
+            Button('V:Fixed').fontSize(11).height(26).backgroundColor(this.sizeBtn('fixed', 'v')).onClick(() => { this.selSizingV = 'fixed'; })
+            Button('V:Hug').fontSize(11).height(26).backgroundColor(this.sizeBtn('hug', 'v')).onClick(() => { this.selSizingV = 'hug'; })
+            Button('V:Fill').fontSize(11).height(26).backgroundColor(this.sizeBtn('fill', 'v')).onClick(() => { this.selSizingV = 'fill'; })
+          }.width('100%')
+          Button('Apply sizing').fontSize(12).height(30).backgroundColor('#7c3aed').onClick(() => { this.applySizing(); })
+        }
+
+        // add layer
+        Text('Add layer (Document::create, parent = selected frame or page)').fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+        Row({ space: 6 }) {
+          Button('Rect').fontSize(11).height(28).backgroundColor(this.addKind === 'rect' ? '#2563eb' : '#9ca3af').onClick(() => { this.addKind = 'rect'; })
+          Button('Ellipse').fontSize(11).height(28).backgroundColor(this.addKind === 'ellipse' ? '#2563eb' : '#9ca3af').onClick(() => { this.addKind = 'ellipse'; })
+          Button('Text').fontSize(11).height(28).backgroundColor(this.addKind === 'text' ? '#2563eb' : '#9ca3af').onClick(() => { this.addKind = 'text'; })
+          Button('Frame').fontSize(11).height(28).backgroundColor(this.addKind === 'frame' ? '#2563eb' : '#9ca3af').onClick(() => { this.addKind = 'frame'; })
+          Button('Star').fontSize(11).height(28).backgroundColor(this.addKind === 'star' ? '#2563eb' : '#9ca3af').onClick(() => { this.addKind = 'star'; })
+        }.width('100%')
+        Row({ space: 4 }) {
+          TextInput({ text: this.newX, placeholder: 'x' }).fontSize(12).layoutWeight(1).type(InputType.Number).onChange((v: string) => { this.newX = v; })
+          TextInput({ text: this.newY, placeholder: 'y' }).fontSize(12).layoutWeight(1).type(InputType.Number).onChange((v: string) => { this.newY = v; })
+          TextInput({ text: this.newW, placeholder: 'w' }).fontSize(12).layoutWeight(1).type(InputType.Number).onChange((v: string) => { this.newW = v; })
+          TextInput({ text: this.newH, placeholder: 'h' }).fontSize(12).layoutWeight(1).type(InputType.Number).onChange((v: string) => { this.newH = v; })
+        }.width('100%')
+        Row({ space: 6 }) {
+          TextInput({ text: this.newText, placeholder: 'name / text' }).fontSize(12).layoutWeight(1).onChange((v: string) => { this.newText = v; })
+          Button('Add').fontSize(12).height(30).backgroundColor('#2563eb').onClick(() => { this.addNode(); })
         }.width('100%')
 
-        Text('Limitation: this ArkUI page drives the real wordcraft-doc model (insert/format/search/save); the upstream egui desktop UI is not included. Save/load uses the ability filesDir as JSON.')
-          .fontSize(11)
-          .fontColor('#6b7280')
+        Text('Limitation: this ArkUI workbench drives the real upstream figcraft-doc scene graph, figcraft-color paints and figcraft-layout auto layout through C ABI -> NAPI; the egui desktop canvas is not included. Save/load uses the ability filesDir as JSON.')
+          .fontSize(10)
+          .fontColor('#64748b')
           .width('100%')
       }
-      .padding(16)
+      .padding(12)
       .width('100%')
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#ffffff')
+    .backgroundColor('#f1f5f9')
   }
 }
