@@ -1,4 +1,4 @@
-import wc from 'libwordcraft.so';
+import pdf from 'libpdfcraft.so';
 import common from '@ohos.app.ability.common';
 
 interface VersionInfo {
@@ -10,61 +10,116 @@ interface VersionInfo {
   crates: string[];
 }
 
-interface GalleryStyle {
-  id: string;
-  name: string;
+interface InfoDict {
+  title: string;
+  author: string;
+  producer: string;
 }
 
-interface BlockView {
+interface ObjectsInfo {
+  reachable: number;
+  trailer_keys: string[];
+}
+
+interface PageSummary {
   index: number;
-  kind: string;
-  style: string;
-  style_name: string;
-  align: string;
+  label: string;
+  width: number;
+  height: number;
+  rotation: number;
+  crop: number[];
+  content_bytes: number;
+  text_runs: number;
+  draw_ops: number;
   text: string;
-  words: number;
-  chars: number;
-  runs: number;
-  bold: number;
-  italic: number;
-  underline: number;
-  heading: boolean;
-  level: number;
-  row_count?: number;
-  cols?: number;
+  text_chars: number;
 }
 
-interface Outline {
-  blocks: BlockView[];
-  block_count: number;
-  paragraph_count: number;
-  word_count: number;
-  chars: number;
-  chars_no_spaces: number;
-  gallery: GalleryStyle[];
+interface OutlineItem {
+  title: string;
+  page: number;
+  depth: number;
+  has_children: boolean;
 }
 
-interface DocResponse {
+interface FontItem {
+  resource: string;
+  subtype: string;
+  base_font: string;
+  encoding: string;
+  to_unicode: boolean;
+  page: number;
+}
+
+interface Analysis {
   ok: boolean;
   error?: string;
-  doc?: string;
-  outline?: Outline;
+  name: string;
+  bytes: number;
+  pages: PageSummary[];
+  page_count: number;
+  outline: OutlineItem[];
+  outline_count: number;
+  fonts: FontItem[];
+  font_count: number;
+  text_total_chars: number;
+  text_runs: number;
+  draw_ops: number;
+  info: InfoDict;
+  objects: ObjectsInfo;
+  created_from_form?: boolean;
+  added_page?: number;
 }
 
-interface SearchMatch {
-  block: number;
-  start: number;
-  end: number;
+interface TextRun {
+  x: number;
+  y: number;
+  size: number;
+  font: string;
   text: string;
-  word_index: number;
+  color: number[];
 }
 
-interface SearchResponse {
+interface DrawShape {
+  kind: string;
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  x2?: number;
+  y2?: number;
+  color: number[];
+  line_width: number;
+}
+
+interface PageDetail {
+  ok: boolean;
+  error?: string;
+  index: number;
+  width: number;
+  height: number;
+  rotation: number;
+  crop: number[];
+  texts: TextRun[];
+  shapes: DrawShape[];
+  text_lines: number;
+  content_bytes: number;
+}
+
+interface SearchHit {
+  page: number;
+  offset: number;
+  line: string;
+  match_start: number;
+  match_len: number;
+}
+
+interface SearchResult {
   ok: boolean;
   error?: string;
   query: string;
+  hits: SearchHit[];
   count: number;
-  matches: SearchMatch[];
 }
 
 interface SaveResponse {
@@ -72,32 +127,48 @@ interface SaveResponse {
   error?: string;
   path?: string;
   bytes?: number;
-  words?: number;
+  name?: string;
 }
 
 @Entry
 @Component
 struct Index {
   @State versionLine: string = '';
-  @State docJson: string = '';
-  @State blocks: BlockView[] = [];
-  @State gallery: GalleryStyle[] = [];
-  @State selected: number = 0;
-  @State rev: number = 0;
   @State status: string = '';
-  @State totalWords: number = 0;
-  @State totalChars: number = 0;
-  @State totalCharsNoSpaces: number = 0;
-  @State paragraphCount: number = 0;
-  @State blockCount: number = 0;
-
-  @State insertKind: string = 'para';
-  @State insertText: string = '';
+  @State docName: string = '';
+  @State docBytes: number = 0;
+  @State pageCount: number = 0;
+  @State pages: PageSummary[] = [];
+  @State outline: OutlineItem[] = [];
+  @State fonts: FontItem[] = [];
+  @State reachable: number = 0;
+  @State trailerKeys: string = '';
+  @State textTotal: number = 0;
+  @State textRuns: number = 0;
+  @State drawOps: number = 0;
+  @State infoTitle: string = '';
+  @State infoAuthor: string = '';
+  @State infoProducer: string = '';
+  @State currentPage: number = 0;
+  @State pageW: number = 612;
+  @State pageH: number = 792;
+  @State pageRotation: number = 0;
+  @State pageLines: number = 0;
+  @State pageText: string = '';
+  @State tab: string = 'preview';
+  @State hits: SearchHit[] = [];
   @State searchQuery: string = '';
-  @State matches: SearchMatch[] = [];
+  @State searchInfo: string = '';
+  @State createTitle: string = 'My OpenHarmony Note';
+  @State createAuthor: string = 'Azuma';
+  @State createBody: string = 'This PDF is authored by the PDFCraft core bridge running on OpenHarmony.\n\nParagraphs are wrapped and written into real PDF content streams; then the bytes are parsed back with Document::open.';
+  @State addPageText: string = 'Added Page\nThis page was appended to the loaded document.';
 
   private filesDir: string = '';
-  private docFile: string = 'wordcraft-document.json';
+  private canvasReady: boolean = false;
+  private pageDetail: PageDetail | null = null;
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
 
   aboutToAppear(): void {
     try {
@@ -107,179 +178,92 @@ struct Index {
       this.filesDir = '';
     }
     try {
-      const v = JSON.parse(wc.version()) as VersionInfo;
+      const v = JSON.parse(pdf.version()) as VersionInfo;
       this.versionLine = `${v.bridge} ${v.version} · upstream ${v.upstream_tag} (${v.crates.join(', ')})`;
     } catch (e) {
       this.versionLine = 'version query failed';
     }
-    this.newDoc();
+    this.loadDemo(0);
   }
 
-  applyResponse(raw: string): void {
-    const r = JSON.parse(raw) as DocResponse;
-    if (!r.ok) {
-      this.status = 'error: ' + (r.error !== undefined ? r.error : '?');
+  applyAnalysis(raw: string, note: string): void {
+    try {
+      const a = JSON.parse(raw) as Analysis;
+      if (!a.ok) {
+        this.status = 'error: ' + (a.error !== undefined ? a.error : '?');
+        return;
+      }
+      this.docName = a.name;
+      this.docBytes = a.bytes;
+      this.pageCount = a.page_count;
+      this.pages = a.pages;
+      this.outline = a.outline;
+      this.fonts = a.fonts;
+      this.reachable = a.objects.reachable;
+      this.trailerKeys = a.objects.trailer_keys.join(', ');
+      this.textTotal = a.text_total_chars;
+      this.textRuns = a.text_runs;
+      this.drawOps = a.draw_ops;
+      this.infoTitle = a.info.title;
+      this.infoAuthor = a.info.author;
+      this.infoProducer = a.info.producer;
+      this.hits = [];
+      this.searchInfo = '';
+      this.status = note + ` · ${a.page_count} pages, ${a.outline_count} bookmarks, ${a.font_count} font resources, ${a.objects.reachable} reachable objects, ${a.bytes} bytes`;
+      this.selectPage(0);
+    } catch (e) {
+      this.status = 'analysis parse failed';
+    }
+  }
+
+  loadDemo(kind: number): void {
+    this.applyAnalysis(pdf.demo(kind), kind === 0 ? 'Authored + re-parsed "PDFCraft Field Guide"' : 'Authored + re-parsed "Quarterly Report"');
+  }
+
+  selectPage(i: number): void {
+    if (i < 0 || i >= this.pages.length) {
       return;
     }
-    if (r.doc !== undefined) {
-      this.docJson = r.doc;
-    }
-    const o = r.outline;
-    if (o !== undefined) {
-      this.blocks = o.blocks;
-      this.gallery = o.gallery;
-      this.totalWords = o.word_count;
-      this.totalChars = o.chars;
-      this.totalCharsNoSpaces = o.chars_no_spaces;
-      this.paragraphCount = o.paragraph_count;
-      this.blockCount = o.block_count;
-      if (this.selected >= this.blocks.length) {
-        this.selected = Math.max(0, this.blocks.length - 1);
+    this.currentPage = i;
+    try {
+      const d = JSON.parse(pdf.page(i)) as PageDetail;
+      if (!d.ok) {
+        this.status = 'page error: ' + (d.error !== undefined ? d.error : '?');
+        return;
       }
-      this.rev = this.rev + 1;
-    }
-  }
-
-  newDoc(): void {
-    try {
-      this.selected = 0;
-      this.matches = [];
-      this.searchQuery = '';
-      this.status = 'new sample document from the Rust core';
-      this.applyResponse(wc.newDoc());
+      this.pageDetail = d;
+      this.pageW = d.width > 0 ? d.width : 612;
+      this.pageH = d.height > 0 ? d.height : 792;
+      this.pageRotation = d.rotation;
+      this.pageLines = d.text_lines;
+      this.pageText = this.pages.length > i ? this.pages[i].text : '';
+      this.draw();
     } catch (e) {
-      this.status = 'NAPI newDoc failed';
-    }
-  }
-
-  currentBlock(): BlockView | undefined {
-    if (this.selected >= 0 && this.selected < this.blocks.length) {
-      return this.blocks[this.selected];
-    }
-    return undefined;
-  }
-
-  setStyle(styleId: string): void {
-    try {
-      this.status = `set style ${styleId} on block ${this.selected}`;
-      this.applyResponse(wc.setStyle(this.docJson, this.selected, styleId));
-    } catch (e) {
-      this.status = 'NAPI setStyle failed';
-    }
-  }
-
-  toggleFormat(bold: number, italic: number, underline: number): void {
-    try {
-      this.applyResponse(wc.format(this.docJson, this.selected, bold, italic, underline));
-    } catch (e) {
-      this.status = 'NAPI format failed';
-    }
-  }
-
-  setAlign(align: string): void {
-    try {
-      this.applyResponse(wc.align(this.docJson, this.selected, align));
-    } catch (e) {
-      this.status = 'NAPI align failed';
-    }
-  }
-
-  insertBlock(): void {
-    try {
-      let text = this.insertText;
-      if (text.length === 0) {
-        if (this.insertKind === 'table') {
-          text = 'Feature|Upstream API;Outline|Document::para_paths;Search|Paragraph::plain_text';
-        } else {
-          text = 'New paragraph from the ArkUI editor';
-        }
-      }
-      const at = Math.min(this.blocks.length, this.selected + 1);
-      const r = JSON.parse(wc.insert(this.docJson, at, this.insertKind, text)) as DocResponse;
-      this.applyResponse(JSON.stringify(r));
-      if (r.ok) {
-        this.selected = at;
-        this.insertText = '';
-        this.status = `inserted ${this.insertKind} at block ${at}`;
-      }
-    } catch (e) {
-      this.status = 'NAPI insert failed';
-    }
-  }
-
-  deleteBlock(index: number): void {
-    try {
-      const r = JSON.parse(wc.deleteBlock(this.docJson, index)) as DocResponse;
-      this.applyResponse(JSON.stringify(r));
-      if (r.ok) {
-        this.status = `removed block ${index}`;
-      }
-    } catch (e) {
-      this.status = 'NAPI delete failed';
-    }
-  }
-
-  refreshOutline(): void {
-    try {
-      this.applyResponse(wc.outline(this.docJson));
-    } catch (e) {
-      this.status = 'NAPI outline failed';
+      this.status = 'page parse failed';
     }
   }
 
   runSearch(): void {
-    try {
-      const r = JSON.parse(wc.search(this.docJson, this.searchQuery)) as SearchResponse;
-      if (!r.ok) {
-        this.status = 'search error: ' + (r.error !== undefined ? r.error : '?');
-        return;
-      }
-      this.matches = r.matches;
-      this.status = `${r.count} match(es) for "${r.query}"`;
-      this.rev = this.rev + 1;
-    } catch (e) {
-      this.status = 'NAPI search failed';
+    const r = JSON.parse(pdf.search(this.searchQuery)) as SearchResult;
+    if (!r.ok) {
+      this.status = 'search error: ' + (r.error !== undefined ? r.error : '?');
+      return;
+    }
+    this.hits = r.hits;
+    this.searchInfo = `"${r.query}": ${r.count} hit(s) across ${this.pageCount} page(s)`;
+    this.tab = 'search';
+    if (r.hits.length > 0) {
+      this.selectPage(r.hits[0].page);
     }
   }
 
-  clearSearch(): void {
-    this.searchQuery = '';
-    this.matches = [];
-    this.status = 'search cleared';
-    this.rev = this.rev + 1;
+  createDoc(): void {
+    this.applyAnalysis(pdf.create(this.createTitle, this.createAuthor, this.createBody), 'Authored new PDF from the form (write_full + Document::open)');
   }
 
-  matchCountFor(index: number): number {
-    let n = 0;
-    for (let i = 0; i < this.matches.length; i++) {
-      if (this.matches[i].block === index) {
-        n = n + 1;
-      }
-    }
-    return n;
-  }
-
-  previewText(item: BlockView): string {
-    if (item.kind === 'table') {
-      return `[Table ${item.row_count ?? 0}×${item.cols ?? 0}] ${item.text}`;
-    }
-    return item.text.length > 0 ? item.text : '(empty paragraph)';
-  }
-
-  snippet(m: SearchMatch): string {
-    const b = this.blockText(m.block);
-    const from = Math.max(0, m.start - 18);
-    const to = Math.min(b.length, m.end + 18);
-    const head = from > 0 ? '…' : '';
-    const tail = to < b.length ? '…' : '';
-    return head + b.substring(from, to) + tail;
-  }
-
-  blockText(index: number): string {
-    if (index >= 0 && index < this.blocks.length) {
-      return this.blocks[index].text;
-    }
-    return '';
+  addPage(): void {
+    const before = this.pageCount;
+    this.applyAnalysis(pdf.addPage(this.addPageText), `Appended page ${before + 1} (Document::add + /Pages Kids/Count + write_full)`);
   }
 
   saveDoc(): void {
@@ -287,252 +271,273 @@ struct Index {
       this.status = 'filesDir unavailable; cannot save';
       return;
     }
-    try {
-      const path = this.filesDir + '/' + this.docFile;
-      const r = JSON.parse(wc.save(this.docJson, path)) as SaveResponse;
-      if (r.ok) {
-        this.status = `saved ${r.bytes ?? 0} bytes to ${path}`;
-      } else {
-        this.status = 'save error: ' + (r.error !== undefined ? r.error : '?');
-      }
-    } catch (e) {
-      this.status = 'NAPI save failed';
+    const name = this.docName.length > 0 ? this.docName : 'document';
+    const path = this.filesDir + '/pdfcraft-' + name + '.pdf';
+    const sr = JSON.parse(pdf.save(path)) as SaveResponse;
+    if (!sr.ok) {
+      this.status = 'save error: ' + (sr.error !== undefined ? sr.error : '?');
+      return;
     }
+    this.status = `Saved ${sr.bytes} bytes to ${sr.path}`;
   }
 
-  loadDoc(): void {
+  loadFile(): void {
     if (this.filesDir.length === 0) {
       this.status = 'filesDir unavailable; cannot load';
       return;
     }
+    const name = this.docName.length > 0 ? this.docName : 'document';
+    const path = this.filesDir + '/pdfcraft-' + name + '.pdf';
+    this.applyAnalysis(pdf.load(path), `Loaded ${path} with Document::open`);
+  }
+
+  rgbCss(c: number[]): string {
+    if (c.length < 3) {
+      return '#000000';
+    }
+    const hx = (v: number): string => {
+      const n = Math.max(0, Math.min(255, Math.round(v * 255)));
+      const s = n.toString(16);
+      return s.length < 2 ? '0' + s : s;
+    };
+    return '#' + hx(c[0]) + hx(c[1]) + hx(c[2]);
+  }
+
+  draw(): void {
+    if (!this.canvasReady) {
+      return;
+    }
     try {
-      const path = this.filesDir + '/' + this.docFile;
-      const r = JSON.parse(wc.load(path)) as DocResponse;
-      if (r.ok) {
-        this.applyResponse(JSON.stringify(r));
-        this.matches = [];
-        this.selected = 0;
-        this.status = `loaded document from ${path}`;
-      } else {
-        this.status = 'load error: ' + (r.error !== undefined ? r.error : '?');
+      const c = this.ctx;
+      const cw = c.width;
+      const ch = c.height;
+      c.clearRect(0, 0, cw, ch);
+      c.fillStyle = '#334155';
+      c.fillRect(0, 0, cw, ch);
+      const d = this.pageDetail;
+      if (d === null) {
+        return;
       }
+      const s = Math.min(cw / this.pageW, ch / this.pageH);
+      const ox = (cw - this.pageW * s) / 2;
+      const oy = (ch - this.pageH * s) / 2;
+      c.fillStyle = '#ffffff';
+      c.fillRect(ox, oy, this.pageW * s, this.pageH * s);
+      // clip to page
+      c.save();
+      c.beginPath();
+      c.rect(ox, oy, this.pageW * s, this.pageH * s);
+      c.clip();
+      for (let i = 0; i < d.shapes.length; i++) {
+        const sh = d.shapes[i];
+        c.fillStyle = this.rgbCss(sh.color);
+        c.strokeStyle = this.rgbCss(sh.color);
+        c.lineWidth = Math.max(0.5, sh.line_width * s);
+        if (sh.kind === 'rect-fill') {
+          c.fillRect(ox + sh.x * s, oy + sh.y * s, (sh.w !== undefined ? sh.w : 0) * s, (sh.h !== undefined ? sh.h : 0) * s);
+        } else if (sh.kind === 'rect-stroke') {
+          c.strokeRect(ox + sh.x * s, oy + sh.y * s, (sh.w !== undefined ? sh.w : 0) * s, (sh.h !== undefined ? sh.h : 0) * s);
+        } else if (sh.kind === 'line') {
+          c.beginPath();
+          c.moveTo(ox + sh.x * s, oy + sh.y * s);
+          c.lineTo(ox + (sh.x2 !== undefined ? sh.x2 : sh.x) * s, oy + (sh.y2 !== undefined ? sh.y2 : sh.y) * s);
+          c.stroke();
+        }
+      }
+      for (let i = 0; i < d.texts.length; i++) {
+        const t = d.texts[i];
+        c.fillStyle = this.rgbCss(t.color);
+        const fs = Math.max(3, t.size * s);
+        c.font = `${fs}px sans-serif`;
+        c.fillText(t.text, ox + t.x * s, oy + t.y * s);
+      }
+      c.restore();
+      // page frame
+      c.strokeStyle = '#94a3b8';
+      c.lineWidth = 1;
+      c.strokeRect(ox, oy, this.pageW * s, this.pageH * s);
     } catch (e) {
-      this.status = 'NAPI load failed';
+      // canvas not ready
     }
   }
 
-  isBoldOn(): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.bold === 1;
+  isTab(t: string): boolean {
+    return this.tab === t;
   }
 
-  isItalicOn(): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.italic === 1;
-  }
-
-  isUnderlineOn(): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.underline === 1;
-  }
-
-  isAlignOn(a: string): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.align === a;
-  }
-
-  isStyleOn(id: string): boolean {
-    const b = this.currentBlock();
-    return b !== undefined && b.style === id;
-  }
-
-  blockBorderColor(item: BlockView): string {
-    if (item.index === this.selected) {
-      return '#2563eb';
-    }
-    if (this.matchCountFor(item.index) > 0) {
-      return '#f59e0b';
-    }
-    return '#e5e7eb';
-  }
-
-  blockBgColor(item: BlockView): string {
-    if (item.index === this.selected) {
-      return '#eff6ff';
-    }
-    if (this.matchCountFor(item.index) > 0) {
-      return '#fffbeb';
-    }
-    return '#ffffff';
+  isPage(i: number): boolean {
+    return this.currentPage === i;
   }
 
   build() {
     Scroll() {
       Column({ space: 8 }) {
-        Text('WordCraft Core')
+        Text('PDFCraft Core')
           .fontSize(26)
           .fontWeight(FontWeight.Bold)
           .width('100%')
         Text(this.versionLine)
-          .fontSize(11)
+          .fontSize(10)
           .fontColor('#555555')
           .width('100%')
-
-        // document statistics from Document::word_count / count_chars
-        Flex({ wrap: FlexWrap.Wrap }) {
-          Text(`${this.totalWords} words`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.totalChars} chars`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.totalCharsNoSpaces} no-space`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.paragraphCount} paragraphs`).fontSize(12).fontColor('#0f172a').margin({ right: 10 })
-          Text(`${this.blockCount} blocks`).fontSize(12).fontColor('#0f172a')
-        }.width('100%')
-
-        Row({ space: 8 }) {
-          Button('New doc').fontSize(13).onClick(() => { this.newDoc(); })
-          Button('Refresh').fontSize(13).backgroundColor('#6b7280').onClick(() => { this.refreshOutline(); })
-          Button('Save').fontSize(13).backgroundColor('#059669').onClick(() => { this.saveDoc(); })
-          Button('Load').fontSize(13).backgroundColor('#059669').onClick(() => { this.loadDoc(); })
-        }.width('100%')
-
-        Text(`Selected block: #${this.selected}`)
-          .fontSize(13)
-          .fontWeight(FontWeight.Medium)
+        Text(this.status)
+          .fontSize(11)
+          .fontColor('#0f766e')
           .width('100%')
 
-        // paragraph styles from the document's style sheet (StyleSheet::get validation in Rust)
-        Text('Paragraph style (Document::format_paragraphs / style id)').fontSize(12).fontColor('#374151').width('100%')
+        Row({ space: 6 }) {
+          Button('Field guide').fontSize(11).height(28).backgroundColor('#2563eb').onClick(() => { this.loadDemo(0); })
+          Button('Report').fontSize(11).height(28).backgroundColor('#2563eb').onClick(() => { this.loadDemo(1); })
+          Button('Save .pdf').fontSize(11).height(28).backgroundColor('#059669').onClick(() => { this.saveDoc(); })
+          Button('Load .pdf').fontSize(11).height(28).backgroundColor('#059669').onClick(() => { this.loadFile(); })
+        }.width('100%')
+
         Flex({ wrap: FlexWrap.Wrap }) {
-          ForEach(this.gallery, (g: GalleryStyle) => {
-            Button(g.name)
-              .fontSize(12)
-              .height(30)
-              .margin({ right: 6, bottom: 4 })
-              .backgroundColor(this.isStyleOn(g.id) ? '#2563eb' : '#9ca3af')
-              .onClick(() => { this.setStyle(g.id); })
-          }, (g: GalleryStyle) => g.id)
+          Text(`${this.pageCount} pages`).fontSize(11).fontColor('#0f172a').margin({ right: 10 })
+          Text(`${this.destOutline()} bookmarks`).fontSize(11).fontColor('#0f172a').margin({ right: 10 })
+          Text(`${this.fonts.length} fonts`).fontSize(11).fontColor('#0f172a').margin({ right: 10 })
+          Text(`${this.reachable} objects`).fontSize(11).fontColor('#0f172a').margin({ right: 10 })
+          Text(`${this.textTotal} chars`).fontSize(11).fontColor('#0f172a').margin({ right: 10 })
+          Text(`${this.docBytes} bytes`).fontSize(11).fontColor('#0f172a')
         }.width('100%')
 
-        // character formatting via Document::format_range
-        Text('Character formatting (Document::format_range on the selected paragraph)').fontSize(12).fontColor('#374151').width('100%')
-        Row({ space: 8 }) {
-          Button('Bold').fontSize(13).fontWeight(FontWeight.Bold)
-            .backgroundColor(this.isBoldOn() ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.toggleFormat(this.isBoldOn() ? 0 : 1, -1, -1); })
-          Button('Italic').fontSize(13).fontStyle(FontStyle.Italic)
-            .backgroundColor(this.isItalicOn() ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.toggleFormat(-1, this.isItalicOn() ? 0 : 1, -1); })
-          Button('Underline').fontSize(13)
-            .backgroundColor(this.isUnderlineOn() ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.toggleFormat(-1, -1, this.isUnderlineOn() ? 0 : 1); })
-        }.width('100%')
+        // page strip
+        Scroll() {
+          Row({ space: 6 }) {
+            ForEach(this.pages, (p: PageSummary, i: number) => {
+              Column({ space: 2 }) {
+                Text(p.label).fontSize(16).fontWeight(FontWeight.Bold).fontColor('#1e293b')
+                Text(`${Math.round(p.width)}×${Math.round(p.height)}`).fontSize(8).fontColor('#64748b')
+                Text(`${p.text_chars} ch`).fontSize(8).fontColor('#64748b')
+              }
+              .width(64)
+              .height(64)
+              .justifyContent(FlexAlign.Center)
+              .backgroundColor('#ffffff')
+              .borderRadius(6)
+              .border({ width: this.isPage(i) ? 2 : 1, color: this.isPage(i) ? '#2563eb' : '#94a3b8' })
+              .onClick(() => { this.selectPage(i); })
+            }, (p: PageSummary, i: number) => `${p.index}-${p.text_chars}`)
+          }
+        }
+        .scrollable(ScrollDirection.Horizontal)
+        .width('100%')
+        .height(70)
 
+        // tabs
         Row({ space: 6 }) {
-          Button('Left').fontSize(12).height(28).backgroundColor(this.isAlignOn('left') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('left'); })
-          Button('Center').fontSize(12).height(28).backgroundColor(this.isAlignOn('center') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('center'); })
-          Button('Right').fontSize(12).height(28).backgroundColor(this.isAlignOn('right') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('right'); })
-          Button('Justify').fontSize(12).height(28).backgroundColor(this.isAlignOn('justify') ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.setAlign('justify'); })
+          Button('Preview').fontSize(11).height(28).backgroundColor(this.isTab('preview') ? '#2563eb' : '#9ca3af').onClick(() => { this.tab = 'preview'; this.draw(); })
+          Button('Text').fontSize(11).height(28).backgroundColor(this.isTab('text') ? '#2563eb' : '#9ca3af').onClick(() => { this.tab = 'text'; })
+          Button('Outline').fontSize(11).height(28).backgroundColor(this.isTab('outline') ? '#2563eb' : '#9ca3af').onClick(() => { this.tab = 'outline'; })
+          Button('Fonts').fontSize(11).height(28).backgroundColor(this.isTab('fonts') ? '#2563eb' : '#9ca3af').onClick(() => { this.tab = 'fonts'; })
+          Button('Objects').fontSize(11).height(28).backgroundColor(this.isTab('objects') ? '#2563eb' : '#9ca3af').onClick(() => { this.tab = 'objects'; })
+          Button('Search').fontSize(11).height(28).backgroundColor(this.isTab('search') ? '#2563eb' : '#9ca3af').onClick(() => { this.tab = 'search'; })
         }.width('100%')
 
-        // insert blocks through Document::insert_block
-        Text('Insert block after selection (Document::insert_block)').fontSize(12).fontColor('#374151').width('100%')
-        Row({ space: 6 }) {
-          Button('Para').fontSize(12).height(28).backgroundColor(this.insertKind === 'para' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'para'; })
-          Button('H1').fontSize(12).height(28).backgroundColor(this.insertKind === 'heading1' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'heading1'; })
-          Button('H2').fontSize(12).height(28).backgroundColor(this.insertKind === 'heading2' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'heading2'; })
-          Button('Quote').fontSize(12).height(28).backgroundColor(this.insertKind === 'quote' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'quote'; })
-          Button('Table').fontSize(12).height(28).backgroundColor(this.insertKind === 'table' ? '#2563eb' : '#9ca3af')
-            .onClick(() => { this.insertKind = 'table'; })
-        }.width('100%')
-        Row({ space: 8 }) {
-          TextInput({ text: this.insertText, placeholder: 'text (table: a|b;c|d)' })
-            .fontSize(13)
-            .layoutWeight(1)
-            .onChange((v: string) => { this.insertText = v; })
-          Button('Insert').fontSize(13).onClick(() => { this.insertBlock(); })
-        }.width('100%')
-
-        // search in document (wc_search -> Paragraph::plain_text byte offsets)
-        Row({ space: 8 }) {
-          TextInput({ text: this.searchQuery, placeholder: 'search in document' })
-            .fontSize(13)
-            .layoutWeight(1)
-            .onChange((v: string) => { this.searchQuery = v; })
-          Button('Search').fontSize(13).backgroundColor('#d97706').onClick(() => { this.runSearch(); })
-          Button('Clear').fontSize(13).backgroundColor('#9ca3af').onClick(() => { this.clearSearch(); })
-        }.width('100%')
-
-        if (this.matches.length > 0) {
-          Column({ space: 4 }) {
-            ForEach(this.matches, (m: SearchMatch, i: number) => {
-              Text(`¶${m.block} @${m.start}-${m.end} “${m.text}”  ${this.snippet(m)}`)
-                .fontSize(12)
-                .fontColor('#92400e')
-                .width('100%')
-                .onClick(() => { this.selected = m.block; this.rev = this.rev + 1; })
-            }, (m: SearchMatch, i: number) => `${this.rev}-m-${i}`)
-          }.width('100%').padding(8).backgroundColor('#fef3c7').borderRadius(8)
+        if (this.tab === 'preview') {
+          Canvas(this.ctx)
+            .width(340)
+            .height(440)
+            .backgroundColor('#334155')
+            .borderRadius(6)
+            .onReady(() => {
+              this.canvasReady = true;
+              this.draw();
+            })
+          Text(`Page ${this.currentPage + 1}: ${Math.round(this.pageW)}×${Math.round(this.pageH)} pt · rotation ${this.pageRotation}° · ${this.pageLines} text lines`)
+            .fontSize(11).fontColor('#334155').width('100%')
         }
 
-        Text(this.status).fontSize(12).fontColor('#1d4ed8').width('100%')
+        if (this.tab === 'text') {
+          Text(`Extracted text (page ${this.currentPage + 1}) — content-stream tokenizer over decoded /Contents`).fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          Text(this.pageText).fontSize(11).fontColor('#111827').width('100%').padding(8).backgroundColor('#ffffff').borderRadius(6)
+        }
 
-        // outline list (one card per Document body block)
-        Column({ space: 6 }) {
-          ForEach(this.blocks, (item: BlockView, idx: number) => {
-            Row({ space: 8 }) {
-              Column({ space: 2 }) {
-                Row({ space: 6 }) {
-                  Text(`#${item.index}`).fontSize(11).fontColor('#6b7280')
-                  Text(item.style_name).fontSize(11).fontColor('#7c3aed')
-                  if (item.kind === 'table') {
-                    Text('TABLE').fontSize(10).fontColor('#ffffff').backgroundColor('#0f766e').padding({ left: 4, right: 4 })
-                  }
-                  if (item.heading) {
-                    Text(`H${item.level}`).fontSize(10).fontColor('#ffffff').backgroundColor('#1d4ed8').padding({ left: 4, right: 4 })
-                  }
-                  Text(`${item.words}w/${item.chars}c`).fontSize(11).fontColor('#6b7280')
-                  if (this.matchCountFor(item.index) > 0) {
-                    Text(`${this.matchCountFor(item.index)} match`).fontSize(10).fontColor('#ffffff').backgroundColor('#d97706').padding({ left: 4, right: 4 })
-                  }
-                }
-                Text(this.previewText(item))
-                  .fontSize(item.heading ? 16 : 13)
-                  .fontWeight(item.bold === 1 ? FontWeight.Bold : (item.heading ? FontWeight.Medium : FontWeight.Normal))
-                  .fontStyle(item.italic === 1 ? FontStyle.Italic : FontStyle.Normal)
-                  .decoration({ type: item.underline === 1 ? TextDecorationType.Underline : TextDecorationType.None })
-                  .textAlign(item.align === 'center' ? TextAlign.Center : (item.align === 'right' ? TextAlign.End : TextAlign.Start))
-                  .width('100%')
-                  .maxLines(4)
-              }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-              Button('Del').fontSize(11).height(26).backgroundColor('#dc2626')
-                .onClick(() => { this.deleteBlock(item.index); })
+        if (this.tab === 'outline') {
+          Text(`Outlines (/Outlines bookmark tree, ${this.outline.length} entries)`).fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          ForEach(this.outline, (o: OutlineItem, i: number) => {
+            Row({ space: 6 }) {
+              Text(o.depth > 0 ? '  ↳ ' + o.title : o.title).fontSize(12).fontColor('#0f172a').layoutWeight(1)
+              Text(o.page >= 0 ? `p.${o.page + 1}` : 'no dest').fontSize(10).fontColor('#64748b')
             }
             .width('100%')
-            .padding(8)
-            .borderRadius(8)
-            .border({ width: item.index === this.selected ? 2 : 1, color: this.blockBorderColor(item) })
-            .backgroundColor(this.blockBgColor(item))
-            .onClick(() => { this.selected = item.index; this.rev = this.rev + 1; })
-          }, (item: BlockView, idx: number) => `${this.rev}-${idx}`)
-        }.width('100%')
+            .padding(6)
+            .backgroundColor('#ffffff')
+            .borderRadius(6)
+            .onClick(() => {
+              if (o.page >= 0) {
+                this.selectPage(o.page);
+                this.tab = 'preview';
+              }
+            })
+          }, (o: OutlineItem, i: number) => `${i}-${o.title}`)
+        }
 
-        Text('Limitation: this ArkUI page drives the real wordcraft-doc model (insert/format/search/save); the upstream egui desktop UI is not included. Save/load uses the ability filesDir as JSON.')
-          .fontSize(11)
-          .fontColor('#6b7280')
+        if (this.tab === 'fonts') {
+          Text(`Font resources (/Resources /Font per page, ${this.fonts.length} entries)`).fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          ForEach(this.fonts, (f: FontItem, i: number) => {
+            Column({ space: 2 }) {
+              Text(`${f.resource}: ${f.base_font}`).fontSize(12).fontColor('#0f172a').width('100%')
+              Text(`page ${f.page + 1} · ${f.subtype} · encoding ${f.encoding.length > 0 ? f.encoding : '(none)'}${f.to_unicode ? ' · ToUnicode' : ''}`).fontSize(10).fontColor('#64748b').width('100%')
+            }
+            .width('100%')
+            .padding(6)
+            .backgroundColor('#ffffff')
+            .borderRadius(6)
+          }, (f: FontItem, i: number) => `${i}-${f.resource}`)
+        }
+
+        if (this.tab === 'objects') {
+          Text('Document object graph (craft-pdf cos layer)').fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+          Text(`name: ${this.docName}\nfile bytes: ${this.docBytes}\nreachable objects: ${this.reachable}\ntrailer keys: ${this.trailerKeys}\ntext runs: ${this.textRuns}\ndraw ops: ${this.drawOps}\nInfo /Title: ${this.infoTitle}\nInfo /Author: ${this.infoAuthor}\nInfo /Producer: ${this.infoProducer}`)
+            .fontSize(11).fontColor('#111827').width('100%').padding(8).backgroundColor('#ffffff').borderRadius(6)
+        }
+
+        if (this.tab === 'search') {
+          Row({ space: 6 }) {
+            TextInput({ text: this.searchQuery, placeholder: 'search text across pages' }).fontSize(13).layoutWeight(1)
+              .onChange((v: string) => { this.searchQuery = v; })
+            Button('Find').fontSize(12).height(30).backgroundColor('#d97706').onClick(() => { this.runSearch(); })
+          }.width('100%')
+          Text(this.searchInfo).fontSize(11).fontColor('#b45309').width('100%')
+          ForEach(this.hits, (h: SearchHit, i: number) => {
+            Column({ space: 2 }) {
+              Text(`page ${h.page + 1} · offset ${h.offset} · ${h.match_len} chars`).fontSize(10).fontColor('#b45309').width('100%')
+              Text(h.line).fontSize(11).fontColor('#111827').width('100%')
+            }
+            .width('100%')
+            .padding(6)
+            .backgroundColor('#fffbeb')
+            .borderRadius(6)
+            .onClick(() => { this.selectPage(h.page); this.tab = 'preview'; })
+          }, (h: SearchHit, i: number) => `${i}-${h.page}-${h.offset}`)
+        }
+
+        // authoring
+        Text('Create a new PDF (Document::new_empty + font objects + content streams + write_full)').fontSize(12).fontWeight(FontWeight.Medium).width('100%')
+        TextInput({ text: this.createTitle, placeholder: 'title' }).fontSize(12).width('100%').onChange((v: string) => { this.createTitle = v; })
+        TextInput({ text: this.createAuthor, placeholder: 'author' }).fontSize(12).width('100%').onChange((v: string) => { this.createAuthor = v; })
+        TextInput({ text: this.createBody, placeholder: 'body text (blank line separates paragraphs)' }).fontSize(12).width('100%').onChange((v: string) => { this.createBody = v; })
+        Row({ space: 8 }) {
+          Button('Create PDF').fontSize(12).height(30).backgroundColor('#7c3aed').onClick(() => { this.createDoc(); })
+          Button('Add page').fontSize(12).height(30).backgroundColor('#7c3aed').onClick(() => { this.addPage(); })
+        }.width('100%')
+        TextInput({ text: this.addPageText, placeholder: 'text for appended page' }).fontSize(12).width('100%').onChange((v: string) => { this.addPageText = v; })
+
+        Text('Limitation: this ArkUI workbench drives the real pdfcraft-cos object layer and pdfcraft-model page tree through C ABI -> NAPI; text extraction uses a single-byte (WinAnsi) content-stream interpreter, so CID/ToUnicode fonts show raw bytes; the egui desktop UI is not included. Files stay in the ability filesDir.')
+          .fontSize(10)
+          .fontColor('#64748b')
           .width('100%')
       }
-      .padding(16)
+      .padding(12)
       .width('100%')
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#ffffff')
+    .backgroundColor('#f1f5f9')
+  }
+
+  destOutline(): number {
+    return this.outline.length;
   }
 }

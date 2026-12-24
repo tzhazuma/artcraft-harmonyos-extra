@@ -1,0 +1,17 @@
+[package]
+name = "pdfcraft-ohos-bridge"
+version = "0.23.2"
+edition = "2021"
+publish = false
+description = "C ABI bridge exposing the upstream PDFCraft object layer and page model to the OpenHarmony NAPI shell"
+
+[lib]
+name = "pdfcraft_ohos_bridge"
+crate-type = ["staticlib", "rlib"]
+
+[workspace]
+
+[dependencies]
+pdfcraft-cos = { path = "vendor/cos" }
+pdfcraft-model = { path = "vendor/model" }
+serde_json = "1"
