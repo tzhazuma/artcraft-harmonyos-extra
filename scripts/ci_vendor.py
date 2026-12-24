@@ -68,14 +68,17 @@ def fix_extra_manifests(root: Path):
         print(f"rewrote {n} manifest(s) in {root} to workspace-root vendor paths")
 
 
-def normalize_subtable_manifests(root: Path):
+def normalize_subtable_manifests(root: Path, include_vendor: bool = True):
     """crates.io-normalized manifests (e.g. vendored hayro-* crates) spell dependencies as
     [dependencies.foo] sub-tables; vendor_crates.py's line rewriter only handles inline entries.
     Fold sub-tables into inline entries under their parent [dependencies] section and drop
     dev-dependency / lints tables."""
     import re
     changed = 0
-    for manifest in list(root.glob("vendor/**/Cargo.toml")) + list(root.glob("crates/**/Cargo.toml")):
+    manifests = list(root.glob("crates/**/Cargo.toml"))
+    if include_vendor:
+        manifests = list(root.glob("vendor/**/Cargo.toml")) + manifests
+    for manifest in manifests:
         text = manifest.read_text()
         if not re.search(r"^\[(dependencies|build-dependencies|dev-dependencies|lints)[.\]]", text, re.M):
             continue
@@ -134,7 +137,8 @@ def normalize_subtable_manifests(root: Path):
             import tomllib
             tomllib.loads(new)
         except Exception as e:  # noqa: BLE001
-            raise SystemExit(f"normalize_subtable_manifests produced invalid TOML for {manifest}: {e}")
+            print(f"warning: skipping sub-table normalization for {manifest}: {e}")
+            continue
         manifest.write_text(new)
         changed += 1
     if changed:
@@ -159,7 +163,7 @@ def main():
     print(f"downloaded {tar.stat().st_size} bytes")
     src = extract_tar(tar, work / "src")
     print(f"upstream source: {src}")
-    normalize_subtable_manifests(src)
+    normalize_subtable_manifests(src, include_vendor=False)
 
     cmd = [
         sys.executable,
