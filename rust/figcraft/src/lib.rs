@@ -90,9 +90,10 @@ fn page_node<'a>(doc: &'a mut Document) -> Option<&'a mut Node> {
 
 fn build_demo() -> Result<Document, String> {
     let mut doc = Document::new("ArtCraft FigCraft Demo");
-    let page = doc.add_page("Workbench");
+    let page = doc.first_page().ok_or("new document has no page")?;
     {
         let p = doc.node_mut(page).ok_or("page node missing")?;
+        p.name = "Workbench".to_string();
         p.width = 800.0;
         p.height = 640.0;
         p.fills = vec![Paint::solid(Color::from_rgba8(245, 247, 250, 255))];
