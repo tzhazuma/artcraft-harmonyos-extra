@@ -1,20 +1,22 @@
 #include "napi/native_api.h"
 #include <string>
 
-// C ABI exported by the Rust bridge crate wordcraft-ohos-bridge (vendored upstream core).
+// C ABI exported by the Rust bridge crate deckcraft-ohos-bridge (vendored upstream deckcraft-model).
 extern "C" {
-char *wc_version(void);
-char *wc_new_doc(void);
-char *wc_outline(const char *);
-char *wc_set_style(const char *, int32_t, const char *);
-char *wc_format(const char *, int32_t, int32_t, int32_t, int32_t);
-char *wc_align(const char *, int32_t, const char *);
-char *wc_insert(const char *, int32_t, const char *, const char *);
-char *wc_delete(const char *, int32_t);
-char *wc_search(const char *, const char *);
-char *wc_save(const char *, const char *);
-char *wc_load(const char *);
-void wc_free_string(char *s);
+char *dkc_version(void);
+char *dkc_reset(void);
+char *dkc_scene(void);
+char *dkc_add_slide(const char *layout);
+char *dkc_dup_slide(int32_t index);
+char *dkc_del_slide(int32_t index);
+char *dkc_move_slide(int32_t index, int32_t delta);
+char *dkc_add_shape(int32_t slide_index, const char *kind, double x, double y, double w, double h, int32_t r, int32_t g, int32_t b, const char *text);
+char *dkc_set_text(int32_t slide_index, int32_t shape_id, const char *text);
+char *dkc_style_text(int32_t slide_index, int32_t shape_id, double size, int32_t bold, int32_t italic, int32_t underline, int32_t r, int32_t g, int32_t b);
+char *dkc_set_theme(const char *name);
+char *dkc_save(const char *path);
+char *dkc_load(const char *path);
+void dkc_free_string(char *s);
 }
 
 static std::string ArgString(napi_env env, napi_value v) {
@@ -29,10 +31,26 @@ static std::string ArgString(napi_env env, napi_value v) {
     return s;
 }
 
+static int32_t ArgI32(napi_env env, napi_value v) {
+    int32_t out = 0;
+    if (napi_get_value_int32(env, v, &out) != napi_ok) {
+        return 0;
+    }
+    return out;
+}
+
+static double ArgNum(napi_env env, napi_value v) {
+    double out = 0;
+    if (napi_get_value_double(env, v, &out) != napi_ok) {
+        return 0;
+    }
+    return out;
+}
+
 static napi_value TakeResult(napi_env env, char *raw) {
     std::string s = raw ? raw : "";
     if (raw) {
-        wc_free_string(raw);
+        dkc_free_string(raw);
     }
     napi_value out = nullptr;
     napi_create_string_utf8(env, s.c_str(), s.size(), &out);
@@ -41,98 +59,109 @@ static napi_value TakeResult(napi_env env, char *raw) {
 
 static napi_value Version(napi_env env, napi_callback_info info) {
     (void)info;
-    return TakeResult(env, wc_version());
+    return TakeResult(env, dkc_version());
 }
 
-static napi_value NewDoc(napi_env env, napi_callback_info info) {
+static napi_value Reset(napi_env env, napi_callback_info info) {
     (void)info;
-    return TakeResult(env, wc_new_doc());
+    return TakeResult(env, dkc_reset());
 }
 
-static napi_value Outline(napi_env env, napi_callback_info info) {
+static napi_value Scene(napi_env env, napi_callback_info info) {
+    (void)info;
+    return TakeResult(env, dkc_scene());
+}
+
+static napi_value AddSlide(napi_env env, napi_callback_info info) {
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
     std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    return TakeResult(env, wc_outline(a0.c_str()));
+    return TakeResult(env, dkc_add_slide(a0.c_str()));
 }
 
-static napi_value SetStyle(napi_env env, napi_callback_info info) {
-    size_t argc = 3;
-    napi_value args[3] = {nullptr, nullptr, nullptr};
+static napi_value DupSlide(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    int32_t a1 = 0;
-    if (argc > 1) { napi_get_value_int32(env, args[1], &a1); }
-    std::string a2 = argc > 2 ? ArgString(env, args[2]) : std::string();
-    return TakeResult(env, wc_set_style(a0.c_str(), a1, a2.c_str()));
+    int32_t a0 = argc > 0 ? ArgI32(env, args[0]) : 0;
+    return TakeResult(env, dkc_dup_slide(a0));
 }
 
-static napi_value Format(napi_env env, napi_callback_info info) {
-    size_t argc = 5;
-    napi_value args[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
+static napi_value DelSlide(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    int32_t a1 = 0;
-    if (argc > 1) { napi_get_value_int32(env, args[1], &a1); }
-    int32_t a2 = 0;
-    if (argc > 2) { napi_get_value_int32(env, args[2], &a2); }
-    int32_t a3 = 0;
-    if (argc > 3) { napi_get_value_int32(env, args[3], &a3); }
-    int32_t a4 = 0;
-    if (argc > 4) { napi_get_value_int32(env, args[4], &a4); }
-    return TakeResult(env, wc_format(a0.c_str(), a1, a2, a3, a4));
+    int32_t a0 = argc > 0 ? ArgI32(env, args[0]) : 0;
+    return TakeResult(env, dkc_del_slide(a0));
 }
 
-static napi_value Align(napi_env env, napi_callback_info info) {
-    size_t argc = 3;
-    napi_value args[3] = {nullptr, nullptr, nullptr};
-    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    int32_t a1 = 0;
-    if (argc > 1) { napi_get_value_int32(env, args[1], &a1); }
-    std::string a2 = argc > 2 ? ArgString(env, args[2]) : std::string();
-    return TakeResult(env, wc_align(a0.c_str(), a1, a2.c_str()));
-}
-
-static napi_value Insert(napi_env env, napi_callback_info info) {
-    size_t argc = 4;
-    napi_value args[4] = {nullptr, nullptr, nullptr, nullptr};
-    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    int32_t a1 = 0;
-    if (argc > 1) { napi_get_value_int32(env, args[1], &a1); }
-    std::string a2 = argc > 2 ? ArgString(env, args[2]) : std::string();
-    std::string a3 = argc > 3 ? ArgString(env, args[3]) : std::string();
-    return TakeResult(env, wc_insert(a0.c_str(), a1, a2.c_str(), a3.c_str()));
-}
-
-static napi_value DeleteBlock(napi_env env, napi_callback_info info) {
+static napi_value MoveSlide(napi_env env, napi_callback_info info) {
     size_t argc = 2;
     napi_value args[2] = {nullptr, nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    int32_t a1 = 0;
-    if (argc > 1) { napi_get_value_int32(env, args[1], &a1); }
-    return TakeResult(env, wc_delete(a0.c_str(), a1));
+    int32_t a0 = argc > 0 ? ArgI32(env, args[0]) : 0;
+    int32_t a1 = argc > 1 ? ArgI32(env, args[1]) : 0;
+    return TakeResult(env, dkc_move_slide(a0, a1));
 }
 
-static napi_value Search(napi_env env, napi_callback_info info) {
-    size_t argc = 2;
-    napi_value args[2] = {nullptr, nullptr};
+static napi_value AddShape(napi_env env, napi_callback_info info) {
+    size_t argc = 10;
+    napi_value args[10] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
+    int32_t a0 = argc > 0 ? ArgI32(env, args[0]) : 0;
     std::string a1 = argc > 1 ? ArgString(env, args[1]) : std::string();
-    return TakeResult(env, wc_search(a0.c_str(), a1.c_str()));
+    double a2 = argc > 2 ? ArgNum(env, args[2]) : 0;
+    double a3 = argc > 3 ? ArgNum(env, args[3]) : 0;
+    double a4 = argc > 4 ? ArgNum(env, args[4]) : 100;
+    double a5 = argc > 5 ? ArgNum(env, args[5]) : 60;
+    int32_t a6 = argc > 6 ? ArgI32(env, args[6]) : 0;
+    int32_t a7 = argc > 7 ? ArgI32(env, args[7]) : 0;
+    int32_t a8 = argc > 8 ? ArgI32(env, args[8]) : 0;
+    std::string a9 = argc > 9 ? ArgString(env, args[9]) : std::string();
+    return TakeResult(env, dkc_add_shape(a0, a1.c_str(), a2, a3, a4, a5, a6, a7, a8, a9.c_str()));
+}
+
+static napi_value SetText(napi_env env, napi_callback_info info) {
+    size_t argc = 3;
+    napi_value args[3] = {nullptr, nullptr, nullptr};
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+    int32_t a0 = argc > 0 ? ArgI32(env, args[0]) : 0;
+    int32_t a1 = argc > 1 ? ArgI32(env, args[1]) : 0;
+    std::string a2 = argc > 2 ? ArgString(env, args[2]) : std::string();
+    return TakeResult(env, dkc_set_text(a0, a1, a2.c_str()));
+}
+
+static napi_value StyleText(napi_env env, napi_callback_info info) {
+    size_t argc = 9;
+    napi_value args[9] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+    int32_t a0 = argc > 0 ? ArgI32(env, args[0]) : 0;
+    int32_t a1 = argc > 1 ? ArgI32(env, args[1]) : 0;
+    double a2 = argc > 2 ? ArgNum(env, args[2]) : 0;
+    int32_t a3 = argc > 3 ? ArgI32(env, args[3]) : 0;
+    int32_t a4 = argc > 4 ? ArgI32(env, args[4]) : 0;
+    int32_t a5 = argc > 5 ? ArgI32(env, args[5]) : 0;
+    int32_t a6 = argc > 6 ? ArgI32(env, args[6]) : 0;
+    int32_t a7 = argc > 7 ? ArgI32(env, args[7]) : 0;
+    int32_t a8 = argc > 8 ? ArgI32(env, args[8]) : 0;
+    return TakeResult(env, dkc_style_text(a0, a1, a2, a3, a4, a5, a6, a7, a8));
+}
+
+static napi_value SetTheme(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value args[1] = {nullptr};
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+    std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
+    return TakeResult(env, dkc_set_theme(a0.c_str()));
 }
 
 static napi_value Save(napi_env env, napi_callback_info info) {
-    size_t argc = 2;
-    napi_value args[2] = {nullptr, nullptr};
+    size_t argc = 1;
+    napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
     std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    std::string a1 = argc > 1 ? ArgString(env, args[1]) : std::string();
-    return TakeResult(env, wc_save(a0.c_str(), a1.c_str()));
+    return TakeResult(env, dkc_save(a0.c_str()));
 }
 
 static napi_value Load(napi_env env, napi_callback_info info) {
@@ -140,21 +169,23 @@ static napi_value Load(napi_env env, napi_callback_info info) {
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
     std::string a0 = argc > 0 ? ArgString(env, args[0]) : std::string();
-    return TakeResult(env, wc_load(a0.c_str()));
+    return TakeResult(env, dkc_load(a0.c_str()));
 }
 
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
         {"version", nullptr, Version, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"newDoc", nullptr, NewDoc, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"outline", nullptr, Outline, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"setStyle", nullptr, SetStyle, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"format", nullptr, Format, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"align", nullptr, Align, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"insert", nullptr, Insert, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"deleteBlock", nullptr, DeleteBlock, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"search", nullptr, Search, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"reset", nullptr, Reset, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"scene", nullptr, Scene, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"addSlide", nullptr, AddSlide, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"dupSlide", nullptr, DupSlide, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"delSlide", nullptr, DelSlide, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"moveSlide", nullptr, MoveSlide, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"addShape", nullptr, AddShape, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"setText", nullptr, SetText, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"styleText", nullptr, StyleText, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"setTheme", nullptr, SetTheme, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"save", nullptr, Save, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"load", nullptr, Load, nullptr, nullptr, nullptr, napi_default, nullptr},
     };
@@ -163,16 +194,16 @@ static napi_value Init(napi_env env, napi_value exports) {
 }
 EXTERN_C_END
 
-static napi_module wordcraftModule = {
+static napi_module deckcraftModule = {
     .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
-    .nm_modname = "wordcraft",
+    .nm_modname = "deckcraft",
     .nm_priv = ((void *)0),
     .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterWordcraftModule(void) {
-    napi_module_register(&wordcraftModule);
+extern "C" __attribute__((constructor)) void RegisterDeckcraftModule(void) {
+    napi_module_register(&deckcraftModule);
 }

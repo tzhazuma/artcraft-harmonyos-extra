@@ -527,7 +527,7 @@ mod tests {
         let raw = s["messages"][1]["raw"].as_str().unwrap().to_string();
         let p = std::env::temp_dir().join("ac3b-mc-att-test.txt");
         let pp = p.to_string_lossy().to_string();
-        let r = call(|| mc_attachment(cs(&raw).as_ptr(), 1, cs(&pp).as_ptr()));
+        let r = call(|| mc_attachment(cs(&raw).as_ptr(), 0, cs(&pp).as_ptr()));
         assert_eq!(r["ok"], true);
         assert_eq!(r["name"], "build-report.txt");
         let on_disk = std::fs::read(&p).unwrap();
