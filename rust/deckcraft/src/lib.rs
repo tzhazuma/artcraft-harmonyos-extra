@@ -73,6 +73,7 @@ fn layout_type_name(t: LayoutType) -> &'static str {
         LayoutType::TitleAndContent => "content",
         LayoutType::SectionHeader => "section",
         LayoutType::TwoContent => "two",
+        _ => "other",
     }
 }
 
@@ -247,7 +248,7 @@ fn scene_json(pres: &Presentation) -> Json {
     json!({
         "ok": true,
         "theme": {"name": tname, "colors": tcolors},
-        "slide_size": {"w": pres.slide_size.w, "h": pres.slide_size.h},
+        "slide_size": {"w": pres.slide_size.width, "h": pres.slide_size.height},
         "slides": slides,
         "slide_count": pres.slides.len(),
         "master_count": pres.masters.len(),
