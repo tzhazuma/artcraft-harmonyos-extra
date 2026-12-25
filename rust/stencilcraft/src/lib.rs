@@ -17,7 +17,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use serde::Deserialize;
 use serde_json::{json, Value as Json};
-use stencilcraft_doc::{Board, Document, KerfSettings};
+use stencilcraft_doc::{Board, Document, KerfSettings, Operation, OperationKind, OperationSettings};
 use stencilcraft_geom::{path_to_polylines, BezPath, Point, Polyline};
 use stencilcraft_kerf::{apply_with, JoinStyle, OffsetOptions};
 use stencilcraft_tiling::{artwork_bounds, layout, past_board_warning, shapes_past_board, tile_document_with, SheetOptions, TileScope};
@@ -208,9 +208,25 @@ fn build_doc(scene: &SceneIn) -> Result<Document, String> {
     let mut doc = Document::default();
     doc.board = Board { width_mm: scene.board_w.max(1.0), height_mm: scene.board_h.max(1.0) };
     doc.kerf = KerfSettings { width_mm: scene.kerf_mm.max(0.0), apply_to_exports: true };
+    let mut ids: Vec<u64> = Vec::new();
     for s in &scene.shapes {
         let path = shape_path(s);
-        doc.push_shape(0, path).map_err(|e| e.to_string())?;
+        let shape = doc.push_shape(0, path).map_err(|e| e.to_string())?;
+        ids.push(shape.id);
+    }
+    if !ids.is_empty() {
+        let op_id = doc.next_operation_id();
+        doc.operations.push(Operation {
+            id: op_id,
+            name: "cut".into(),
+            kind: OperationKind::Cut,
+            settings: OperationSettings::default(),
+            color: None,
+            visible: true,
+            locked: false,
+            members: ids,
+            icon: None,
+        });
     }
     Ok(doc)
 }
