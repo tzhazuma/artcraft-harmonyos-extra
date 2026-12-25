@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "craftanything-ohos",
+  "version": "0.7.0",
+  "description": "Craft Anything Core on OpenHarmony (ArkUI + upstream Rust core)",
+  "main": "",
+  "author": "tzhazuma",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

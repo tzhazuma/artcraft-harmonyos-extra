@@ -352,7 +352,11 @@ def main():
         url, _, rev = spec.rpartition("@")
         if not url or not rev or not path:
             raise SystemExit(f"bad --extra-workspace {item!r}; want URL@REV=CHECKOUT")
-        w = Workspace("extra:" + Path(path).name[-12:], path, prefix="craft-")
+        repo_name = url.rstrip("/").rsplit("/", 1)[-1]
+        if repo_name.endswith(".git"):
+            repo_name = repo_name[:-4]
+        prefix = "craft-" if repo_name == "craft-libs" else repo_name + "-"
+        w = Workspace("extra:" + Path(path).name[-12:], path, prefix=prefix)
         w.url = url
         w.rev = rev
         extra.append(w)

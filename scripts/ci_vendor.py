@@ -157,12 +157,27 @@ def main():
     work = Path(a.work).resolve()
     work.mkdir(parents=True, exist_ok=True)
     tar = work / f"{cfg['repo']}.tar.gz"
-    url = f"https://codeload.github.com/{cfg['owner']}/{cfg['repo']}/tar.gz/refs/tags/{cfg['tag']}"
+    pinned = (cfg.get("sha") or "").strip()
+    if pinned:
+        if len(pinned) != 40 or any(c not in "0123456789abcdef" for c in pinned):
+            raise SystemExit(f"bad pinned sha for {a.app}: {pinned!r}")
+        if cfg.get("commit") and cfg["commit"] != pinned:
+            raise SystemExit(f"pinned sha {pinned} != commit {cfg['commit']} for {a.app}")
+        url = f"https://codeload.github.com/{cfg['owner']}/{cfg['repo']}/tar.gz/{pinned}"
+    else:
+        url = f"https://codeload.github.com/{cfg['owner']}/{cfg['repo']}/tar.gz/refs/tags/{cfg['tag']}"
     print(f"fetching {url}")
     fetch(url, tar)
     print(f"downloaded {tar.stat().st_size} bytes")
     src = extract_tar(tar, work / "src")
     print(f"upstream source: {src}")
+    if pinned:
+        ok_names = {f"{cfg['repo']}-{pinned}", f"{cfg['repo']}-{pinned[:12]}", f"{cfg['repo']}-{pinned[:7]}"}
+        if src.name not in ok_names:
+            raise SystemExit(f"pinned source mismatch: extracted {src.name}, expected one of {sorted(ok_names)}")
+        if not (src / "Cargo.toml").exists():
+            raise SystemExit(f"extracted source has no Cargo.toml: {src}")
+        print(f"pinned commit verified: {pinned} (top dir {src.name})")
     normalize_subtable_manifests(src, include_vendor=False)
 
     cmd = [

@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "BoxCraft Core native module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "BoxCraft Core ArkUI workbench"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "BoxCraft Core"
+    }
+  ]
+}

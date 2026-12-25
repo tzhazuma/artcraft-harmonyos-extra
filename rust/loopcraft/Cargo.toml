@@ -1,0 +1,23 @@
+[package]
+name = "loopcraft-ohos-bridge"
+version = "0.1.1"
+edition = "2021"
+publish = false
+description = "C ABI bridge exposing the upstream LoopCraft DSP, project and offline audio engine crates to OpenHarmony"
+
+[lib]
+name = "loopcraft_ohos_bridge"
+crate-type = ["staticlib", "rlib"]
+
+[workspace]
+
+[dependencies]
+loopcraft-dsp = { path = "vendor/dsp" }
+loopcraft-project = { path = "vendor/project" }
+loopcraft-audio = { path = "vendor/audio" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = false
+opt-level = "s"

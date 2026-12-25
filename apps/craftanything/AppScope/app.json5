@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "org.tzhazuma.artcraft.extra.craftanything",
+    "vendor": "tzhazuma",
+    "versionCode": 700,
+    "versionName": "0.7.0",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

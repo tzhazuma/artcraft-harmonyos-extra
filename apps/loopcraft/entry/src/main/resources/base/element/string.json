@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "LoopCraft Core native module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "LoopCraft Core ArkUI workbench"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "LoopCraft Core"
+    }
+  ]
+}

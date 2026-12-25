@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       app_filter:
-        description: "Apps to build: all, or comma separated (pdfcraft,figcraft,deckcraft,mailcraft)"
+        description: "Apps to build: all (pdfcraft,figcraft,deckcraft,mailcraft), all4 (craftanything,stencilcraft,loopcraft,boxcraft), or comma separated ids"
         default: "all"
         type: string
       publish:
@@ -36,9 +36,13 @@ jobs:
           python3 - <<'PY'
           import json, os
           apps = json.load(open("apps.json"))
+          legacy = ["pdfcraft", "figcraft", "deckcraft", "mailcraft"]
+          new4 = ["craftanything", "stencilcraft", "loopcraft", "boxcraft"]
           f = os.environ.get("APP_FILTER", "all").strip()
           if not f or f == "all":
-              sel = list(apps.keys())
+              sel = [a for a in legacy if a in apps]
+          elif f == "all4":
+              sel = [a for a in new4 if a in apps]
           else:
               sel = [x.strip() for x in f.split(",") if x.strip()]
           for a in sel:

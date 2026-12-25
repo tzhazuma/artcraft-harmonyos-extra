@@ -11,7 +11,10 @@
     "app_label": "PDFCraft Core",
     "crates": "cos,model",
     "extra": [
-      {"url": "https://github.com/storytold/craft-libs", "rev": "9888a585552d872ec94734daf064f96a0a25c41e"}
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "9888a585552d872ec94734daf064f96a0a25c41e"
+      }
     ],
     "sym_prefix": "pdf_",
     "crate_list": "pdfcraft-cos, pdfcraft-model, craft-pdf (craft-libs@9888a585)",
@@ -45,7 +48,10 @@
     "app_label": "DeckCraft Core",
     "crates": "model,geom,color",
     "extra": [
-      {"url": "https://github.com/storytold/craft-libs", "rev": "8fa4db64a9bb943520259ea95331a303ba788f21"}
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "8fa4db64a9bb943520259ea95331a303ba788f21"
+      }
     ],
     "sym_prefix": "dkc_",
     "crate_list": "deckcraft-model, deckcraft-geom, deckcraft-color, craft-drawingml, craft-xml (craft-libs@8fa4db64)",
@@ -66,5 +72,92 @@
     "sym_prefix": "mc_",
     "crate_list": "mailcraft-mime (with mailcraft-time, mailcraft-ber, mailcraft-html, mailcraft-charset, mailcraft-tnef)",
     "icon_color": "#2D9CDB"
+  },
+  "craftanything": {
+    "owner": "storytold",
+    "repo": "craft-anything",
+    "tag": "v0.7.0",
+    "commit": "147ae6fec8af767c5e90dc190794c2610431d52e",
+    "sha": "147ae6fec8af767c5e90dc190794c2610431d52e",
+    "version": "0.7.0",
+    "vcode": 700,
+    "bundle": "org.tzhazuma.artcraft.extra.craftanything",
+    "title": "Craft Anything Core 0.7.0",
+    "app_label": "Craft Anything Core",
+    "crates": "evidence,formats",
+    "extra": [
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "32764922248316a8888aa68721cda80c368d505b"
+      }
+    ],
+    "sym_prefix": "ca_",
+    "crate_list": "craft-anything-evidence,craft-anything-formats+(craft-libs@32764922)",
+    "icon_color": "#2F6FDE"
+  },
+  "stencilcraft": {
+    "owner": "storytold",
+    "repo": "stencilcraft",
+    "tag": "v0.1.1",
+    "commit": "11e40181ab2faeaa18e273d09d1e03c352664a2e",
+    "sha": "11e40181ab2faeaa18e273d09d1e03c352664a2e",
+    "version": "0.1.1",
+    "vcode": 101,
+    "bundle": "org.tzhazuma.artcraft.extra.stencilcraft",
+    "title": "StencilCraft Core 0.1.1",
+    "app_label": "StencilCraft Core",
+    "crates": "geom,doc,kerf,tiling",
+    "extra": [
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "875531c29b68d98190d976ccb577536f03c908c8"
+      },
+      {
+        "url": "https://github.com/storytold/vectorcraft",
+        "rev": "6b3a6b8788ebcb420d69449199cbdf323888d27e"
+      }
+    ],
+    "sym_prefix": "sc_",
+    "crate_list": "stencilcraft-geom,stencilcraft-doc,stencilcraft-kerf,stencilcraft-tiling+(craft-stencilcraft-document,vectorcraft-pathops)",
+    "icon_color": "#E8573F"
+  },
+  "loopcraft": {
+    "owner": "storytold",
+    "repo": "loopcraft",
+    "tag": "main",
+    "commit": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+    "sha": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+    "version": "0.1.1",
+    "vcode": 101,
+    "bundle": "org.tzhazuma.artcraft.extra.loopcraft",
+    "title": "LoopCraft Core 0.1.1",
+    "app_label": "LoopCraft Core",
+    "crates": "dsp,project,audio",
+    "extra": [
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "5383656fad25a938a7f17f2b59fde1c1a972515b"
+      }
+    ],
+    "sym_prefix": "loop_",
+    "crate_list": "loopcraft-dsp,loopcraft-project,loopcraft-audio+(craft-mime)",
+    "icon_color": "#8B5CF6"
+  },
+  "boxcraft": {
+    "owner": "storytold",
+    "repo": "boxcraft",
+    "tag": "main",
+    "commit": "e6a3e069dc78a352d3585b8d2c355f715f72a204",
+    "sha": "e6a3e069dc78a352d3585b8d2c355f715f72a204",
+    "version": "0.1.0",
+    "vcode": 100,
+    "bundle": "org.tzhazuma.artcraft.extra.boxcraft",
+    "title": "BoxCraft Core 0.1.0",
+    "app_label": "BoxCraft Core",
+    "crates": "model",
+    "extra": [],
+    "sym_prefix": "box_",
+    "crate_list": "boxcraft-model",
+    "icon_color": "#0EA5A4"
   }
 }

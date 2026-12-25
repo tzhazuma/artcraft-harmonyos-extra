@@ -1,0 +1,21 @@
+[package]
+name = "boxcraft-ohos-bridge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "C ABI bridge exposing the upstream boxcraft-model crate to the OpenHarmony NAPI shell"
+
+[lib]
+name = "boxcraft_ohos_bridge"
+crate-type = ["staticlib", "rlib"]
+
+[workspace]
+
+[dependencies]
+boxcraft-model = { path = "vendor/model" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = false
+opt-level = "s"

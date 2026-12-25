@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "boxcraft-ohos",
+  "version": "0.1.0",
+  "description": "BoxCraft Core on OpenHarmony (ArkUI + upstream Rust core)",
+  "main": "",
+  "author": "tzhazuma",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}
