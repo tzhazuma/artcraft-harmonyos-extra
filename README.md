@@ -169,7 +169,10 @@ CI runs: pdfcraft {RUNS['pdfcraft']} · figcraft {RUNS['figcraft']} · deckcraft
 * **Upstream desktop UIs are not included.** Each `.hap` ships an ArkUI workbench that drives the
   upstream pure-Rust core crates; the upstream egui/desktop frontends are not compiled.
 * **Data I/O scope:** all save/load and attachment writes go to the ability's `filesDir`
-  (`ctx.filesDir`); no network access, no system file picker, no broad storage permissions.
+  (`ctx.filesDir`); no system file picker, no broad storage permissions. The older batch-3b and Extra
+  apps make no network access; the upgrade-batch **Craft Anything AI** app declares
+  `ohos.permission.INTERNET` and makes user-initiated HTTPS calls to the API endpoint configured by the
+  user (no other app in this repository requests network permission).
 * **PDFCraft text decoding:** text extraction/preview uses a single-byte (WinAnsi/Latin-1) content
   stream interpreter, so CID/Type0 fonts with custom `ToUnicode` maps are not decoded; the authoring
   path writes ASCII/Latin-1 text with standard Type1 Helvetica fonts.
@@ -183,3 +186,110 @@ CI runs: pdfcraft {RUNS['pdfcraft']} · figcraft {RUNS['figcraft']} · deckcraft
   Inline base64 attachment bytes from the compose form are not wired (name + generated text payload
   only); parsed attachments are fully decoded and saved.
 * Upstream commits/tags are pinned in `apps.json`; `Cargo.lock` files are generated per CI run.
+
+## Upgrade batch — Craft Anything AI (online AI pipeline) & LoopCraft Audio (OHAudio speaker output)
+
+Two additional OpenHarmony upgrade releases built from the same pinned upstream commits as the
+Android upgrades. Existing releases (`craftanything-v0.7.0-ohos`, `loopcraft-v0.1.1-ohos`) are
+untouched; each upgrade ships under its own release tag and separate app bundle so old and new
+install side by side.
+
+### New releases (both verified by downloading back)
+
+| App | Release tag | Asset | Size (bytes) | SHA-256 | `verify-app` | Bridge symbols |
+|---|---|---|---|---|---|---|
+| [Craft Anything AI 0.7.0](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/craftanything-v0.7.0-ohos-ai) | `craftanything-v0.7.0-ohos-ai` | `craftanything-0.7.0-ai-openharmony-arm64.hap` | 74,013,579 | `638212f22727abaa…` | True | 10 (`caai_*`) |
+| [LoopCraft Audio 0.1.1](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/loopcraft-v0.1.1-ohos-audio) | `loopcraft-v0.1.1-ohos-audio` | `loopcraft-0.1.1-audio-openharmony-arm64.hap` | 5,268,983 | `7bd940b6ad76ba46…` | True | 4 (`loop_*`) + `RegisterLoopcraftAudioModule` |
+
+Full SHA-256 values (each matches `SHA256SUMS.txt` and the GitHub API asset `digest`):
+
+- `craftanything-0.7.0-ai-openharmony-arm64.hap`: `638212f22727abaa3f9aa62e1a26d2687d3986c9e6be61c3839a8baf6bfe4628` (`SHA256SUMS.txt`: `f73ca4c32dfc5d885dd6cfa7ac31538e0bc2d2fc26a378782e2d339c529c5d4a`)
+- `loopcraft-0.1.1-audio-openharmony-arm64.hap`: `7bd940b6ad76ba461716dbca408af01a10c604803eb23e9279833192271973e3` (`SHA256SUMS.txt`: `c9b599fdb3aadd53f260f37a433879fcdbd6893dd30e2f70c2d71d748db57c3b`)
+
+### Craft Anything AI 0.7.0 (`craftanything-ai` filter, bundle `org.tzhazuma.artcraft.extra.craftanythingai`)
+
+- **Upstream pinned commit:** `storytold/craft-anything` v0.7.0 `147ae6fec8af767c5e90dc190794c2610431d52e`
+  (same commit as the Android upgrade). `apps.json` entry `craftanything-ai` sets `project: craftanything_ai`,
+  `bridge: craftanything_ai`, `release_tag: craftanything-v0.7.0-ohos-ai`, `asset` and
+  `vendor_patch: ohos-ai`; `ci_vendor.py` still fetches the exact-SHA tarball from codeload and asserts the SHA.
+- **Vendored closure:** `crates/ai` (`craft-anything-ai`) plus its path-dependency closure
+  (`craft-anything-engine`, `-engines`, `-platform`, `-disasm`, `-js`, `-analysis`, `-evidence`, `-formats`)
+  and the `craft-libs` crates at pinned rev `32764922248316a8888aa68721cda80c368d505b` (40 crates vendored;
+  `vendor_crates.py` resolves workspace inheritance, features and extra workspace git deps).
+- **Real online AI pipeline (upstream code):**
+  - `craft-anything-ai::config` — `AiConfig` / `BackendEntry` / `BackendConfig` saved as `[[ai.backends]]`
+    in `filesDir/config.toml` through `AiHub::save_config`.
+  - `craft-anything-ai::keys` — `KeyStore::file_only(filesDir/ai-keys.toml)` (owner-only 0600 fallback file).
+    Because the OHOS Rust target reports `target_os = "linux"`, upstream would activate the Linux D-Bus
+    keyring crate; `ci_vendor.py` (`ohos-ai` patch) removes the `keyring` target dependency from the vendored
+    `ai/Cargo.toml` and compiles upstream's keychain module out on Linux/OHOS, giving the same file + env
+    fallback as Android.
+  - `craft-anything-ai::http` / `openai` / `anthropic` — real HTTPS via `ureq 3.6` with `rustls 0.23`
+    (`ring` crypto provider) and embedded `webpki-roots` (no system CA store needed), JSON POST with streamed
+    SSE responses; backend kinds `openai`, `openai_compatible`, `openrouter`, `gemini`, `anthropic`.
+  - `craft-anything-ai::AiHub` + `agent::ApiConversation` — blocking `test_backend`, `list_models` and
+    `check_reachability` helpers (run on a worker thread) and the upstream multi-turn agent loop (its own
+    background worker thread; `send` returns immediately and `poll` drains `AgentEvent`s).
+- **Bridge & NAPI (`rust/craftanything_ai` → `libcraftanything_ai.so`):** exported C ABI
+  `caai_version`, `caai_config_save`, `caai_test_backend`, `caai_list_models`, `caai_check_reachability`,
+  `caai_prompt_start`, `caai_prompt_poll`, `caai_prompt_stop`, `caai_reset`, `caai_free_string`. The C++
+  NAPI layer spawns `std::thread` workers for the blocking helpers and combines the job result with the
+  chat state polled from Rust; ArkTS polls every 350 ms.
+- **ArkUI workbench (`apps/craftanything_ai`):** backend name/kind/base URL/model/API-key form (default
+  `https://api.deepseek.com/v1`, `deepseek-chat`), save config, test connection (shows real `TestReport`
+  reply/model/latency), fetch model list (tap to fill model), reachability check, multi-line prompt, send /
+  stop / clear, conversation history, loading state, streamed partial reply, tool/consent event summaries,
+  token/cost turn summary and full error + remediation text. `entry/src/main/module.json5` declares
+  `requestPermissions: [{ name: ohos.permission.INTERNET }]`, verified inside the signed `.hap`'s
+  `module.json`.
+- **Tests on runner:** `cargo test --release` in `rust/craftanything_ai` — 5 host tests pass: pinned version,
+  kind mapping, config save/read-back through upstream `AiConfig`/`AiHub` + 0600 key file + `KeyStore::resolve`
+  + upsert replacement, Anthropic backend save, and invalid request / unknown backend / empty reachability
+  error contracts (no live network call in host tests).
+
+### LoopCraft Audio 0.1.1 (`loopcraft-audio` filter, bundle `org.tzhazuma.artcraft.extra.loopcraftaudio`)
+
+- **Upstream pinned commit:** `storytold/loopcraft` `b8c44d83bc367d878033186893a0a80f5a78a20d` (same as
+  Android; upstream has no release tag), crates `dsp`, `project`, `audio` + `craft-mime` at
+  `craft-libs@5383656fad25a938a7f17f2b59fde1c1a972515b`. `apps.json` entry `loopcraft-audio` sets
+  `project: loopcraft_audio`, `bridge: loopcraft`, `release_tag: loopcraft-v0.1.1-ohos-audio`, `asset`,
+  `needed_libs: ["libohaudio.so"]`.
+- **Rust bridge (`rust/loopcraft`, shared with old LoopCraft):** added `loop_render_pcm` — builds the upstream
+  `Project`/`Pattern`, runs `loopcraft_audio::render_offline` at 44,100 Hz, and writes interleaved stereo
+  16-bit little-endian PCM to `filesDir/loop_pcm.s16` (seamless bar loop), returning frames/bytes/peak/RMS.
+- **OHAudio NDK player (`apps/loopcraft_audio/.../ohaudio_player.cpp`):** `OH_AudioStreamBuilder_Create`
+  → `SetSamplingRate(44100)` / `SetChannelCount(2)` / `SetSampleFormat(AUDIOSTREAM_SAMPLE_S16LE)` /
+  `SetEncodingType(AUDIOSTREAM_ENCODING_TYPE_RAW)` / `SetLatencyMode(NORMAL)` /
+  `SetRendererInfo(AUDIOSTREAM_USAGE_MUSIC)` / `SetRendererCallback` → `GenerateRenderer` →
+  `OH_AudioRenderer_Start`; the write-data callback fills the renderer buffer from the PCM block and loops it;
+  stream/interrupt/error callbacks are installed; `Stop` calls `OH_AudioRenderer_Stop`/`Flush`/`Release`.
+  `Status` returns `OH_AudioRenderer_GetFramesWritten` device frames, callback-filled frames, loops, sample
+  rate, state and error. NAPI exposes `audioStart(path, sampleRate)`, `audioStop()`, `audioStatus()` alongside
+  `version`, `render`, `renderPcm`. `libloopcraft_audio.so` links `libohaudio.so` (`DT_NEEDED` checked in CI
+  and locally; `OH_Audio*` imports resolved by the system library).
+- **ArkUI workbench (`apps/loopcraft_audio`):** existing 4×16 grid, presets, tempo/swing/pitch/bars sliders,
+  waveform envelope and FFT spectrum canvases, save `loop.json`, plus a speaker panel: **Play → Speaker**
+  renders 44.1 kHz PCM, starts the OHAudio renderer, animates the playhead and polls status showing
+  `扬声器输出状态: 播放中 (已播放 N 帧)` with device/callback frame counters, loops and errors; parameter or
+  grid edits while playing re-render and restart the speaker stream; **Stop** stops and releases the renderer.
+- **Tests on runner:** 6 host tests pass — original 4 plus PCM render test (44.1 kHz stereo, file size =
+  frames×4, non-silent samples, peak > 0.005) and missing/invalid `pcm_path` error test.
+
+### Upgrade limits and notes
+
+* **Not installed or run on a physical HarmonyOS / OpenHarmony device or emulator.** In particular the live
+  online API round-trip (needs a user-supplied key and Internet) and audible OHAudio speaker output were not
+  exercised on a device. Verification is: host unit tests on the runner (config/key round-trip, error
+  contracts, PCM file generation), CI and local `verify-app` signature checks on the downloaded `.hap`,
+  ELF64 AArch64 header, exported bridge symbols, `DT_NEEDED libohaudio.so`, and the packed
+  `ohos.permission.INTERNET` in `module.json`.
+* Both upgrades use the same public OpenHarmony debug signing materials as the other apps.
+* **Craft Anything AI:** the user must supply their own API key and network; no key, proxy or server is
+  bundled. The key is stored in the app-private `filesDir/ai-keys.toml` (0600); no OS keychain on OHOS.
+  Tools needing interactive consent are auto-refused by app policy (recorded in the tool event list).
+  Upstream agent-CLI backends (claude-code/codex/...) and desktop egui UI are not part of this app; the
+  vendored full upstream engine/oxc/rustls closure makes the `.hap` ~74 MB.
+* **LoopCraft Audio:** OHAudio renderer output only (the cpal/desktop path, audio files, MIDI ports, plugins
+  and egui UI are not compiled); the PCM block is re-rendered whenever tempo/swing/pitch/grid/bars change.
+* **Workflow:** existing `all`, `all4` and app ids keep their old paths/tags/assets. Build the upgrades with:
+  `gh workflow run build-hap.yml -R tzhazuma/artcraft-harmonyos-extra --ref main -f app_filter=craftanything-ai,loopcraft-audio -f publish=true`.
