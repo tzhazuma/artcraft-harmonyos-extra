@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "LoopCraft Audio native module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "LoopCraft Audio ArkUI workbench"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "LoopCraft Audio"
+    }
+  ]
+}

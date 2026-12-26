@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Craft Anything AI native module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Craft Anything AI ArkUI workbench"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Craft Anything AI"
+    }
+  ]
+}

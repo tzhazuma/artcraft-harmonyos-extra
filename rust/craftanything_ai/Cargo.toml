@@ -1,0 +1,23 @@
+[package]
+name = "craftanything-ai-ohos-bridge"
+version = "0.7.0"
+edition = "2021"
+publish = false
+description = "C ABI bridge exposing the upstream Craft Anything AI pipeline (craft-anything-ai: ureq+rustls backends, AiHub, agent loop, config and keystore) to OpenHarmony"
+
+[lib]
+name = "craftanything_ai_ohos_bridge"
+crate-type = ["staticlib", "rlib"]
+
+[workspace]
+
+[dependencies]
+craft-anything-ai = { path = "vendor/ai" }
+craft-anything-engine = { path = "vendor/engine" }
+craft-anything-evidence = { path = "vendor/evidence" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = false
+opt-level = "s"

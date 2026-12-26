@@ -71,11 +71,14 @@ struct RenderIn {
     sample_rate: u32,
     grid: Vec<Vec<f32>>,
     path: Option<String>,
+    /// Where `loop_render_pcm` writes interleaved stereo 16-bit little-endian PCM for the
+    /// OHAudio renderer (inside the app `filesDir`).
+    pcm_path: Option<String>,
 }
 
 impl Default for RenderIn {
     fn default() -> Self {
-        RenderIn { tempo: 120.0, swing: 0.0, master_pitch: 0.0, bars: 1, sample_rate: 16000, grid: Vec::new(), path: None }
+        RenderIn { tempo: 120.0, swing: 0.0, master_pitch: 0.0, bars: 1, sample_rate: 16000, grid: Vec::new(), path: None, pcm_path: None }
     }
 }
 
@@ -277,6 +280,66 @@ fn parse_req(body: *const c_char) -> Result<RenderIn, Json> {
     serde_json::from_value(v).map_err(|e| err(format!("bad request: {e}")))
 }
 
+fn json_tempo(req: &RenderIn) -> f64 {
+    if req.tempo.is_finite() { req.tempo.clamp(10.0, 522.0) as f64 } else { 120.0 }
+}
+fn json_swing(req: &RenderIn) -> f64 {
+    if req.swing.is_finite() { req.swing.clamp(0.0, 1.0) as f64 } else { 0.0 }
+}
+fn json_pitch(req: &RenderIn) -> f64 {
+    if req.master_pitch.is_finite() { req.master_pitch.clamp(-1200.0, 1200.0) as f64 } else { 0.0 }
+}
+
+/// Render one seamless loop bar with the upstream `render_offline` engine and write it as
+/// interleaved stereo 16-bit little-endian PCM for the OHAudio renderer (libohaudio.so).
+fn render_pcm_impl(req: &RenderIn) -> Json {
+    let Some(path) = req.pcm_path.as_deref().map(str::trim).filter(|p| !p.is_empty()) else {
+        return err("pcm_path is required (where to write interleaved stereo s16le PCM)");
+    };
+    let (project, channels) = build_project(req);
+    let bars = if project.patterns.first().map(|p| p.bars).unwrap_or(1) >= 2 { 2 } else { 1 };
+    let sr = req.sample_rate.clamp(8000, 48000);
+    let buf = render_offline(Arc::new(project), Arc::new(SampleBank::new()), sr, PlayMode::Pattern(0), 0.25);
+    let frames = buf.frames();
+    let left = buf.channels.first();
+    let right = buf.channels.get(1);
+    let mut bytes: Vec<u8> = Vec::with_capacity(frames * 4);
+    let (mut peak, mut sum_sq) = (0.0f32, 0.0f64);
+    for i in 0..frames {
+        let l = left.and_then(|c| c.get(i)).copied().unwrap_or(0.0);
+        let r = right.and_then(|c| c.get(i)).copied().unwrap_or(l);
+        peak = peak.max(l.abs()).max(r.abs());
+        sum_sq += (l as f64) * (l as f64) + (r as f64) * (r as f64);
+        let li = (l.clamp(-1.0, 1.0) * 32767.0).round() as i16;
+        let ri = (r.clamp(-1.0, 1.0) * 32767.0).round() as i16;
+        bytes.extend_from_slice(&li.to_le_bytes());
+        bytes.extend_from_slice(&ri.to_le_bytes());
+    }
+    if let Err(e) = std::fs::write(path, &bytes) {
+        return err(format!("couldn't write PCM to {path}: {e}"));
+    }
+    let rms = if frames > 0 { (sum_sq / (2.0 * frames as f64)).sqrt() } else { 0.0 };
+    let written = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
+    json!({
+        "ok": true,
+        "error": "",
+        "pcm_path": path,
+        "channels_rendered": channels.len(),
+        "pcm_channels": 2,
+        "sample_rate": sr,
+        "frames": frames,
+        "bytes": written,
+        "pcm_bytes": bytes.len(),
+        "duration_secs": r3(frames as f64 / sr as f64),
+        "tempo": r3(json_tempo(req)),
+        "swing": r3(json_swing(req)),
+        "master_pitch": r3(json_pitch(req)),
+        "bars": bars,
+        "peak": r3(peak as f64),
+        "rms": r3(rms),
+    })
+}
+
 #[no_mangle]
 pub extern "C" fn loop_version() -> *mut c_char {
     guard(|| {
@@ -295,6 +358,14 @@ pub extern "C" fn loop_version() -> *mut c_char {
 pub extern "C" fn loop_render(body: *const c_char) -> *mut c_char {
     guard(|| match parse_req(body) {
         Ok(req) => render_impl(&req),
+        Err(e) => e,
+    })
+}
+
+#[no_mangle]
+pub extern "C" fn loop_render_pcm(body: *const c_char) -> *mut c_char {
+    guard(|| match parse_req(body) {
+        Ok(req) => render_pcm_impl(&req),
         Err(e) => e,
     })
 }
@@ -358,6 +429,40 @@ mod tests {
         assert_eq!(v["ok"], true, "{v}");
         assert_eq!(v["peak"], 0.0);
         assert!(v["frames"].as_u64().unwrap() > 0, "{v}");
+    }
+
+    #[test]
+    fn pcm_render_writes_interleaved_stereo_s16le_for_ohaudio() {
+        let path = std::env::temp_dir().join(format!("loopcraft-ohos-pcm-{}.s16", std::process::id()));
+        let body = format!(
+            r#"{{"tempo":120,"swing":0.0,"bars":1,"sample_rate":44100,"pcm_path":"{}","grid":[[0.9,0,0,0,0.9,0,0,0,0.9,0,0,0,0.9,0,0,0],[0,0,0,0,0.7,0,0,0,0,0,0,0,0.7,0,0,0],[0.4,0,0.4,0,0.4,0,0.4,0,0.4,0,0.4,0,0.4,0,0.4,0],[0,0,0,0,0,0,0,0,0.5,0,0,0,0,0,0,0]]}}"#,
+            path.to_string_lossy().replace('\\', "\\\\")
+        );
+        let v = render(&body);
+        assert_eq!(v["ok"], true, "{v}");
+        assert_eq!(v["sample_rate"], 44100);
+        assert_eq!(v["pcm_channels"], 2);
+        assert_eq!(v["pcm_path"], path.to_string_lossy().as_ref());
+        let frames = v["frames"].as_u64().unwrap();
+        assert!(frames > 40000, "one bar at 120 BPM / 44.1 kHz is about 2 s: {v}");
+        assert_eq!(v["bytes"].as_u64().unwrap(), frames * 4, "stereo s16le is 4 bytes per frame");
+        assert!(v["peak"].as_f64().unwrap() > 0.005, "{v}");
+        let data = std::fs::read(&path).unwrap();
+        assert_eq!(data.len() as u64, frames * 4);
+        assert!(data.chunks_exact(2).any(|b| i16::from_le_bytes([b[0], b[1]]) != 0), "rendered PCM must not be silent");
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn pcm_render_requires_a_path() {
+        let v = render(r#"{"tempo":120,"bars":1,"grid":[[0.8]]}"#);
+        assert_eq!(v["ok"], false, "{v}");
+        assert!(v["error"].as_str().unwrap().contains("pcm_path"), "{v}");
+        let bad = std::env::temp_dir().join("loopcraft-ohos-missing-dir-xyz/ok.s16");
+        let body = format!(r#"{{"tempo":120,"bars":1,"sample_rate":44100,"pcm_path":"{}","grid":[[0.8]]}}"#, bad.to_string_lossy());
+        let v = render(&body);
+        assert_eq!(v["ok"], false, "{v}");
+        assert!(v["error"].as_str().unwrap().contains("couldn't write PCM"), "{v}");
     }
 
     #[test]

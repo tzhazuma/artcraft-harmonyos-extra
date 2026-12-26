@@ -145,6 +145,64 @@ def normalize_subtable_manifests(root: Path, include_vendor: bool = True):
         print(f"normalized dependency sub-tables in {changed} manifest(s) under {root}")
 
 
+def drop_target_dep(manifest: Path, section_header: str, dep: str):
+    """Remove one crates.io dependency from a [target.'cfg(...)'.dependencies] table; drop the
+    table if it becomes empty. Used for deps upstream gates on target_os = "linux" that do not
+    apply to OHOS (whose Rust target reports target_os = "linux" + target_env = "ohos")."""
+    import re
+    text = manifest.read_text()
+    lines = text.splitlines()
+    out, i, changed = [], 0, 0
+    while i < len(lines):
+        line = lines[i]
+        if line.strip() == section_header:
+            j = i + 1
+            body = []
+            while j < len(lines) and not re.match(r"^\s*\[", lines[j]):
+                body.append(lines[j])
+                j += 1
+            kept = []
+            for b in body:
+                if re.match(rf"^\s*{re.escape(dep)}\s*=", b):
+                    changed += 1
+                    continue
+                kept.append(b)
+            if any(x.strip() and not x.strip().startswith("#") for x in kept):
+                out.append(line)
+                out.extend(kept)
+            i = j
+            continue
+        out.append(line)
+        i += 1
+    if changed:
+        manifest.write_text("\n".join(out) + "\n")
+    return changed
+
+
+def patch_vendor_for_ohos(out: Path, patch: str):
+    """OHOS-specific fixes to the vendored craft-anything AI closure (deterministic, asserted)."""
+    if patch != "ohos-ai":
+        raise SystemExit(f"unknown vendor_patch {patch!r}")
+    # 1) aarch64-unknown-linux-ohos has target_os="linux" + target_env="ohos", so upstream's
+    #    cfg(target_os="linux") keyring (D-Bus secret service) and x11rb deps would be pulled in.
+    #    Drop them; keys.rs falls back to the owner-only file store (same as Android/macOS-free).
+    ai_manifest = out / "ai" / "Cargo.toml"
+    n_key = drop_target_dep(ai_manifest, "[target.'cfg(target_os = \"linux\")'.dependencies]", "keyring")
+    if n_key != 1:
+        raise SystemExit(f"ohos-ai patch: expected 1 keyring target dep in ai/Cargo.toml, got {n_key}")
+    keys_rs = out / "ai" / "src" / "keys.rs"
+    text = keys_rs.read_text()
+    old = 'any(target_os = "linux", target_os = "macos", windows)'
+    if text.count(old) != 2:
+        raise SystemExit(f"ohos-ai patch: expected 2 keychain cfg gates in keys.rs, got {text.count(old)}")
+    keys_rs.write_text(text.replace(old, 'any(target_os = "macos", windows)'))
+    plat_manifest = out / "platform" / "Cargo.toml"
+    n_x11 = drop_target_dep(plat_manifest, "[target.'cfg(target_os = \"linux\")'.dependencies]", "x11rb")
+    if n_x11 != 1:
+        raise SystemExit(f"ohos-ai patch: expected 1 x11rb target dep in platform/Cargo.toml, got {n_x11}")
+    print("ohos-ai vendor patch: removed linux keyring + x11rb target deps; keychain module excluded on linux/OHOS (file + env key fallback)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True)
@@ -196,6 +254,9 @@ def main():
         cmd += ["--extra-workspace", f"{ex['url']}@{ex['rev']}={dest}"]
     print("running:", " ".join(cmd))
     subprocess.run(cmd, check=True)
+    patch = (cfg.get("vendor_patch") or "").strip()
+    if patch:
+        patch_vendor_for_ohos(Path(a.out), patch)
     print("vendor done:", sorted(p.name for p in Path(a.out).iterdir()))
 
 

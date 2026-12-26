@@ -18,7 +18,8 @@ def main():
     cfg = json.loads(Path(a.apps_json).read_text())[a.app]
     root = Path(a.repo)
     app = a.app
-    d = root / "apps" / app
+    proj = cfg.get("project") or app
+    d = root / "apps" / proj
 
     app_json = d / "AppScope" / "app.json5"
     t = app_json.read_text()
@@ -45,24 +46,24 @@ def main():
     )
     pkg = d / "oh-package.json5"
     t = pkg.read_text()
-    t = re.sub(r'"name":\s*"[^"]*"', f'"name": "{app}-ohos"', t)
+    t = re.sub(r'"name":\s*"[^"]*"', f'"name": "{proj}-ohos"', t)
     t = re.sub(r'"version":\s*"[^"]*"', f'"version": "{cfg["version"]}"', t)
     t = re.sub(r'"description":\s*"[^"]*"', f'"description": "{cfg["app_label"]} on OpenHarmony (ArkUI + upstream Rust core)"', t)
     pkg.write_text(t)
 
     cm = d / "entry" / "src" / "main" / "cpp" / "CMakeLists.txt"
     t = cm.read_text()
-    t = t.replace("wordcraft", app)
-    t = t.replace("WORDCRAFT", app.upper())
+    t = t.replace("wordcraft", proj)
+    t = t.replace("WORDCRAFT", proj.upper())
     cm.write_text(t)
 
     # drop any stale prebuilt staticlib from the reference checkout
     pre = d / "entry" / "src" / "main" / "cpp" / "prebuilt"
     pre.mkdir(parents=True, exist_ok=True)
     for f in pre.glob("*.a"):
-        if f.name != f"lib{app}_bridge.a":
+        if f.name != f"lib{cfg.get('bridge') or proj}_bridge.a":
             f.unlink()
-    print(f"configured apps/{app}: {cfg['bundle']} {cfg['version']} ({cfg['vcode']})")
+    print(f"configured apps/{proj} ({app}): {cfg['bundle']} {cfg['version']} ({cfg['vcode']})")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
-name: Build ArtCraft Extra OpenHarmony .hap (PDFCraft, FigCraft, DeckCraft, MailCraft)
+name: Build ArtCraft Extra OpenHarmony .hap (PDFCraft, FigCraft, DeckCraft, MailCraft, Craft Anything, StencilCraft, LoopCraft, BoxCraft + AI / Audio upgrades)
 
 on:
   workflow_dispatch:
     inputs:
       app_filter:
-        description: "Apps to build: all (pdfcraft,figcraft,deckcraft,mailcraft), all4 (craftanything,stencilcraft,loopcraft,boxcraft), or comma separated ids"
+        description: "Apps to build: all (pdfcraft,figcraft,deckcraft,mailcraft), all4 (craftanything,stencilcraft,loopcraft,boxcraft), craftanything-ai, loopcraft-audio, or comma separated ids"
         default: "all"
         type: string
       publish:
@@ -63,6 +63,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Resolve project and bridge paths for ${{ matrix.app }}
+        env:
+          APP_KEY: ${{ matrix.app }}
+        run: |
+          set -euo pipefail
+          python3 - "$APP_KEY" >> "$GITHUB_ENV" <<'PY'
+          import json, sys
+          c = json.load(open("apps.json"))[sys.argv[1]]
+          proj = c.get("project") or sys.argv[1]
+          bridge = c.get("bridge") or proj
+          print("PROJ=" + proj)
+          print("BRIDGE=" + bridge)
+          PY
+          cat "$GITHUB_ENV" | tail -2
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -111,11 +126,13 @@ jobs:
           python3 scripts/ci_vendor.py \
             --app "${{ matrix.app }}" \
             --work "$RUNNER_TEMP/vendor-src-${{ matrix.app }}" \
-            --out "rust/${{ matrix.app }}/vendor"
+            --out "rust/$BRIDGE/vendor"
 
       - name: Host cargo test (x86_64, proves the bridge against real upstream crate code)
-        working-directory: rust/${{ matrix.app }}
-        run: cargo test --release
+        run: |
+          set -euo pipefail
+          cd "rust/$BRIDGE"
+          cargo test --release
 
       - name: Cross-compile Rust bridge (aarch64-unknown-linux-ohos)
         env:
@@ -129,13 +146,12 @@ jobs:
           export CC_aarch64_unknown_linux_ohos="$BIN/aarch64-unknown-linux-ohos-clang"
           export CXX_aarch64_unknown_linux_ohos="$BIN/aarch64-unknown-linux-ohos-clang++"
           export CARGO_TERM_COLOR=always
-          app="${{ matrix.app }}"
-          (cd "rust/$app" && cargo build --release --target aarch64-unknown-linux-ohos)
-          staticlib="rust/$app/target/aarch64-unknown-linux-ohos/release/lib${app}_ohos_bridge.a"
+          (cd "rust/$BRIDGE" && cargo build --release --target aarch64-unknown-linux-ohos)
+          staticlib="rust/$BRIDGE/target/aarch64-unknown-linux-ohos/release/lib${BRIDGE}_ohos_bridge.a"
           test -f "$staticlib"
-          mkdir -p "apps/$app/entry/src/main/cpp/prebuilt"
-          cp "$staticlib" "apps/$app/entry/src/main/cpp/prebuilt/lib${app}_bridge.a"
-          ls -l "apps/$app/entry/src/main/cpp/prebuilt/"
+          mkdir -p "apps/$PROJ/entry/src/main/cpp/prebuilt"
+          cp "$staticlib" "apps/$PROJ/entry/src/main/cpp/prebuilt/lib${BRIDGE}_bridge.a"
+          ls -l "apps/$PROJ/entry/src/main/cpp/prebuilt/"
 
       - name: Build .hap with hvigor (ArkTS + CMake/NAPI linking the Rust staticlib)
         env:
@@ -147,72 +163,111 @@ jobs:
           export DEVECO_SDK_HOME="$SDK_DIR"
           export DEVECO_NODE_HOME="$(dirname "$(dirname "$(command -v node)")")"
           export NODE_HOME="$DEVECO_NODE_HOME"
-          app="${{ matrix.app }}"
-          echo "sdk.dir=$SDK_DIR" > "apps/$app/local.properties"
-          (cd "apps/$app" && bash "$CLT_DIR/bin/hvigorw" assembleHap --mode module -p product=default --no-daemon)
+          echo "sdk.dir=$SDK_DIR" > "apps/$PROJ/local.properties"
+          (cd "apps/$PROJ" && bash "$CLT_DIR/bin/hvigorw" assembleHap --mode module -p product=default --no-daemon)
 
       - name: Sign, verify and publish
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISH: ${{ github.event.inputs.publish || 'true' }}
           SDK_DIR: ${{ env.TC_ROOT }}/ohos-sdk
+          APP_KEY: ${{ matrix.app }}
         run: |
           set -euo pipefail
           BIN="$SDK_DIR/12/native/llvm/bin"
-          app="${{ matrix.app }}"
-          read -r ver bundle vcode title tag commit upstream_tag crate_list sym_prefix < <(python3 - "$app" <<'PY'
-          import json, sys
-          c = json.load(open("apps.json"))[sys.argv[1]]
-          print(c["version"], c["bundle"], c["vcode"], c["title"].replace(" ", "_"), c["tag"], c["commit"], c["tag"], c["crate_list"].replace(" ", "_"), c["sym_prefix"])
+          mkdir -p "dist/$APP_KEY"
+          meta="dist/$APP_KEY/meta.env"
+          python3 - "$APP_KEY" > "$meta" <<'PY'
+          import json, sys, shlex
+          key = sys.argv[1]
+          c = json.load(open("apps.json"))[key]
+          ver = c["version"]
+          def emit(k, v):
+              print(f"{k}={shlex.quote(str(v))}")
+          emit("VER", ver)
+          emit("BUNDLE", c["bundle"])
+          emit("VCODE", c["vcode"])
+          emit("TITLE", c["title"])
+          emit("UPSTREAM_TAG", c["tag"])
+          emit("COMMIT", c["commit"])
+          emit("CRATE_LIST", c["crate_list"])
+          emit("SYM_PREFIX", c["sym_prefix"])
+          emit("REL_TAG", c.get("release_tag") or f"{key}-v{ver}-ohos")
+          emit("ASSET", c.get("asset") or f"{key}-{ver}-openharmony-arm64.hap")
+          emit("APPLABEL", c["app_label"])
+          emit("NEEDED_LIBS", ",".join(c.get("needed_libs") or []))
+          emit("REQUIRED_STRINGS", ",".join(c.get("required_strings") or []))
+          emit("NOTES_EXTRA", "\n".join("- " + x for x in (c.get("notes_extra") or [])))
           PY
-          )
-          title="${title//_/ }"
-          hap_name="${app}-${ver}-openharmony-arm64.hap"
-          unsigned="apps/$app/entry/build/default/outputs/default/entry-default-unsigned.hap"
+          set -a
+          source "$meta"
+          set +a
+          hap_name="$ASSET"
+          unsigned="apps/$PROJ/entry/build/default/outputs/default/entry-default-unsigned.hap"
           test -f "$unsigned"
-          mkdir -p "dist/$app"
-          out="dist/$app/$hap_name"
+          out="dist/$APP_KEY/$hap_name"
           python3 scripts/ohos_sign.py \
             --unsigned "$unsigned" --out "$out" \
-            --bundle "$bundle" --version-name "$ver" --version-code "$vcode" \
+            --bundle "$BUNDLE" --version-name "$VER" --version-code "$VCODE" \
             --min-api 12 \
             --materials "$GITHUB_WORKSPACE/signing" \
             --jar "$SDK_DIR/12/toolchains/lib/hap-sign-tool.jar" \
-            --work "dist/$app/sign-work"
-          rm -rf "dist/$app/extract"; mkdir -p "dist/$app/extract"
-          unzip -q -o "$out" "libs/arm64-v8a/*" -d "dist/$app/extract"
-          so="dist/$app/extract/libs/arm64-v8a/lib${app}.so"
+            --work "dist/$APP_KEY/sign-work"
+          rm -rf "dist/$APP_KEY/extract"; mkdir -p "dist/$APP_KEY/extract"
+          unzip -q -o "$out" "libs/arm64-v8a/*" -d "dist/$APP_KEY/extract"
+          so="dist/$APP_KEY/extract/libs/arm64-v8a/lib${PROJ}.so"
           test -f "$so"
           readelf -h "$so" | grep -E "Class:|Machine:"
           readelf -h "$so" | grep -q "Class:.*ELF64"
           readelf -h "$so" | grep -q "Machine:.*AArch64"
-          "$BIN/llvm-nm" -D "$so" > "dist/$app/nm.txt"
+          readelf -d "$so" > "dist/$APP_KEY/needed.txt"
+          cat "dist/$APP_KEY/needed.txt" | grep -E "NEEDED|SONAME" || true
+          if [ -n "$NEEDED_LIBS" ]; then
+            IFS=',' read -ra NEED <<< "$NEEDED_LIBS"
+            for lib in "${NEED[@]}"; do
+              test -n "$lib" || continue
+              grep -q "NEEDED.*${lib}" "dist/$APP_KEY/needed.txt" || { echo "missing NEEDED library: $lib"; cat "dist/$APP_KEY/needed.txt"; exit 1; }
+              echo "NEEDED ok: $lib"
+            done
+          fi
+          "$BIN/llvm-nm" -D "$so" > "dist/$APP_KEY/nm.txt"
           echo "Exported C ABI entry points in $(basename "$so"):"
-          grep -m 24 -E " T ${sym_prefix}" "dist/$app/nm.txt"
-          grep -q " T ${sym_prefix}version" "dist/$app/nm.txt"
-          (cd "dist/$app" && sha256sum "$hap_name" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          grep -m 28 -E " T ${SYM_PREFIX}" "dist/$APP_KEY/nm.txt"
+          grep -q " T ${SYM_PREFIX}version" "dist/$APP_KEY/nm.txt"
+          if [ -n "$REQUIRED_STRINGS" ]; then
+            rm -rf "dist/$APP_KEY/extract_all"; mkdir -p "dist/$APP_KEY/extract_all"
+            unzip -q -o "$out" -d "dist/$APP_KEY/extract_all"
+            IFS=',' read -ra REQ <<< "$REQUIRED_STRINGS"
+            for s in "${REQ[@]}"; do
+              test -n "$s" || continue
+              grep -aqR -- "$s" "dist/$APP_KEY/extract_all" || { echo "missing required packaged string: $s"; exit 1; }
+              echo "packaged string ok: $s (in $(grep -alR -- "$s" "dist/$APP_KEY/extract_all" | head -3 | tr '\n' ' '))"
+            done
+          fi
+          (cd "dist/$APP_KEY" && sha256sum "$hap_name" > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
           if [ "$PUBLISH" = "true" ]; then
-            rel_tag="${app}-v${ver}-ohos"
+            rel_tag="$REL_TAG"
             notes=$(cat <<NOTES
-          ${title} — OpenHarmony / HarmonyOS native package (arm64-v8a .hap)
+          ${TITLE} — OpenHarmony / HarmonyOS native package (arm64-v8a .hap)
 
-          - Upstream: ${app} ${upstream_tag} (commit ${commit})
-          - Cross-compiled Rust core crates (aarch64-unknown-linux-ohos): ${crate_list}
-          - Frontend: ArkUI (ArkTS) workbench driving the real upstream Rust core through C ABI -> NAPI (\`lib${app}.so\`); the upstream egui/desktop UI is not included.
+          - Upstream: ${UPSTREAM_TAG} (commit ${COMMIT})
+          - Cross-compiled Rust core crates (aarch64-unknown-linux-ohos): ${CRATE_LIST}
+          - Frontend: ArkUI (ArkTS) workbench driving the real upstream Rust core through C ABI -> NAPI (\`lib${PROJ}.so\`); the upstream egui/desktop UI is not included.
           - Built on GitHub Actions: OpenHarmony 5.0.0 (API 12) NDK + hvigor; signed offline with public OpenHarmony debug materials (\`verify-app\` passed in CI).
           - Not installed or run on a physical HarmonyOS/OpenHarmony device yet.
+          ${NOTES_EXTRA}
 
           Asset: \`${hap_name}\` with \`SHA256SUMS.txt\`.
           NOTES
           )
             if gh release view "$rel_tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              gh release upload "$rel_tag" -R "$GITHUB_REPOSITORY" --clobber "dist/$app/$hap_name" "dist/$app/SHA256SUMS.txt"
+              gh release upload "$rel_tag" -R "$GITHUB_REPOSITORY" --clobber "dist/$APP_KEY/$hap_name" "dist/$APP_KEY/SHA256SUMS.txt"
             else
               gh release create "$rel_tag" -R "$GITHUB_REPOSITORY" \
-                --title "${title} — OpenHarmony arm64 (.hap)" \
+                --title "${TITLE} — OpenHarmony arm64 (.hap)" \
                 --notes "$notes" \
-                "dist/$app/$hap_name" "dist/$app/SHA256SUMS.txt"
+                "dist/$APP_KEY/$hap_name" "dist/$APP_KEY/SHA256SUMS.txt"
             fi
             gh release view "$rel_tag" -R "$GITHUB_REPOSITORY" --json url,assets --jq '{url, assets:[.assets[]|{name,size,digest}]}'
           fi

@@ -159,5 +159,68 @@
     "sym_prefix": "box_",
     "crate_list": "boxcraft-model",
     "icon_color": "#0EA5A4"
+  },
+  "craftanything-ai": {
+    "owner": "storytold",
+    "repo": "craft-anything",
+    "tag": "v0.7.0",
+    "commit": "147ae6fec8af767c5e90dc190794c2610431d52e",
+    "sha": "147ae6fec8af767c5e90dc190794c2610431d52e",
+    "version": "0.7.0",
+    "vcode": 701,
+    "bundle": "org.tzhazuma.artcraft.extra.craftanythingai",
+    "title": "Craft Anything AI 0.7.0",
+    "app_label": "Craft Anything AI",
+    "crates": "ai",
+    "extra": [
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "32764922248316a8888aa68721cda80c368d505b"
+      }
+    ],
+    "sym_prefix": "caai_",
+    "crate_list": "craft-anything-ai, craft-anything-engine, craft-anything-engines, craft-anything-platform, craft-anything-disasm, craft-anything-js, craft-anything-analysis, craft-anything-evidence, craft-anything-formats, craft-sniff, craft-image-codecs, craft-mime, ... (craft-libs@32764922)",
+    "icon_color": "#0284C7",
+    "project": "craftanything_ai",
+    "bridge": "craftanything_ai",
+    "release_tag": "craftanything-v0.7.0-ohos-ai",
+    "asset": "craftanything-0.7.0-ai-openharmony-arm64.hap",
+    "vendor_patch": "ohos-ai",
+    "required_strings": ["ohos.permission.INTERNET"],
+    "notes_extra": [
+      "Upgrade: real online AI pipeline from upstream craft-anything-ai (ureq + rustls with embedded webpki-roots, OpenAI-compatible and Anthropic HTTP backends, SSE streaming, upstream AiHub/Conversation agent loop with background worker thread, and KeyStore file fallback in the app filesDir).",
+      "ArkUI AI workbench: configure Base URL / API key / model / kind (openai, openai_compatible, openrouter, anthropic), save config + key, test connection (AiHub::test_backend), fetch model list (AiHub::list_models), check reachability, and chat with streamed reply/tool/status events polled through NAPI. The user supplies their own API key for online calls."
+    ]
+  },
+  "loopcraft-audio": {
+    "owner": "storytold",
+    "repo": "loopcraft",
+    "tag": "main",
+    "commit": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+    "sha": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+    "version": "0.1.1",
+    "vcode": 101,
+    "bundle": "org.tzhazuma.artcraft.extra.loopcraftaudio",
+    "title": "LoopCraft Audio 0.1.1",
+    "app_label": "LoopCraft Audio",
+    "crates": "dsp,project,audio",
+    "extra": [
+      {
+        "url": "https://github.com/storytold/craft-libs",
+        "rev": "5383656fad25a938a7f17f2b59fde1c1a972515b"
+      }
+    ],
+    "sym_prefix": "loop_",
+    "crate_list": "loopcraft-dsp, loopcraft-project, loopcraft-audio (+ craft-mime) and OHAudio NDK (libohaudio.so)",
+    "icon_color": "#7C3AED",
+    "project": "loopcraft_audio",
+    "bridge": "loopcraft",
+    "release_tag": "loopcraft-v0.1.1-ohos-audio",
+    "asset": "loopcraft-0.1.1-audio-openharmony-arm64.hap",
+    "needed_libs": ["libohaudio.so"],
+    "notes_extra": [
+      "Upgrade: real speaker audio output through the OpenHarmony OHAudio NDK (libohaudio.so): upstream loopcraft-audio render_offline renders a seamless 44.1 kHz stereo 16-bit PCM loop block (plus 16 kHz analysis buffer) and an OHAudio renderer callback streams the loop to the audio device with live frames-written counting.",
+      "ArkUI workbench: Play/Stop drives the OHAudio renderer; tempo/swing/pitch edits while playing re-render the upstream engine and restart the speaker stream; shows speaker state and frames played from OHAudio."
+    ]
   }
 }
