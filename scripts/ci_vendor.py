@@ -184,8 +184,8 @@ def patch_vendor_for_ohos(out: Path, patch: str):
     if patch != "ohos-ai":
         raise SystemExit(f"unknown vendor_patch {patch!r}")
     # 1) aarch64-unknown-linux-ohos has target_os="linux" + target_env="ohos", so upstream's
-    #    cfg(target_os="linux") keyring (D-Bus secret service) and x11rb deps would be pulled in.
-    #    Drop them; keys.rs falls back to the owner-only file store (same as Android/macOS-free).
+    #    cfg(target_os="linux") keyring (D-Bus secret service) would be pulled in. Drop it;
+    #    keys.rs falls back to the owner-only file store (same as Android: file/env only).
     ai_manifest = out / "ai" / "Cargo.toml"
     n_key = drop_target_dep(ai_manifest, "[target.'cfg(target_os = \"linux\")'.dependencies]", "keyring")
     if n_key != 1:
@@ -196,11 +196,7 @@ def patch_vendor_for_ohos(out: Path, patch: str):
     if text.count(old) != 2:
         raise SystemExit(f"ohos-ai patch: expected 2 keychain cfg gates in keys.rs, got {text.count(old)}")
     keys_rs.write_text(text.replace(old, 'any(target_os = "macos", windows)'))
-    plat_manifest = out / "platform" / "Cargo.toml"
-    n_x11 = drop_target_dep(plat_manifest, "[target.'cfg(target_os = \"linux\")'.dependencies]", "x11rb")
-    if n_x11 != 1:
-        raise SystemExit(f"ohos-ai patch: expected 1 x11rb target dep in platform/Cargo.toml, got {n_x11}")
-    print("ohos-ai vendor patch: removed linux keyring + x11rb target deps; keychain module excluded on linux/OHOS (file + env key fallback)")
+    print("ohos-ai vendor patch: removed linux keyring target dep; keychain module excluded on linux/OHOS (file + env key fallback)")
 
 
 def main():

@@ -324,7 +324,7 @@ fn render_pcm_impl(req: &RenderIn) -> Json {
         "ok": true,
         "error": "",
         "pcm_path": path,
-        "channels_rendered": channels.len(),
+        "channels_rendered": buf.channels.len(),
         "pcm_channels": 2,
         "sample_rate": sr,
         "frames": frames,
@@ -395,6 +395,11 @@ mod tests {
         call(|| loop_render(c.as_ptr()))
     }
 
+    fn render_pcm(body: &str) -> Json {
+        let c = CString::new(body).unwrap();
+        call(|| loop_render_pcm(c.as_ptr()))
+    }
+
     #[test]
     fn version_reports_pinned_commit() {
         let v = call(loop_version);
@@ -438,7 +443,7 @@ mod tests {
             r#"{{"tempo":120,"swing":0.0,"bars":1,"sample_rate":44100,"pcm_path":"{}","grid":[[0.9,0,0,0,0.9,0,0,0,0.9,0,0,0,0.9,0,0,0],[0,0,0,0,0.7,0,0,0,0,0,0,0,0.7,0,0,0],[0.4,0,0.4,0,0.4,0,0.4,0,0.4,0,0.4,0,0.4,0,0.4,0],[0,0,0,0,0,0,0,0,0.5,0,0,0,0,0,0,0]]}}"#,
             path.to_string_lossy().replace('\\', "\\\\")
         );
-        let v = render(&body);
+        let v = render_pcm(&body);
         assert_eq!(v["ok"], true, "{v}");
         assert_eq!(v["sample_rate"], 44100);
         assert_eq!(v["pcm_channels"], 2);
@@ -455,12 +460,12 @@ mod tests {
 
     #[test]
     fn pcm_render_requires_a_path() {
-        let v = render(r#"{"tempo":120,"bars":1,"grid":[[0.8]]}"#);
+        let v = render_pcm(r#"{"tempo":120,"bars":1,"grid":[[0.8]]}"#);
         assert_eq!(v["ok"], false, "{v}");
         assert!(v["error"].as_str().unwrap().contains("pcm_path"), "{v}");
         let bad = std::env::temp_dir().join("loopcraft-ohos-missing-dir-xyz/ok.s16");
         let body = format!(r#"{{"tempo":120,"bars":1,"sample_rate":44100,"pcm_path":"{}","grid":[[0.8]]}}"#, bad.to_string_lossy());
-        let v = render(&body);
+        let v = render_pcm(&body);
         assert_eq!(v["ok"], false, "{v}");
         assert!(v["error"].as_str().unwrap().contains("couldn't write PCM"), "{v}");
     }

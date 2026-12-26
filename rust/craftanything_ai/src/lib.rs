@@ -161,7 +161,8 @@ fn save_config_impl(req: &Json) -> Json {
     let raw_name = sfield(req, "name");
     let name = if raw_name.is_empty() { "My AI".to_string() } else { raw_name };
     let raw_kind = sfield(req, "kind");
-    let kind = match kind_of(if raw_kind.is_empty() { "openai" } else { &raw_kind }) {
+    let kind_text = if raw_kind.is_empty() { "openai".to_string() } else { raw_kind };
+    let kind = match kind_of(&kind_text) {
         Ok(k) => k,
         Err(e) => return e,
     };
@@ -503,7 +504,7 @@ fn prompt_start_impl(req: Json) -> Json {
     };
     let model = cfg.get(&chosen).map(|e| e.config.model.clone()).unwrap_or_default();
     let kind = cfg.get(&chosen).map(|e| kind_name(e.config.kind)).unwrap_or("");
-    let mut conv = match hub.start(Some(&chosen), false) {
+    let mut conv = match hub.start(Some(chosen.as_str()), false) {
         Ok(c) => c,
         Err(e) => return tool_err(e),
     };
